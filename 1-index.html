@@ -230,7 +230,12 @@
 #spBS .carousel .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 #spBS .carousel .slides::-webkit-scrollbar{display:none}
 #spBS .carousel img{flex:0 0 100%;width:100%;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:center;display:block}
-#spBS .counter{position:absolute;bottom:14px;inset-inline-start:14px;background:rgba(0,0,0,.35);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:5px 12px}
+#spBS .counter{position:absolute;bottom:16px;inset-inline-start:16px;background:rgba(0,0,0,.66);color:#fff;font-size:12.5px;font-weight:800;line-height:1;border-radius:999px;padding:8px 13px;letter-spacing:.4px;box-shadow:0 1px 8px rgba(0,0,0,.28)}
+#spBS .dots{position:absolute;bottom:21px;left:0;right:0;display:flex;align-items:center;justify-content:center;gap:6px;pointer-events:none}
+#spBS .dots i{width:6px;height:6px;border-radius:999px;background:rgba(255,255,255,.6);box-shadow:0 0 3px rgba(0,0,0,.5);transition:width .18s,background .18s}
+#spBS .dots i.on{width:18px;background:#fff}
+#spBS .carousel .slides{touch-action:pan-y}
+#spBS .carousel .slides.dragging{scroll-snap-type:none}
 #spBS .pbody{background:#fff;padding:18px var(--pad) 26px}
 #spBS .phead{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
 #spBS .price{font-size:26px;flex:0 0 auto;font-weight:800;color:var(--brand);letter-spacing:-.4px}
@@ -593,7 +598,7 @@ function openProduct(id){
   var addr=(it.address||it.city||'').trim();var map=addr?('<div class="maphead">العنوان</div><div class="mapbox"><div class="maddr">'+addr+'</div><a class="mbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(addr)+'">افتح في خرائط جوجل</a></div>'):'';
   var pin=svg('pin',15);
   $('bsProductBody').innerHTML=
-   '<div class="carousel"><div class="slides" id="bsSlides">'+slides+'</div><div class="counter" id="bsCnt">1/'+Math.max(imgs.length,1)+'</div></div>'+
+   '<div class="carousel"><div class="slides" id="bsSlides">'+slides+'</div><div class="counter" id="bsCnt">1/'+Math.max(imgs.length,1)+'</div>'+(imgs.length>1?'<div class="dots" id="bsDots">'+imgs.map(function(u,k){return '<i'+(k===0?' class="on"':'')+'></i>';}).join('')+'</div>':'')+'</div>'+
    '<div class="pbody"><div class="phead"><h3 class="ptitle">'+(it.title||'')+'</h3><div class="price">'+(it.price!=null?(money(it.price)+' ج'):'')+'</div></div>'+
    '<div class="loc">'+pin+'<span>'+(it.address||it.city||'')+'</span></div>'+
    (it.exchange_ok?'<div class="pex"><span class="exbadge"><span class="i">'+svg('swap',13)+'</span>قابل للاستبدال</span>'+(it.exchange_for?'<span class="exfor">مقابل: '+esc(it.exchange_for)+'</span>':'<span class="exfor">مقابل أي حاجة</span>')+'</div>':'')+
@@ -612,9 +617,37 @@ function openProduct(id){
   $('bsTabD').onclick=function(){$('bsTabD').classList.add('on');$('bsTabC').classList.remove('on');$('bsTabBody').style.display='block';$('bsComments').style.display='none';};
   $('bsTabC').onclick=function(){$('bsTabC').classList.add('on');$('bsTabD').classList.remove('on');$('bsTabBody').style.display='none';$('bsComments').style.display='block';loadComments(it.id);};
   var sl=$('bsSlides');
-  if(sl)sl.addEventListener('scroll',function(){
-    var i=Math.round(sl.scrollLeft/Math.max(sl.clientWidth,1))+1;$('bsCnt').textContent=i+'/'+Math.max(imgs.length,1);
-  });
+  if(sl){
+    var syncCar=function(){
+      var w=Math.max(sl.clientWidth,1);var i=Math.round(sl.scrollLeft/w)+1;
+      var mx=Math.max(imgs.length,1);if(i<1)i=1;if(i>mx)i=mx;
+      var c=$('bsCnt');if(c)c.textContent=i+'/'+mx;
+      var dt=$('bsDots');if(dt){var k=dt.children;for(var j=0;j<k.length;j++)k[j].className=(j===i-1)?'on':'';}
+    };
+    sl.addEventListener('scroll',syncCar);
+    (function(){
+      var x0=0,sl0=0,down=false,moved=false,w=0;
+      sl.addEventListener('pointerdown',function(e){
+        if(e.pointerType==='mouse'&&e.button!==0)return;
+        down=true;moved=false;x0=e.clientX;sl0=sl.scrollLeft;w=Math.max(sl.clientWidth,1);
+        try{sl.setPointerCapture(e.pointerId);}catch(_){}
+      });
+      sl.addEventListener('pointermove',function(e){
+        if(!down)return;var dx=e.clientX-x0;
+        if(!moved&&Math.abs(dx)>6){moved=true;sl.classList.add('dragging');}
+        if(moved){sl.scrollLeft=sl0-dx;if(e.cancelable)e.preventDefault();}
+      });
+      var done=function(){
+        if(!down)return;down=false;sl.classList.remove('dragging');
+        if(moved){var i=Math.round(sl.scrollLeft/w);sl.scrollTo({left:i*w,behavior:'smooth'});setTimeout(syncCar,340);}
+      };
+      sl.addEventListener('pointerup',done);
+      sl.addEventListener('pointercancel',done);
+      sl.addEventListener('lostpointercapture',done);
+      sl.addEventListener('click',function(e){if(moved){e.preventDefault();e.stopPropagation();moved=false;}},true);
+      sl.addEventListener('dragstart',function(e){e.preventDefault();});
+    })();
+  }
   applyPhone(it,it.contact_phone);
   show('bsProduct');saveMsg('');fillSeller(it);markSaveBtn(it.id);
 }
