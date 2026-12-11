@@ -24,6 +24,8 @@
 #spBS .bigcard .blb{font-size:14px;font-weight:800;color:#0b0f10}
 #spBS .bigcard.brand{background:var(--brand);border-color:var(--brand)}
 #spBS .bigcard.brand .blb{color:#fff}
+#spBS .segwrap{display:none}
+#spBS .tile.noicon{justify-content:center;min-height:88px}
 #spBS .seg{display:flex;gap:8px;margin-top:12px;background:#f4f5f8;border-radius:12px;padding:4px}
 #spBS .segb{flex:1;border:0;background:transparent;border-radius:9px;padding:11px 0;font-family:inherit;font-size:15px;font-weight:800;color:#5b6669;cursor:pointer}
 #spBS .segb.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.08)}
@@ -191,7 +193,7 @@
       <button class="bigcard" data-sec="سيارات"><span class="bic">🚗</span><span class="blb">سيارات</span></button>
       <button class="bigcard brand" data-sec=""><span class="bic">🛍️</span><span class="blb">السوق العام</span></button>
     </div>
-    <div class="seg" id="bsSeg"><button class="segb on" data-deal="buy">شراء</button><button class="segb" data-deal="rent">إيجار</button></div>
+    <div class="segwrap" id="bsSegWrap"><div class="seg" id="bsSeg"><button class="segb on" data-deal="buy">شراء</button><button class="segb" data-deal="rent">إيجار</button></div></div>
     <div class="srow"><button class="fbtn" id="bsFilter" aria-label="تصفية"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7.5 8.5V20l-3 1.5v-8z"/></svg></button><div class="sfield"><span class="si">🔍</span><input id="bsQ" placeholder="ابحث عما تريد ..."></div></div>
     <button class="addtop" id="bsAddTop">+ إضافة إعلان</button>
   </div>
@@ -270,13 +272,22 @@ var ICONS={'موبايلات و تابلت':'https://cdn.jsdelivr.net/gh/microso
 var CARDICONS={'عقارات':'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/House/3D/house_3d.png','سيارات':'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Oncoming%20bus/3D/oncoming_bus_3d.png'};
 ICONS['وظائف']='https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Briefcase/3D/briefcase_3d.png';
 CARDICONS['']='https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Shopping%20bags/3D/shopping_bags_3d.png';
-var TILES=[['موبايلات و تابلت','📱'],['وظائف','💼'],['أثاث المنزل والمكتب','🛋️'],['أجهزة إلكترونية','🔌'],['خدمات','🧰'],['تجارة و صناعة','🏭'],['هويات','🪪'],['مستلزمات أطفال','🚼'],['حيوانات أليفة','🐕'],['الموضة والجمال','👗'],['عربيات وقطع غيار','🚙'],['عقارات','🏠']];
+var PTILES=[['عقارات عامة','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/House/3D/house_3d.png'],['شقق','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Bed/3D/bed_3d.png'],['ستوديو',''],['بنتهاوس',''],['فلل',''],['أراضي','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/National%20park/3D/national_park_3d.png'],['محلات',''],['مكاتب','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Office%20building/3D/office_building_3d.png']];
+var TILES=[['موبايلات و تابلت','📱'],['وظائف','💼'],['أثاث المنزل والمكتب','🛋️'],['أجهزة إلكترونية','🔌'],['تجارة و صناعة','🏭'],['هويات','🪪'],['مستلزمات أطفال','🚼'],['حيوانات أليفة','🐕'],['الموضة والجمال','👗'],['عربيات وقطع غيار','🚙'],['عقارات','🏠']];
 function renderTiles(){
   var c=$('bsCats');if(!c)return;c.innerHTML='';
-  TILES.forEach(function(t){
-    var b=document.createElement('button');b.className='tile'+(state.cat===t[0]?' on':'');
-    b.innerHTML='<img class="tic-img" alt="" src="'+(ICONS[t[0]]||'')+'"><span class="tlb">'+t[0]+'</span>';
-    b.onclick=function(){state.cat=(state.cat===t[0]?'':t[0]);renderChips();renderTiles();load();};
+  var w=$('bsSegWrap');if(w)w.style.display=(state.cat==='عقارات')?'block':'none';
+  var list=(state.cat==='عقارات')?PTILES:TILES;
+  list.forEach(function(t){
+    var b=document.createElement('button');
+    var active=(state.cat==='عقارات')?(state.sub===t[0]):(state.cat===t[0]);
+    b.className='tile'+(active?' on':'')+(t[1]?'':' noicon');
+    b.innerHTML=(t[1]?'<img class="tic-img" alt="" src="'+t[1]+'">':'')+'<span class="tlb">'+t[0]+'</span>';
+    b.onclick=function(){
+      if(state.cat==='عقارات'){state.sub=(state.sub===t[0]?'':t[0]);}
+      else{state.cat=(state.cat===t[0]?'':t[0]);state.sub='';}
+      renderChips();renderTiles();load();
+    };
     c.appendChild(b);
   });
 }
@@ -301,6 +312,7 @@ async function load(){
   var r=await q;
   if(r.error){g.innerHTML='<div class="empty">'+r.error.message+'</div>';return;}
   var rows=r.data||[];if(state.deal==='rent')rows=rows.filter(function(x){return x.deal==='rent';});
+  if(state.sub)rows=rows.filter(function(x){return x.section===state.sub;});
   state.items=rows;
   var cnt=$('bsCount');if(cnt)cnt.textContent=state.items.length?(state.items.length+' إعلان'):'';
   if(state.items.length){g.innerHTML=state.items.map(card).join('');}
