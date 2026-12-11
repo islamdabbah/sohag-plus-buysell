@@ -137,6 +137,14 @@
 #spBS .confirmacts button{flex:1;border-radius:12px;padding:14px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;border:0}
 #spBS .confirmacts .no{background:#f4f5f8;color:#2c3336}
 #spBS .confirmacts .yes{background:#c62828;color:#fff}
+
+#spBS .nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid #eceef0;display:flex;align-items:flex-end;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:50}
+#spBS .nav.hide{display:none}
+#spBS .nitem{flex:1;border:0;background:none;display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 0;color:#8d979b;font-size:11px;font-weight:800;font-family:inherit;cursor:pointer}
+#spBS .nitem.on{color:var(--brand)}
+#spBS .nplus{flex:0 0 64px;display:flex;justify-content:center}
+#spBS .nplus button{width:56px;height:56px;border-radius:50%;border:0;background:var(--brand);color:#fff;display:grid;place-items:center;margin-top:-22px;box-shadow:0 6px 16px rgba(0,87,85,.28);cursor:pointer}
+#spBS .navsp{height:76px}
 #spBS .savemsg{display:none;color:#c62828;font-size:12px;font-weight:800;padding:0 var(--pad) 8px}
 #spBS #bsSaveBtn.on{color:#e0245e}
 #spBS .i{display:inline-flex;align-items:center;justify-content:center;line-height:0}
@@ -279,7 +287,7 @@
 
 <div class="scr on" id="bsHome">
   <div class="top">
-    <div class="tbar"><button class="ico" id="bsMenuBtn" aria-label="القائمة"><span class="i" data-ic="menu" data-sz="22"></span></button><h2 id="bsTopTitle">بيع واشتري</h2><button class="avbtn" id="bsMe" aria-label="حسابي"></button><button class="ico" id="bsBell" aria-label="الإشعارات"><span class="i" data-ic="bell" data-sz="22"></span><span class="badge" id="bsBellBadge" style="display:none"></span></button></div>
+    <div class="tbar"><button class="ico" id="bsBackHome" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2 id="bsTopTitle">بيع واشتري</h2><button class="avbtn" id="bsMe" aria-label="حسابي"></button><button class="ico" id="bsBell" aria-label="الإشعارات"><span class="i" data-ic="bell" data-sz="22"></span><span class="badge" id="bsBellBadge" style="display:none"></span></button></div>
     <div class="segwrap" id="bsSegWrap"><div class="seg" id="bsSeg"><button class="segb on" data-deal="buy">شراء</button><button class="segb" data-deal="rent">إيجار</button></div></div>
     <div class="srow"><button class="fbtn" id="bsFilter" aria-label="تصفية"><span class="i" data-ic="filter" data-sz="20"></span></button><div class="sfield"><span class="si"><span class="i" data-ic="search" data-sz="18"></span></span><input id="bsQ" placeholder="ابحث عما تريد ..."></div></div>
     <button class="addtop" id="bsAddTop">+ إضافة إعلان</button>
@@ -338,6 +346,7 @@
   <div id="bsProfGate" class="gate" style="display:none"><p>سجل دخولك عشان تعدل بياناتك</p><button id="bsProfSignIn">تسجيل الدخول بجوجل</button></div>
   <div class="form" id="bsProfForm" style="display:none">
     <div class="pavwrap"><div class="pav" id="bsProfAv"></div></div>
+    <button class="mitem" id="bsProfSaved"><span class="i" data-ic="heart" data-sz="20"></span><span>المحفوظات</span></button>
     <div style="text-align:center;margin:12px 0 0"><button class="chg" id="bsProfPhotoBtn">تغيير الصورة</button></div>
     <input type="file" id="bsProfFile" accept="image/*" style="display:none">
     <label class="lbl" for="bsProfName">الاسم <span class="r">*</span></label>
@@ -361,17 +370,21 @@
   <div id="bsSavedBody"></div>
 </div>
 
-<div class="menu" id="bsMenu"><div class="menupanel">
-  <div class="menuhead"><div class="pav" id="bsMenuAv"></div><div><div class="mname" id="bsMenuName"></div><div class="memail" id="bsMenuMail"></div></div></div>
-  <button class="mitem" id="bsMenuMine"><span class="i" data-ic="box" data-sz="20"></span><span>إعلاناتي</span></button>
-  <button class="mitem" id="bsMenuAdd"><span class="i" data-ic="plus" data-sz="20"></span><span>إضافة إعلان</span></button>
-  <button class="mitem" id="bsSavedBtn"><span class="i" data-ic="heart" data-sz="20"></span><span>المحفوظات</span></button>
-  <button class="mitem" id="bsMenuProfile"><span class="i" data-ic="person" data-sz="20"></span><span>حسابي</span></button>
-  <button class="mitem" id="bsMenuHome"><span class="i" data-ic="back" data-sz="20"></span><span>الصفحة الرئيسية</span></button>
-</div></div>
+<div class="scr" id="bsWallet">
+  <div class="top"><div class="tbar"><button class="ico" id="bsBack7" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>المحفظة</h2><span class="ico ghost"></span></div></div>
+  <div class="empty" style="padding:70px 24px"><span class="ei">⁠</span><div>المحفظة لسه مش جاهزة. هنعلن هنا لما تبقى موجودة.</div></div>
+</div>
 <div class="scr" id="bsMine">
   <div class="top"><div class="tbar"><button class="ico" id="bsBack6" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>إعلاناتي</h2><span class="ico ghost"></span></div></div>
   <div id="bsMineBody"></div>
+</div>
+
+<div class="nav" id="bsNav">
+  <button class="nitem" id="bsNavHome"><span class="i" data-ic="home" data-sz="22"></span><span>الرئيسية</span></button>
+  <button class="nitem" id="bsNavMine"><span class="i" data-ic="box" data-sz="22"></span><span>إعلاناتي</span></button>
+  <div class="nplus"><button id="bsNavAdd" aria-label="إضافة إعلان"><span class="i" data-ic="plus" data-sz="26"></span></button></div>
+  <button class="nitem" id="bsNavWallet"><span class="i" data-ic="wallet" data-sz="22"></span><span>المحفظة</span></button>
+  <button class="nitem" id="bsNavMe"><span class="i" data-ic="person" data-sz="22"></span><span>حسابي</span></button>
 </div>
 <div class="confirmwrap" id="bsConfirm"><div class="confirmbox"><h4 id="bsConfirmTitle">تأكيد</h4><p id="bsConfirmText"></p><div class="confirmacts"><button class="no" id="bsConfirmNo">إلغاء</button><button class="yes" id="bsConfirmYes">احذف</button></div></div></div>
 <div class="sheetwrap" id="bsNotif"><div class="sheet"><button class="sclose" id="bsNotifX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button><h3>الإشعارات</h3><div id="bsNotifBody"></div></div></div>
@@ -412,7 +425,9 @@ var SVI={
  menu:'M4 7h16M4 12h16M4 17h16',
  edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',
  trash:'M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6',
- gps:'M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'
+ gps:'M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
+ home:'M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z',
+ wallet:'M3 8h18v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 8l2-3h12l2 3M16 13h2'
 };
 var WAPATH='M17.5 14.4c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.4.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.8-.8-1.4-1.7-1.5-2-.2-.3 0-.4.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5 2.9 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z';
 function svg(n,sz){var z=sz||20;return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(SVI[n]||'')+'"/></svg>';}
@@ -421,7 +436,7 @@ function svgWa(sz){var z=sz||20;return '<svg width="'+z+'" height="'+z+'" viewBo
 function paintIcons(root){Array.prototype.forEach.call((root||document).querySelectorAll('[data-ic]'),function(el){var n=el.getAttribute('data-ic'),z=Number(el.getAttribute('data-sz'))||20;el.innerHTML=(n==='wa')?svgWa(z):svg(n,z);});}
 function openSheet(mode){sheetMode=mode;renderCats();$('bsSheet').classList.add('on');}
 
-function show(id){['bsHome','bsProduct','bsAdd','bsProfile','bsSeller','bsSaved','bsMine'].forEach(function(k){$(k).classList.toggle('on',k===id);});window.scrollTo(0,0);}
+function show(id){['bsHome','bsProduct','bsAdd','bsProfile','bsSeller','bsSaved','bsMine','bsWallet'].forEach(function(k){$(k).classList.toggle('on',k===id);});var n=$('bsNav');if(n)n.classList.toggle('hide',id==='bsProduct'||id==='bsAdd');var map={bsHome:'bsNavHome',bsMine:'bsNavMine',bsProfile:'bsNavMe',bsSaved:'bsNavMine'};['bsNavHome','bsNavMine','bsNavMe','bsNavWallet'].forEach(function(b){var e=$(b);if(e)e.classList.toggle('on',map[id]===b);});window.scrollTo(0,0);}
 function msg(el,txt,ok){el.textContent=txt;el.className='msg '+(ok?'ok':'err');setTimeout(function(){el.className='msg';},6000);}
 
 function renderChips(){
@@ -792,20 +807,6 @@ async function openNotifs(){
   renderNotifs();
 }
 
-function closeMenu(){$('bsMenu').classList.remove('on');}
-function openMenu(){
-  var m=$('bsMenu');m.classList.add('on');
-  var av=$('bsMenuAv'),nm=$('bsMenuName'),ml=$('bsMenuMail');
-  if(state.signed){
-    var md=state.user.user_metadata||{};
-    var pic=(state.me&&state.me.photo_url)||md.picture||'';
-    av.innerHTML=pic?'<img src="'+esc(pic)+'" alt="">':esc(((state.me&&state.me.name)||md.full_name||'?').trim().charAt(0));
-    nm.textContent=(state.me&&state.me.name)||md.full_name||'حسابي';
-    ml.textContent=state.user.email||'';
-  }else{
-    av.innerHTML=svg('person',22);nm.textContent='زائر';ml.textContent='سجل دخولك بجوجل';
-  }
-}
 function statusChip(st){
   if(st==='published')return '<span class="mstat pub">منشور</span>';
   if(st==='pending')return '<span class="mstat pend">بانتظار الموافقة</span>';
@@ -926,13 +927,12 @@ async function openAdd(id){
 }
 function wireProfile(){
   $('bsMe').onclick=function(){openProfile();};
-  $('bsSavedBtn').onclick=function(){closeMenu();openSaved();};
-  $('bsMenuBtn').onclick=function(){openMenu();};
-  $('bsMenu').onclick=function(e){if(e.target===$('bsMenu'))closeMenu();};
-  $('bsMenuMine').onclick=function(){closeMenu();openMine();};
-  $('bsMenuAdd').onclick=function(){closeMenu();openAdd(null);};
-  $('bsMenuProfile').onclick=function(){closeMenu();openProfile();};
-  $('bsMenuHome').onclick=function(){closeMenu();location.href='/';};
+  $('bsNavHome').onclick=function(){state.cat='';state.sub='';state.q='';var q=$('bsQ');if(q)q.value='';renderTiles();load();show('bsHome');};
+  $('bsNavMine').onclick=function(){openMine();};
+  $('bsNavAdd').onclick=function(){openAdd(null);};
+  $('bsNavMe').onclick=function(){openProfile();};
+  $('bsNavWallet').onclick=function(){show('bsWallet');};
+  $('bsProfSaved').onclick=function(){openSaved();};
   $('bsBack6').onclick=function(){show('bsHome');};
   $('bsGeoBtn').onclick=function(){useGeo();};
   $('bsGeoClear').onclick=function(){state.coords=null;setGeoText();};
