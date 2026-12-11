@@ -111,6 +111,8 @@
 #spBS .msg.ok{display:block;background:#dcfce7;color:#166534}
 #spBS .empty{grid-column:1/-1;padding:56px 20px;text-align:center;color:var(--muted);font-size:14px;font-weight:700}
 #spBS .empty .ei{display:block;font-size:36px;margin-bottom:10px;opacity:.55}
+#spBS .emptycta{margin-top:16px;border:1.5px solid #cfe6e1;background:#fff;color:var(--brand-d);border-radius:13px;padding:12px 22px;font-family:inherit;font-size:14px;font-weight:800;cursor:pointer}
+#spBS .emptycta:hover{background:var(--brand-soft)}
 #spBS .load{padding:34px;text-align:center;color:var(--muted);font-size:13px}
 #spBS .skel{background:linear-gradient(90deg,#eef2f4 25%,#e4ecef 37%,#eef2f4 63%);background-size:400% 100%;animation:spShimmer 1.4s ease infinite;border-radius:18px;border:1px solid var(--line);overflow:hidden}
 #spBS .skel .simg{aspect-ratio:1/1;background:linear-gradient(90deg,#eef2f4 25%,#e4ecef 37%,#eef2f4 63%);background-size:400% 100%;animation:spShimmer 1.4s ease infinite}
@@ -203,7 +205,9 @@ async function load(){
   var r=await q;
   if(r.error){g.innerHTML='<div class="empty">'+r.error.message+'</div>';return;}
   state.items=r.data||[];
-  g.innerHTML=state.items.length?state.items.map(card).join(''):'<div class="empty"><span class="ei">\u{1F5C2}</span>مفيش إعلانات في القسم ده لسه</div>';
+  if(state.items.length){g.innerHTML=state.items.map(card).join('');}
+  else{g.innerHTML='<div class="empty"><span class="ei">\u{1F5C2}</span><div>مفيش إعلانات في القسم ده لسه</div><button class="emptycta" id="bsEmptyAdd">+ أضف إعلانك</button></div>';
+    var eb=$('bsEmptyAdd');if(eb)eb.onclick=function(){$('bsAddBtn').click();};}
   Array.prototype.forEach.call(g.querySelectorAll('.pcard'),function(el){
     el.onclick=function(){openProduct(el.getAttribute('data-id'));};
   });
@@ -324,6 +328,7 @@ function wireForm(){
   $('bsFilterBtn').onclick=function(){document.querySelector('#spBS .chips').scrollIntoView({behavior:'smooth'});};
 }
 wireForm();renderChips();load();
+window.spBS={open:openProduct,setItems:function(a){state.items=a;}};
 })();
 </script>
 </div>
