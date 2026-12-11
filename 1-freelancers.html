@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>المستقلين — سوهاج بلس</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--brand:#005755;--brand-d:#004441;--brand-soft:#e4eeec;--ink:#0b0f10;--ink2:#2c3336;--muted:#8d979b;--line:#eceef0;--pad:max(16px,calc((100% - 1240px)/2))}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:15px;line-height:1.5;color:var(--ink);background:#fff;-webkit-font-smoothing:antialiased;padding-bottom:118px}
+button{font-family:inherit}
+.top{background:#fff;position:sticky;top:0;z-index:20;padding:8px var(--pad) 12px}
+.tbar{display:flex;align-items:center;gap:4px;min-height:46px}
+.tbar h1{flex:1;text-align:center;margin:0;font-size:21px;font-weight:800;letter-spacing:-.3px}
+.ico{width:42px;height:42px;flex:0 0 42px;border:0;border-radius:50%;background:transparent;color:#11181d;font-size:21px;cursor:pointer;display:grid;place-items:center;text-decoration:none}
+.ico:active{background:#f4f5f8}
+.srow{display:flex;align-items:center;gap:10px;margin-top:4px}
+.sfield{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:1px solid #e7e9ea;border-radius:999px;background:#fff;padding:0 18px;height:54px}
+.sfield .si{font-size:19px;color:#8d979b;line-height:1}
+.sfield input{flex:1;min-width:0;border:0;background:transparent;font-family:inherit;font-size:15px;color:var(--ink);outline:0}
+.sfield input::placeholder{color:#9aa3a7}
+.fbtn{width:54px;height:54px;flex:0 0 54px;border-radius:50%;border:1px solid #e7e9ea;background:#fff;display:grid;place-items:center;cursor:pointer;color:#0b0f10}
+.demo{display:flex;align-items:center;gap:8px;margin:0 var(--pad) 4px;background:#f4f5f8;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:12.5px;color:#5b6669;font-weight:700}
+.demo b{background:#fff;border:1px solid #dde3e4;color:var(--brand);border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:800}
+.list{display:flex;flex-direction:column;gap:12px;padding:14px var(--pad) 24px}
+.fcard{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;background:#fff;padding:14px}
+.fhead{display:flex;align-items:center;gap:12px}
+.av{width:54px;height:54px;flex:0 0 54px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-weight:800;font-size:19px}
+.fid{flex:1;min-width:0}
+.fname{font-size:16px;font-weight:800;line-height:1.3;margin:0}
+.fspec{font-size:12.5px;color:#5b6669;margin:2px 0 0}
+.rate{display:inline-flex;align-items:center;gap:4px;font-size:12.5px;font-weight:800;color:#0b0f10;white-space:nowrap}
+.rate i{color:#f0a500;font-style:normal;font-size:13px}
+.rate span{color:var(--muted);font-weight:700}
+.work{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.wt{aspect-ratio:1/1;border-radius:12px;background:#f6f8f8;border:1px solid var(--line);display:grid;place-items:center}
+.wt img{width:52%;height:52%;object-fit:contain;display:block}
+.ffoot{display:flex;align-items:center;justify-content:space-between;margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.price{font-size:15px;font-weight:800;color:var(--brand)}
+.price small{font-size:11.5px;font-weight:700;color:var(--muted);display:block;line-height:1.2}
+.go{font-size:13px;font-weight:800;color:var(--brand)}
+.bar{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));z-index:30}
+.addbtn{display:block;width:100%;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:16px;font-weight:800;padding:16px;cursor:pointer;text-align:center;text-decoration:none}
+@media(min-width:900px){
+  .list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .addbtn{max-width:420px;margin:0 auto}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="tbar">
+    <a class="ico" href="1-index.html" aria-label="رجوع">→</a>
+    <h1>المستقلين</h1>
+    <span class="ico" aria-hidden="true">🔔</span>
+  </div>
+  <div class="srow">
+    <div class="sfield"><span class="si">🔍</span><input placeholder="ابحث عن مصمم، مبرمج، محرر..." readonly></div>
+    <button class="fbtn" aria-label="فلترة">⛭</button>
+  </div>
+</header>
+
+<div class="demo"><b>نموذج تجريبي</b> الملفات والأسماء والأسعار هنا وهمية للعرض فقط.</div>
+
+<main class="list" id="flist"></main>
+
+<div class="bar"><a class="addbtn" href="#">+ اعرض شغلك</a></div>
+
+<script>
+var F=[
+ {n:'محمود عبد الرحمن',s:'مصمم جرافيك — هوية بصرية',r:'4.9',c:'34',p:'350',ini:'م ع',
+  w:['https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Artist%20palette/3D/artist_palette_3d.png','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Framed%20picture/3D/framed_picture_3d.png','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Memo/3D/memo_3d.png']},
+ {n:'سارة إبراهيم',s:'مبرمجة مواقع وتطبيقات',r:'5.0',c:'21',p:'600',ini:'س إ',
+  w:['https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Laptop/3D/laptop_3d.png','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Globe%20with%20meridians/3D/globe_with_meridians_3d.png','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Mobile%20phone/3D/mobile_phone_3d.png']},
+ {n:'كريم فؤاد',s:'مونتاج فيديو ومحتوى مرئي',r:'4.8',c:'18',p:'400',ini:'ك ف',
+  w:['https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Movie%20camera/3D/movie_camera_3d.png','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Camera/3D/camera_3d.png','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Studio%20microphone/3D/studio_microphone_3d.png']},
+ {n:'نور حسن',s:'كتابة محتوى وترجمة',r:'4.7',c:'26',p:'250',ini:'ن ح',
+  w:['https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Memo/3D/memo_3d.png','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Speech%20balloon/3D/speech_balloon_3d.png','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Globe%20with%20meridians/3D/globe_with_meridians_3d.png']}
+];
+document.getElementById('flist').innerHTML=F.map(function(f,i){
+  return '<a class="fcard" href="1-freelancer.html?i='+i+'">'
+   +'<div class="fhead"><div class="av">'+f.ini+'</div>'
+   +'<div class="fid"><p class="fname">'+f.n+'</p><p class="fspec">'+f.s+'</p></div>'
+   +'<div class="rate"><i>★</i>'+f.r+' <span>('+f.c+')</span></div></div>'
+   +'<div class="work">'+f.w.map(function(u){return '<div class="wt"><img alt="" src="'+u+'"></div>'}).join('')+'</div>'
+   +'<div class="ffoot"><div class="price">يبدأ من '+f.p+' ج<small>حسب حجم الشغل</small></div><div class="go">عرض الملف ←</div></div>'
+   +'</a>';
+}).join('');
+</script>
+</body>
+</html>
