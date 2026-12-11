@@ -45,6 +45,9 @@
 #spBS .tile .tlb{font-size:12px;font-weight:700;color:#2c3336;text-align:center;line-height:1.35}
 #spBS .tile.on{border-color:var(--brand);background:#f3f8f7}
 
+#spBS .ferr{display:none;color:#c62828;font-size:12.5px;font-weight:800;margin:6px 2px 0}
+#spBS .okbox{display:none;background:#eaf5ee;border:1px solid #bfe0c9;color:#1b6b3a;border-radius:14px;padding:14px;font-size:14px;font-weight:800;line-height:1.6;margin:10px 0}
+#spBS .erbox{display:none;background:#fdecec;border:1px solid #f3c2c2;color:#a12622;border-radius:14px;padding:14px;font-size:13.5px;font-weight:700;line-height:1.6;margin:10px 0;word-break:break-word}
 #spBS .mapbox{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;display:flex;flex-direction:column;gap:10px;background:#fbfcfc}
 #spBS .mapbox .maddr{font-size:14px;font-weight:700;color:#2c3336;line-height:1.6}
 #spBS .mapbox .mbtn{display:inline-block;text-align:center;border:1px solid var(--brand);color:var(--brand);border-radius:999px;padding:10px 16px;font-size:13.5px;font-weight:800;text-decoration:none}
@@ -218,17 +221,21 @@
   <div class="form" id="bsForm" style="display:none">
     <label class="lbl">صورة المنتج الرئيسية <span class="r">*</span></label>
     <div class="upbox main" id="bsMainUp">+</div>
+    <div class="ferr" id="errPhoto"></div>
     <input type="file" id="bsMainFile" accept="image/*" style="display:none">
     <label class="lbl">صور المنتج</label>
     <div class="uprow" id="bsExtraRow"><div class="upbox extra" id="bsExtraUp">+</div></div>
     <input type="file" id="bsExtraFile" accept="image/*" multiple style="display:none">
     <label class="lbl">إسم المنتج <span class="r">*</span></label>
     <input class="inp" id="bsTitle" placeholder="برجاء إدخال اسم المنتج">
+    <div class="ferr" id="errTitle"></div>
     <label class="lbl">سعر المنتج <span class="r">*</span></label>
     <input class="inp" id="bsPrice" type="number" inputmode="numeric" placeholder="برجاء إدخال سعر المنتج">
+    <div class="ferr" id="errPrice"></div>
     <div class="auction"><input type="checkbox" id="bsAuction"><label for="bsAuction">هل تريد إضافته ك مزاد ؟</label></div>
     <label class="lbl">القسم <span class="r">*</span></label>
     <button class="selbtn" id="bsCatBtn">برجاء تحديد القسم</button>
+    <div class="ferr" id="errCat"></div>
     <label class="lbl">رقم الموبايل</label>
     <input class="inp" id="bsPhone" type="tel" inputmode="tel" placeholder="برجاء إدخال رقم الموبايل للاعلان">
     <label class="lbl">العنوان</label>
@@ -237,7 +244,8 @@
     <textarea class="inp" id="bsDesc" rows="4" placeholder="برجاء إدخال التفاصيل"></textarea>
     <label class="lbl">العنوان على الخريطة</label>
     <div class="mapblock"><span class="mpin">◉</span></div>
-    <div class="msg" id="bsFormMsg"></div>
+    <div class="okbox" id="bsOk"></div>
+    <div class="erbox" id="bsErr"></div>
   </div>
   <div class="bar" id="bsAddBar"><button class="add" id="bsPublish">+ نشر الإعلان</button></div>
 </div>
@@ -405,10 +413,35 @@ async function ensureAuth(){
   $('bsGate').style.display=state.signed?'none':'block';
   $('bsForm').style.display=state.signed?'block':'none';
 }
+function setErr(id,text){
+  var b=$(id);if(!b)return;
+  if(text){b.textContent=text;b.style.display='block';try{b.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){b.scrollIntoView();}}
+  else{b.textContent='';b.style.display='none';}
+}
+function clearErrs(){['errPhoto','errTitle','errPrice','errCat'].forEach(function(i){setErr(i,'');});$('bsOk').style.display='none';$('bsErr').style.display='none';}
+function showOk(t){$('bsErr').style.display='none';var o=$('bsOk');o.textContent=t;o.style.display='block';try{o.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}}
+function showErr(t){$('bsOk').style.display='none';var o=$('bsErr');o.textContent=t;o.style.display='block';try{o.scrollIntoView({block:'center',behavior:'smooth'});}catch(e){}}
+function shrink(file){
+  return new Promise(function(res,rej){
+    var url=URL.createObjectURL(file),img=new Image();
+    img.onload=function(){
+      try{
+        var w=img.naturalWidth,h=img.naturalHeight,m=Math.max(w,h),sc=m>1600?1600/m:1;
+        var cw=Math.max(1,Math.round(w*sc)),ch=Math.max(1,Math.round(h*sc));
+        var cv=document.createElement('canvas');cv.width=cw;cv.height=ch;
+        var ctx=cv.getContext('2d');ctx.fillStyle='#fff';ctx.fillRect(0,0,cw,ch);ctx.drawImage(img,0,0,cw,ch);
+        URL.revokeObjectURL(url);
+        cv.toBlob(function(b){b?res(new File([b],'photo.jpg',{type:'image/jpeg'})):rej(new Error('تعذر تجهيز الصورة'));},'image/jpeg',0.85);
+      }catch(e){URL.revokeObjectURL(url);rej(e);}
+    };
+    img.onerror=function(){URL.revokeObjectURL(url);rej(new Error('صيغة الصورة مش مدعومة على المتصفح ده ('+(file.name||'')+')'));};
+    img.src=url;
+  });
+}
 async function upload(file){
-  var ext=(file.name.split('.').pop()||'jpg').toLowerCase();
-  var path=state.user.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.'+ext;
-  var r=await sb.storage.from('ad-images').upload(path,file,{cacheControl:'3600',upsert:false});
+  var small=await shrink(file);
+  var path=state.user.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+'.jpg';
+  var r=await sb.storage.from('ad-images').upload(path,small,{cacheControl:'3600',upsert:false,contentType:'image/jpeg'});
   if(r.error)throw r.error;
   return sb.storage.from('ad-images').getPublicUrl(path).data.publicUrl;
 }
@@ -416,10 +449,11 @@ function wireForm(){
   $('bsMainUp').onclick=function(){$('bsMainFile').click();};
   $('bsExtraUp').onclick=function(){$('bsExtraFile').click();};
   $('bsMainFile').onchange=async function(e){
-    var f=e.target.files[0];if(!f)return;
-    $('bsMainUp').innerHTML='...';
+    var f=e.target.files&&e.target.files[0];if(!f)return;
+    clearErrs();setErr('errPhoto','');
+    $('bsMainUp').innerHTML='<span class="upwait">جاري تجهيز الصورة...</span>';
     try{state.main=await upload(f);$('bsMainUp').innerHTML='<img src="'+state.main+'" alt="">';}
-    catch(err){$('bsMainUp').textContent='+';msg($('bsFormMsg'),'الصورة مرفعتش: '+err.message,false);}
+    catch(err){state.main=null;$('bsMainUp').innerHTML='<span class="upwait">مقدرناش نرفع الصورة</span>';setErr('errPhoto','الصورة مرفعتش: '+(err&&err.message||err)+' — جرّب صورة تانية');}
   };
   $('bsExtraFile').onchange=async function(e){
     var files=Array.prototype.slice.call(e.target.files||[]).slice(0,5);
@@ -427,36 +461,45 @@ function wireForm(){
       try{var u=await upload(files[i]);state.images.push(u);
         var d=document.createElement('div');d.className='upbox extra';d.innerHTML='<img src="'+u+'" alt="">';
         $('bsExtraRow').insertBefore(d,$('bsExtraUp'));
-      }catch(err){msg($('bsFormMsg'),'صورة مرفعتش: '+err.message,false);}
+      }catch(err){setErr('errPhoto','صورة إضافية مرفعتش: '+(err&&err.message||err));}
     }
   };
   $('bsCatBtn').onclick=function(){openSheet('form');};
   $('bsCatQ').oninput=renderCats;
   $('bsSheet').onclick=function(e){if(e.target===$('bsSheet'))$('bsSheet').classList.remove('on');};
   $('bsPublish').onclick=async function(){
-    var t=$('bsTitle').value.trim(),p=$('bsPrice').value.trim();
-    if(!t){msg($('bsFormMsg'),'اكتب اسم المنتج',false);return;}
-    if(!p){msg($('bsFormMsg'),'اكتب سعر المنتج',false);return;}
-    if(!state.catSel){msg($('bsFormMsg'),'اختار القسم',false);return;}
-    if(!state.main){msg($('bsFormMsg'),'لازم صورة رئيسية للمنتج',false);return;}
-    if(!state.user){msg($('bsFormMsg'),'لازم تسجل دخول الأول عشان تنشر إعلان',false);return;}
-    $('bsPublish').disabled=true;$('bsPublish').textContent='جاري النشر...';
-    var row={owner_id:state.user.id,kind:'sell',section:state.catSel,title:t,price:Number(p),
-      contact_phone:$('bsPhone').value.trim(),address:$('bsAddr').value.trim(),description:$('bsDesc').value.trim(),
-      images:[state.main].concat(state.images),status:'pending'};
-    var r=await sb.from('listings').insert(row);
-    $('bsPublish').disabled=false;$('bsPublish').textContent='+ نشر الإعلان';
-    if(r.error){msg($('bsFormMsg'),r.error.message,false);return;}
-    msg($('bsFormMsg'),'تم إرسال إعلانك وبانتظار الموافقة',true);
-    $('bsTitle').value='';$('bsPrice').value='';$('bsDesc').value='';state.main=null;state.images=[];state.catSel='';
-    $('bsMainUp').textContent='+';$('bsExtraRow').innerHTML='<div class="upbox extra" id="bsExtraUp">+</div>';
-    $('bsExtraUp').onclick=function(){$('bsExtraFile').click();};
-    $('bsCatBtn').textContent='برجاء تحديد القسم';
+    clearErrs();
+    var t=$('bsTitle').value.trim(),p=$('bsPrice').value.trim(),bad=false;
+    if(!t){setErr('errTitle','اكتب اسم المنتج');bad=true;}
+    if(!p){setErr('errPrice','اكتب سعر المنتج');bad=true;}
+    else if(!(Number(p)>0)){setErr('errPrice','السعر لازم يكون رقم أكبر من صفر');bad=true;}
+    if(!state.catSel){setErr('errCat','اختار القسم');bad=true;}
+    if(!state.main){setErr('errPhoto','لازم صورة رئيسية للمنتج');bad=true;}
+    if(!state.user){showErr('لازم تسجل دخول الأول عشان تنشر إعلان');return;}
+    if(bad)return;
+    var btn=$('bsPublish');
+    btn.disabled=true;btn.textContent='جاري النشر...';
+    try{
+      var row={owner_id:state.user.id,kind:'sell',section:state.catSel,title:t,price:Number(p),
+        contact_phone:$('bsPhone').value.trim(),address:$('bsAddr').value.trim(),description:$('bsDesc').value.trim(),
+        images:[state.main].concat(state.images),status:'pending'};
+      var r=await sb.from('listings').insert(row);
+      if(r.error){showErr('الإعلان منتشرش: '+r.error.message+' ('+(r.error.code||'')+')');return;}
+      showOk('تم إرسال إعلانك وبانتظار الموافقة. هتلاقيه في لوحة التحكم.');
+      $('bsTitle').value='';$('bsPrice').value='';$('bsDesc').value='';state.main=null;state.images=[];state.catSel='';
+      $('bsMainUp').textContent='+';$('bsExtraRow').innerHTML='<div class="upbox extra" id="bsExtraUp">+</div>';
+      $('bsExtraUp').onclick=function(){$('bsExtraFile').click();};
+      $('bsCatBtn').textContent='برجاء تحديد القسم';
+    }catch(err){
+      showErr('حصل خطأ والإعلان منتشرش: '+(err&&err.message||err));
+    }finally{
+      btn.disabled=false;btn.textContent='+ نشر الإعلان';
+    }
   };
   $('bsSignIn').onclick=async function(){
     await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});
   };
-  ['bsAddBtn','bsAddTop'].forEach(function(id){var el=$(id);if(el)el.onclick=function(){show('bsAdd');ensureAuth().then(function(){var g=$('bsGate'),f=$('bsForm');if(g&&f){g.style.display=state.signed?'none':'block';f.style.display=state.signed?'block':'none';}}).catch(function(e){msg($('bsFormMsg'),'مشكلة في تسجيل الدخول: '+(e&&e.message||e),false);});};});
+  ['bsAddBtn','bsAddTop'].forEach(function(id){var el=$(id);if(el)el.onclick=function(){show('bsAdd');ensureAuth().then(function(){var g=$('bsGate'),f=$('bsForm');if(g&&f){g.style.display=state.signed?'none':'block';f.style.display=state.signed?'block':'none';}}).catch(function(e){showErr('مشكلة في تسجيل الدخول: '+(e&&e.message||e));});};});
   
   $('bsBell').onclick=function(){$('bsNotif').classList.add('on');};
   $('bsNotif').onclick=function(e){if(e.target===$('bsNotif'))$('bsNotif').classList.remove('on');};
