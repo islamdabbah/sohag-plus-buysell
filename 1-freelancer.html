@@ -48,6 +48,15 @@ h2.sec{font-size:15px;font-weight:800;margin:22px 0 10px}
 .rev p{margin:6px 0 0;font-size:13.5px;color:var(--ink2);line-height:1.7}
 .bar{position:fixed;inset-inline:0;bottom:0;background:#fff;border-top:1px solid var(--line);padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));z-index:30}
 .cta{display:block;width:100%;border:0;border-radius:14px;background:var(--brand);color:#fff;font-size:16px;font-weight:800;padding:16px;cursor:pointer;text-align:center;text-decoration:none}
+
+.svc{margin-top:0}
+.srowi{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-top:10px;background:#fff}
+.sinfo{flex:1;min-width:0}
+.sname{font-size:14px;font-weight:800;line-height:1.3}
+.ssub{font-size:12px;color:#5b6669;margin-top:2px;line-height:1.4}
+.sprice{font-size:14px;font-weight:800;color:var(--brand);white-space:nowrap}
+.sbtn{border:1px solid var(--brand);background:#fff;color:var(--brand);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:800;cursor:pointer;white-space:nowrap;text-decoration:none}
+.sbtn:active{background:#f3f8f7}
 @media(min-width:900px){.cta{max-width:420px;margin:0 auto}}
 </style>
 </head>
@@ -71,6 +80,9 @@ h2.sec{font-size:15px;font-weight:800;margin:22px 0 10px}
       <div class="rate"><i>★</i><span id="pr">4.9</span> <span>(34 تقييم)</span></div>
     </div>
   </div>
+
+  <h2 class="sec">اللي بيقدمه</h2>
+  <div class="svc" id="svcs"></div>
 
   <h2 class="sec">أعماله</h2>
   <div class="work" id="work"></div>
@@ -123,6 +135,10 @@ var P=[
         ['سارة لطفي','5','تعامل مريح جدًا.']]}
 ];
 function slug(t){return t.replace(/ /g,'%20')}
+var SVCS={0:[['لوجو','لوجو بسيط بملفات مفتوحة ومراجعتين','350'],['هوية بصرية كاملة','لوجو وألوان وخطوط ودليل استخدام','1200'],['بوست سوشيال ميديا','تصميم بوست واحد بمقاس المنصة','80'],['تصميم تغليف','تصميم علبة أو كيس منتج','400']],
+ 1:[['موقع ووردبريس','موقع كامل بلوحة تحكم ودومين','3000'],['صفحة هبوط','صفحة واحدة سريعة مع فورم تواصل','800'],['متجر إلكتروني','متجر بمنتجات وسلة وطلب واتساب','5000'],['تعديلات وصيانة','تعديل على موقع قايم أو إصلاح مشكلة','300']],
+ 2:[['مونتاج ريل','ريل أو ستوري بمؤثرات وموسيقى','250'],['فيديو طويل','مونتاج فيديو يوتيوب مع تصحيح صوت','600'],['تصحيح ألوان','ضبط ألوان وصورة لفيديو جاهز','200'],['إعلان قصير','إعلان 15 ثانية لمتجر أو صفحة','400']],
+ 3:[['مقال','مقال 500 كلمة بلغة بسيطة','150'],['بوست سوشيال ميديا','بوست أو وصف منشور','60'],['ترجمة صفحة','ترجمة من أو إلى الإنجليزي','120'],['وصف منتجات','وصف من 10 منتجات للمتجر','100']]};
 var i=parseInt(new URLSearchParams(location.search).get('i')||'0',10); if(!(i>=0&&i<P.length))i=0;
 var p=P[i];
 document.getElementById('av').textContent=p.ini;
@@ -139,6 +155,10 @@ document.getElementById('work').innerHTML=p.work.map(function(w){
 document.getElementById('revs').innerHTML=p.revs.map(function(r){
   var s='★'.repeat(parseInt(r[1],10));
   return '<div class="rev"><div class="rhead"><div class="rname">'+r[0]+'</div><div class="stars">'+s+'</div></div><p>'+r[2]+'</p></div>';
+}).join('');
+document.getElementById('svcs').innerHTML=(SVCS[i]||[]).map(function(v){
+  var m='https://wa.me/201000000000?text='+encodeURIComponent('السلام عليكم، عايز أطلب: '+v[0]+' ('+v[2]+' ج) من ملفك على سوهاج بلس.');
+  return '<div class="srowi"><div class="sinfo"><div class="sname">'+v[0]+'</div><div class="ssub">'+v[1]+'</div></div><div class="sprice">'+v[2]+' ج</div><a class="sbtn" href="'+m+'">طلب</a></div>';
 }).join('');
 document.getElementById('order').href='https://wa.me/201000000000?text='+encodeURIComponent('السلام عليكم، شفت ملفك على سوهاج بلس وعايز أطلب شغل.');
 </script>
