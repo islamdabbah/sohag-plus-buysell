@@ -201,7 +201,7 @@
     <label class="lbl">التفاصيل</label>
     <textarea class="inp" id="bsDesc" rows="4" placeholder="برجاء إدخال التفاصيل"></textarea>
     <label class="lbl">العنوان على الخريطة</label>
-    <div class="mapblock"><span class="mpin">\u25C9</span></div>
+    <div class="mapblock"><span class="mpin">◉</span></div>
     <div class="msg" id="bsFormMsg"></div>
   </div>
   <div class="bar" id="bsAddBar"><button class="add" id="bsPublish">+ نشر الإعلان</button></div>
@@ -393,7 +393,7 @@ function wireForm(){
   $('bsQ').oninput=(function(){var t;return function(){clearTimeout(t);t=setTimeout(function(){state.q=$('bsQ').value.trim();load();},350);};})();
 }
 wireForm();renderChips();load();
-window.spBS={open:openProduct,setItems:function(a){state.items=a;}};
+window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid');if(g){g.innerHTML=a.map(card).join('');g.onclick=function(e){var r=e.target.closest('.lrow');if(r)openProduct(r.getAttribute('data-id'));};}}};
 })();
 </script>
 </div>
