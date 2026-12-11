@@ -243,7 +243,7 @@
     <label class="lbl">التفاصيل</label>
     <textarea class="inp" id="bsDesc" rows="4" placeholder="برجاء إدخال التفاصيل"></textarea>
     <label class="lbl">العنوان على الخريطة</label>
-    <div class="mapblock"><span class="mpin">◉</span></div>
+    <div class="mapbox" id="bsMapBox"><div class="maddr" id="bsMapAddr">اكتب العنوان الأول عشان يظهر هنا</div><a class="mbtn" id="bsMapLink" href="#" target="_blank" rel="noopener" style="display:none">افتح في خرائط جوجل</a></div>
     <div class="okbox" id="bsOk"></div>
     <div class="erbox" id="bsErr"></div>
   </div>
@@ -464,6 +464,7 @@ function wireForm(){
       }catch(err){setErr('errPhoto','صورة إضافية مرفعتش: '+(err&&err.message||err));}
     }
   };
+  (function(){var a=$('bsAddr');if(!a)return;var upd=function(){var v=(a.value||'').trim();var t=$('bsMapAddr'),l=$('bsMapLink');if(!t||!l)return;if(v){t.textContent=v;l.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v);l.style.display='inline-block';}else{t.textContent='اكتب العنوان الأول عشان يظهر هنا';l.style.display='none';}};a.addEventListener('input',upd);a.addEventListener('change',upd);upd();})();
   $('bsCatBtn').onclick=function(){openSheet('form');};
   $('bsCatQ').oninput=renderCats;
   $('bsSheet').onclick=function(e){if(e.target===$('bsSheet'))$('bsSheet').classList.remove('on');};
