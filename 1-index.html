@@ -1000,7 +1000,6 @@ function resetAddForm(){
   setGeoText();clearErrs();
 }
 async function openAdd(id){
-  closeMenu();
   state.editing=id||null;
   show('bsAdd');
   await ensureAuth();
