@@ -18,6 +18,22 @@
 #spBS .ico:active{background:#f4f5f8}
 #spBS .ico.ghost{visibility:hidden}
 #spBS .srow{display:flex;align-items:center;gap:10px;margin-top:4px}
+#spBS .bigrow{display:flex;gap:10px;margin-top:10px}
+#spBS .bigcard{flex:1;min-width:0;border:1px solid #e7e9ea;background:#fff;border-radius:14px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;font-family:inherit}
+#spBS .bigcard .bic{font-size:26px;line-height:1}
+#spBS .bigcard .blb{font-size:14px;font-weight:800;color:#0b0f10}
+#spBS .bigcard.brand{background:var(--brand);border-color:var(--brand)}
+#spBS .bigcard.brand .blb{color:#fff}
+#spBS .seg{display:flex;gap:8px;margin-top:12px;background:#f4f5f8;border-radius:12px;padding:4px}
+#spBS .segb{flex:1;border:0;background:transparent;border-radius:9px;padding:11px 0;font-family:inherit;font-size:15px;font-weight:800;color:#5b6669;cursor:pointer}
+#spBS .segb.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+#spBS .cats{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);gap:10px;overflow-x:auto;padding:14px var(--pad) 8px;scrollbar-width:none}
+#spBS .cats::-webkit-scrollbar{display:none}
+#spBS .tile{width:98px;border:1px solid #eceef0;background:#fff;border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;font-family:inherit}
+#spBS .tile .tic{font-size:26px;line-height:1}
+#spBS .tile .tlb{font-size:12px;font-weight:700;color:#2c3336;text-align:center;line-height:1.35}
+#spBS .tile.on{border-color:var(--brand);background:#f3f8f7}
+
 #spBS .fbtn{width:54px;height:54px;flex:0 0 54px;border-radius:50%;border:1px solid #e7e9ea;background:#fff;display:grid;place-items:center;cursor:pointer;color:#0b0f10}
 #spBS .fbtn:active{background:#f4f5f8}
 #spBS .sfield{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:1px solid #e7e9ea;border-radius:999px;background:#fff;padding:0 18px;height:54px;transition:border-color .15s,box-shadow .15s}
@@ -168,9 +184,16 @@
 <div class="scr on" id="bsHome">
   <div class="top">
     <div class="tbar"><button class="ico" onclick="location.href='/'">→</button><h2>بيع واشتري</h2><button class="ico" id="bsBell" aria-label="الإشعارات">🔔</button></div>
+    <div class="bigrow">
+      <button class="bigcard" data-sec="عقارات"><span class="bic">🏠</span><span class="blb">عقارات</span></button>
+      <button class="bigcard" data-sec="سيارات"><span class="bic">🚗</span><span class="blb">سيارات</span></button>
+      <button class="bigcard brand" data-sec=""><span class="bic">🛍️</span><span class="blb">السوق العام</span></button>
+    </div>
+    <div class="seg" id="bsSeg"><button class="segb on" data-deal="buy">شراء</button><button class="segb" data-deal="rent">إيجار</button></div>
     <div class="srow"><button class="fbtn" id="bsFilter" aria-label="تصفية"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7.5 8.5V20l-3 1.5v-8z"/></svg></button><div class="sfield"><span class="si">🔍</span><input id="bsQ" placeholder="ابحث عما تريد ..."></div></div>
     <button class="addtop" id="bsAddTop">+ إضافة إعلان</button>
   </div>
+  <div class="cats" id="bsCats"></div>
   <div class="chips" id="bsChips"></div>
   <div class="list" id="bsGrid"><div class="load">…</div></div>
   <div class="bar"><button class="add" id="bsAddBtn">+ إضافة إعلان</button></div>
@@ -241,6 +264,16 @@ function renderChips(){
     c.appendChild(b);
   });
 }
+var TILES=[['موبايلات و تابلت','📱'],['وظائف','💼'],['أثاث المنزل والمكتب','🛋️'],['أجهزة إلكترونية','🔌'],['خدمات','🧰'],['تجارة و صناعة','🏭'],['هويات','🪪'],['مستلزمات أطفال','🚼'],['حيوانات أليفة','🐕'],['الموضة والجمال','👗'],['عربيات وقطع غيار','🚙'],['عقارات','🏠']];
+function renderTiles(){
+  var c=$('bsCats');if(!c)return;c.innerHTML='';
+  TILES.forEach(function(t){
+    var b=document.createElement('button');b.className='tile'+(state.cat===t[0]?' on':'');
+    b.innerHTML='<span class="tic">'+t[1]+'</span><span class="tlb">'+t[0]+'</span>';
+    b.onclick=function(){state.cat=(state.cat===t[0]?'':t[0]);renderChips();renderTiles();load();};
+    c.appendChild(b);
+  });
+}
 function money(v){return v==null?'':(Number(v)||0).toLocaleString('en-US');}
 function money(v){return v==null?'':(Number(v)||0).toLocaleString('en-US');}
 function price1(v){return v==null?'':(Number(v)||0).toFixed(1);}
@@ -261,7 +294,8 @@ async function load(){
   if(state.q)q=q.ilike('title','%'+state.q+'%');
   var r=await q;
   if(r.error){g.innerHTML='<div class="empty">'+r.error.message+'</div>';return;}
-  state.items=r.data||[];
+  var rows=r.data||[];if(state.deal==='rent')rows=rows.filter(function(x){return x.deal==='rent';});
+  state.items=rows;
   var cnt=$('bsCount');if(cnt)cnt.textContent=state.items.length?(state.items.length+' إعلان'):'';
   if(state.items.length){g.innerHTML=state.items.map(card).join('');}
   else{g.innerHTML='<div class="empty"><span class="ei">\u{1F5C2}</span><div>مفيش إعلانات في القسم ده لسه</div><button class="emptycta" id="bsEmptyAdd">+ أضف إعلانك</button></div>';
@@ -395,7 +429,9 @@ function wireForm(){
   $('bsBack2').onclick=function(){show('bsHome');};
   $('bsQ').oninput=(function(){var t;return function(){clearTimeout(t);t=setTimeout(function(){state.q=$('bsQ').value.trim();load();},350);};})();
 }
-wireForm();renderChips();load();
+wireForm();renderChips();renderTiles();load();
+document.querySelectorAll('#bsHome .bigcard').forEach(function(b){b.onclick=function(){state.cat=b.getAttribute('data-sec')||'';renderChips();renderTiles();load();};});
+document.querySelectorAll('#bsSeg .segb').forEach(function(b){b.onclick=function(){state.deal=b.getAttribute('data-deal');document.querySelectorAll('#bsSeg .segb').forEach(function(x){x.classList.toggle('on',x===b);});load();};});
 (function(){var f=$('bsFilter');if(f)f.onclick=function(){openSheet('filter');};})();
 window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid');if(g){g.innerHTML=a.map(card).join('');g.onclick=function(e){var r=e.target.closest('.lrow');if(r)openProduct(r.getAttribute('data-id'));};}}};
 })();
