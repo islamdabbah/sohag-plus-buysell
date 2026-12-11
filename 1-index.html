@@ -33,6 +33,19 @@
 #spBS .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px var(--pad) 22px;align-items:start}
 @media(min-width:620px){#spBS .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
 @media(min-width:1000px){#spBS .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:24px var(--pad) 40px}}
+#spBS .list{display:flex;flex-direction:column;gap:12px;padding:14px var(--pad) 24px}
+#spBS .lrow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #eceef0;border-radius:14px;padding:10px;cursor:pointer;transition:box-shadow .18s,border-color .18s}
+#spBS .lrow:hover{box-shadow:0 6px 16px rgba(11,15,16,.06);border-color:#e1e6e7}
+#spBS .lthumb{width:104px;height:104px;flex:0 0 104px;border-radius:10px;overflow:hidden;background:#f4f5f8;position:relative}
+#spBS .lthumb img{width:100%;height:100%;object-fit:cover;display:block}
+#spBS .lthumb .noimg{width:100%;height:100%;display:grid;place-items:center;color:#c3ccd0;font-size:24px}
+#spBS .lbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
+#spBS .lt{font-size:16px;font-weight:800;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0b0f10}
+#spBS .lloc{font-size:13px;color:#8d979b;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#spBS .lprice{font-size:16px;font-weight:800;color:#0b0f10;margin-top:1px}
+#spBS .lviews{flex:0 0 auto;display:flex;align-items:center;gap:6px;color:#5b6669;font-size:14px;font-weight:700;padding-inline-start:4px}
+#spBS .lviews .eye{font-size:15px}
+@media(min-width:1000px){#spBS .list{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
 #spBS .pcard{background:#fff;border:1px solid #eceef0;border-radius:16px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;transition:box-shadow .18s,border-color .18s}
 #spBS .pcard:hover{box-shadow:0 8px 20px rgba(11,15,16,.07);border-color:#e1e6e7}
 #spBS .pcard .ph{position:relative;aspect-ratio:1/1;background:#f4f5f8;overflow:hidden}
@@ -54,7 +67,8 @@
 #spBS .carousel img{flex:0 0 100%;width:100%;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:center;display:block}
 #spBS .counter{position:absolute;bottom:14px;inset-inline-start:14px;background:rgba(0,0,0,.35);color:#fff;font-size:12px;font-weight:700;border-radius:999px;padding:5px 12px}
 #spBS .pbody{background:#fff;padding:18px var(--pad) 26px}
-#spBS .price{font-size:26px;font-weight:800;color:var(--brand);letter-spacing:-.4px}
+#spBS .phead{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+#spBS .price{font-size:26px;flex:0 0 auto;font-weight:800;color:var(--brand);letter-spacing:-.4px}
 #spBS .ptitle{font-size:21px;font-weight:800;margin:4px 0 0;line-height:1.5;letter-spacing:-.2px}
 #spBS .loc{font-size:14px;color:#8d979b;margin-top:8px;display:flex;align-items:center;gap:6px}
 #spBS .tabs{display:flex;background:#f4f5f8;border-radius:999px;padding:5px;margin:18px 0 4px}
@@ -75,9 +89,12 @@
 #spBS .warow .ic{width:38px;height:38px;flex:0 0 38px;border-radius:50%;border:1px solid #eceef0;display:grid;place-items:center;font-size:17px;color:#5b6669}
 #spBS .warow .t{flex:1;font-size:15px;font-weight:700;color:#2c3336}
 #spBS .maphead{font-size:16px;font-weight:800;padding:18px 0 10px}
+#spBS .mapblock{height:180px;border-radius:14px;background:linear-gradient(160deg,#8fd3e8,#a9dced);display:grid;place-items:center;position:relative;overflow:hidden}
+#spBS .mapblock .mpin{width:56px;height:56px;border-radius:50%;background:rgba(0,87,85,.85);color:#fff;display:grid;place-items:center;font-size:24px;box-shadow:0 0 0 14px rgba(0,87,85,.18),0 0 0 30px rgba(0,87,85,.10)}
 #spBS .map{border-radius:14px;overflow:hidden;border:1px solid #eceef0}
 #spBS .map iframe{width:100%;height:200px;border:0;display:block}
 #spBS .form{max-width:720px;margin:0 auto;padding:4px 16px 24px}
+#spBS textarea.inp{resize:vertical;min-height:110px;line-height:1.7}
 #spBS .lbl{display:block;font-size:16px;font-weight:800;margin:20px 0 10px;color:#0b0f10}
 #spBS .lbl .r{color:#d21f1f}
 #spBS .upbox{background:var(--brand-soft);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:28px;color:var(--brand);cursor:pointer;position:relative;overflow:hidden}
@@ -109,7 +126,7 @@
 #spBS .msg{margin:12px 0;font-size:14px;font-weight:700;border-radius:12px;padding:12px 14px;display:none}
 #spBS .msg.err{display:block;background:#fee2e2;color:#991b1b}
 #spBS .msg.ok{display:block;background:#dcfce7;color:#166534}
-#spBS .empty{grid-column:1/-1;padding:60px 20px;text-align:center;color:var(--muted);font-size:14px;font-weight:700}
+#spBS .empty{padding:60px 20px;text-align:center;color:var(--muted);font-size:14px;font-weight:700}
 #spBS .empty .ei{display:block;font-size:38px;margin-bottom:10px;opacity:.45}
 #spBS .emptycta{margin-top:18px;border:1px solid #dfe6e4;background:#fff;color:var(--brand);border-radius:12px;padding:13px 24px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
 #spBS .load{padding:34px;text-align:center;color:var(--muted);font-size:13px}
@@ -151,7 +168,7 @@
     <button class="addtop" id="bsAddTop">+ إضافة إعلان</button>
   </div>
   <div class="chips" id="bsChips"></div>
-  <div class="grid" id="bsGrid"><div class="load">…</div></div>
+  <div class="list" id="bsGrid"><div class="load">…</div></div>
   <div class="bar"><button class="add" id="bsAddBtn">+ إضافة إعلان</button></div>
 </div>
 <div class="scr" id="bsProduct">
@@ -180,9 +197,13 @@
     <input class="inp" id="bsPhone" type="tel" inputmode="tel" placeholder="برجاء إدخال رقم الموبايل للاعلان">
     <label class="lbl">العنوان</label>
     <input class="inp" id="bsAddr" placeholder="مثال: شارع البحر، أمام المسجد الكبير">
+    <label class="lbl">التفاصيل</label>
+    <textarea class="inp" id="bsDesc" rows="4" placeholder="برجاء إدخال التفاصيل"></textarea>
+    <label class="lbl">العنوان على الخريطة</label>
+    <div class="mapblock"><span class="mpin">\u25C9</span></div>
     <div class="msg" id="bsFormMsg"></div>
-    <button class="publish" id="bsPublish">+ نشر الإعلان</button>
   </div>
+  <div class="bar" id="bsAddBar"><button class="add" id="bsPublish">+ نشر الإعلان</button></div>
 </div>
 
 <div class="sheetwrap" id="bsNotif"><div class="sheet"><h3>الإشعارات</h3><div class="empty" style="padding:34px 8px"><span class="ei">🔔</span>مفيش إشعارات جديدة دلوقتي</div></div></div>
@@ -217,12 +238,17 @@ function renderChips(){
   });
 }
 function money(v){return v==null?'':(Number(v)||0).toLocaleString('en-US');}
+function money(v){return v==null?'':(Number(v)||0).toLocaleString('en-US');}
+function price1(v){return v==null?'':(Number(v)||0).toFixed(1);}
 function card(it){
   var img=(it.images&&it.images[0])||'';
-  var meta=[it.section||'',it.city||''].filter(Boolean).join('<i></i>');
-  return '<div class="pcard" data-id="'+it.id+'"><div class="ph">'+(img?'<img loading="lazy" src="'+img+'" alt="">':'<div class="noimg">\u{1F6CD}</div>')+(it.auction?'<span class="badge">مزاد</span>':'')+'</div>'+
-   '<div class="pb"><div class="pt">'+(it.title||'')+'</div><div class="pp">'+(it.price!=null?(money(it.price)+' <small>ج</small>'):'')+'</div>'+
-   '<div class="pc">'+meta+'</div></div></div>';
+  var loc=it.city||it.address||'';
+  return '<div class="lrow" data-id="'+it.id+'">'+
+   '<div class="lthumb">'+(img?'<img loading="lazy" src="'+img+'" alt="">':'<div class="noimg">\u{1F6CD}</div>')+'</div>'+
+   '<div class="lbody"><div class="lt">'+(it.title||'')+'</div>'+
+   '<div class="lloc"><span>\u25C9</span><span>'+loc+'</span></div>'+
+   '<div class="lprice">'+(it.price!=null?(price1(it.price)+' ج'):'')+'</div></div>'+
+   '<div class="lviews"><span class="eye">\u{1F441}</span><span>'+(it.views||0)+'</span></div></div>';
 }
 async function load(){
   var g=$('bsGrid');g.innerHTML=new Array(10).join('<div class="skel"><div class="simg"></div><div class="stxt"></div><div class="stxt s"></div></div>');
@@ -251,8 +277,7 @@ function openProduct(id){
   var pin='<span style="font-size:14px">\u25C9</span>';
   $('bsProductBody').innerHTML=
    '<div class="carousel"><div class="slides" id="bsSlides">'+slides+'</div><div class="counter" id="bsCnt">1/'+Math.max(imgs.length,1)+'</div></div>'+
-   '<div class="pbody"><div class="price">'+(it.price!=null?(money(it.price)+' ج'):'')+'</div>'+
-   '<h3 class="ptitle">'+(it.title||'')+'</h3>'+
+   '<div class="pbody"><div class="phead"><h3 class="ptitle">'+(it.title||'')+'</h3><div class="price">'+(it.price!=null?(money(it.price)+' ج'):'')+'</div></div>'+
    '<div class="loc">'+pin+'<span>'+(it.address||it.city||'')+'</span></div>'+
    '<div class="tabs"><button class="on" id="bsTabD">التفاصيل</button><button id="bsTabC">التعليقات</button></div>'+
    '<div id="bsTabBody">'+
@@ -343,13 +368,13 @@ function wireForm(){
     if(!state.main){msg($('bsFormMsg'),'لازم صورة رئيسية للمنتج',false);return;}
     $('bsPublish').disabled=true;$('bsPublish').textContent='جاري النشر...';
     var row={owner_id:state.user.id,kind:'sell',section:state.catSel,title:t,price:Number(p),
-      contact_phone:$('bsPhone').value.trim(),address:$('bsAddr').value.trim(),
+      contact_phone:$('bsPhone').value.trim(),address:$('bsAddr').value.trim(),description:$('bsDesc').value.trim(),
       images:[state.main].concat(state.images),status:'pending'};
     var r=await sb.from('listings').insert(row);
     $('bsPublish').disabled=false;$('bsPublish').textContent='+ نشر الإعلان';
     if(r.error){msg($('bsFormMsg'),r.error.message,false);return;}
     msg($('bsFormMsg'),'تم إرسال إعلانك وبانتظار الموافقة',true);
-    $('bsTitle').value='';$('bsPrice').value='';state.main=null;state.images=[];state.catSel='';
+    $('bsTitle').value='';$('bsPrice').value='';$('bsDesc').value='';state.main=null;state.images=[];state.catSel='';
     $('bsMainUp').textContent='+';$('bsExtraRow').innerHTML='<div class="upbox extra" id="bsExtraUp">+</div>';
     $('bsExtraUp').onclick=function(){$('bsExtraFile').click();};
     $('bsCatBtn').textContent='برجاء تحديد القسم ⌄';
