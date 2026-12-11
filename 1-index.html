@@ -167,6 +167,25 @@
 #spBS .payrow{display:flex;align-items:center;gap:12px;padding:15px 2px;border-bottom:1px solid #f1f3f4;font-size:15px;font-weight:700}
 #spBS .payrow .payic{width:38px;height:38px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:13px;font-weight:800}
 #spBS .paynote{margin:14px 0 0;background:#fdf3e2;color:#8a5b00;border-radius:12px;padding:14px;font-size:13.5px;font-weight:700;line-height:1.7}
+
+#spBS .exbadge{display:inline-flex;align-items:center;gap:6px;background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:5px 11px;font-size:11.5px;font-weight:800;line-height:1}
+#spBS .exbadge .i{color:var(--brand)}
+#spBS .lbody .exbadge{margin-top:2px}
+#spBS .pex{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
+#spBS .pex .exfor{font-size:12.5px;font-weight:800;color:var(--brand);background:#fff;border:1px solid #dfe6e4;border-radius:999px;padding:5px 11px}
+#spBS .exch{border:1px solid #e7e9ea;border-radius:14px;padding:14px;margin:20px 0 0;background:#fff}
+#spBS .exhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#spBS .exhead .ext{font-size:15px;font-weight:800}
+#spBS .exhead .exs{font-size:12px;color:#8d979b;margin-top:2px}
+#spBS .exsw{position:relative;display:inline-block;width:48px;height:28px;flex:0 0 48px}
+#spBS .exsw input{position:absolute;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#spBS .exsw span{position:absolute;inset:0;background:#dfe3e4;border-radius:999px;transition:background .18s}
+#spBS .exsw span:after{content:'';position:absolute;top:3px;right:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#spBS .exsw input:checked + span{background:var(--brand)}
+#spBS .exsw input:checked + span:after{transform:translateX(-20px)}
+#spBS .exseg{display:flex;gap:8px;margin-top:14px}
+#spBS .exseg button{flex:1;border:1px solid #e7e9ea;background:#fff;border-radius:12px;padding:12px 8px;font-family:inherit;font-size:13.5px;font-weight:800;color:#5b6669;cursor:pointer}
+#spBS .exseg button.on{border-color:var(--brand);color:var(--brand);background:#f3f8f7}
 #spBS .savemsg{display:none;color:#c62828;font-size:12px;font-weight:800;padding:0 var(--pad) 8px}
 #spBS #bsSaveBtn.on{color:#e0245e}
 #spBS .i{display:inline-flex;align-items:center;justify-content:center;line-height:0}
@@ -342,6 +361,14 @@
     <input class="inp" id="bsPrice" type="number" inputmode="numeric" placeholder="برجاء إدخال سعر المنتج">
     <div class="ferr" id="errPrice"></div>
     <div class="auction"><input type="checkbox" id="bsAuction"><label for="bsAuction">هل تريد إضافته ك مزاد ؟</label></div>
+    <div class="exch">
+      <div class="exhead"><div><div class="ext">قابل للاستبدال</div><div class="exs">لو حد عنده حاجة تعجبك، تقدر تبدل</div></div>
+        <label class="exsw"><input type="checkbox" id="bsExchOk"><span></span></label></div>
+      <div id="bsExchOpts" style="display:none">
+        <div class="exseg"><button class="on" data-ex="any" id="bsExAny">لأي حاجة</button><button data-ex="for" id="bsExFor">مقابل حاجة معينة</button></div>
+        <input class="inp" id="bsExchFor" placeholder="مثال: أبدله بموبايل" style="display:none;margin-top:10px">
+      </div>
+    </div>
     <label class="lbl">القسم <span class="r">*</span></label>
     <button class="selbtn" id="bsCatBtn">برجاء تحديد القسم</button>
     <div class="ferr" id="errCat"></div>
@@ -435,7 +462,7 @@ var KEY='sb_publishable_HUvjLfNR85wiiUXorz1zDg_S3bOUZVp';
 var sb=supabase.createClient(URL_,KEY);
 var CATS=['عقارات','سيارات','موبايلات وأجهزة','أثاث المنزل والمكتب','أكل بيتي','ملابس وأحذية','مستلزمات أطفال','حيوانات','رياضة','كتب وقرطاسية','أجهزة كهربائية','أدوات منزلية','هدايا ومناسبات'];
 var $=function(id){return document.getElementById(id);};
-var state={cat:'',q:'',items:[],byId:{},cur:null,images:[],main:null,signed:false,user:null,me:null,profPic:'',savedIds:{},editing:null,coords:null};
+var state={cat:'',q:'',items:[],byId:{},cur:null,images:[],main:null,signed:false,user:null,me:null,profPic:'',savedIds:{},editing:null,coords:null,exOk:false,exMode:'any',exFor:''};
 var sheetMode='form';
 
 var SVI={
@@ -459,7 +486,8 @@ var SVI={
  trash:'M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6',
  gps:'M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z',
  home:'M4 11l8-7 8 7v8a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1z',
- wallet:'M3 8h18v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 8l2-3h12l2 3M16 13h2'
+ wallet:'M3 8h18v10a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1zM3 8l2-3h12l2 3M16 13h2',
+ swap:'M4 8h13l-3-3M20 16H7l3 3'
 };
 var WAPATH='M17.5 14.4c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.4.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.8-.8-1.4-1.7-1.5-2-.2-.3 0-.4.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5 2.9 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z';
 function svg(n,sz){var z=sz||20;return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(SVI[n]||'')+'"/></svg>';}
@@ -523,6 +551,7 @@ function card(it){
   return '<div class="lrow" data-id="'+it.id+'">'+
    '<div class="lthumb">'+(img?'<img loading="lazy" src="'+img+'" alt="">':'<img loading="lazy" src="https://islamdabbah.github.io/sohag-plus-buysell/img/placeholder.png" alt="">')+'</div>'+
    '<div class="lbody"><div class="lt">'+(it.title||'')+'</div>'+
+   (it.exchange_ok?'<span class="exbadge"><span class="i">'+svg('swap',12)+'</span>قابل للاستبدال</span>':'')+
    '<div class="lloc"><span class="i" style="color:#a9b2b5">'+svg('pin',15)+'</span><span>'+loc+'</span></div>'+
    '<div class="lprice">'+(it.price!=null?((Number(it.price)%1===0?money(it.price):price1(it.price))+' ج'):'')+'</div></div>'+
    '<div class="lviews"><span class="eye">'+svg('eye',16)+'</span><span>'+(it.views||0)+'</span></div></div>';
@@ -558,6 +587,7 @@ function openProduct(id){
    '<div class="carousel"><div class="slides" id="bsSlides">'+slides+'</div><div class="counter" id="bsCnt">1/'+Math.max(imgs.length,1)+'</div></div>'+
    '<div class="pbody"><div class="phead"><h3 class="ptitle">'+(it.title||'')+'</h3><div class="price">'+(it.price!=null?(money(it.price)+' ج'):'')+'</div></div>'+
    '<div class="loc">'+pin+'<span>'+(it.address||it.city||'')+'</span></div>'+
+   (it.exchange_ok?'<div class="pex"><span class="exbadge"><span class="i">'+svg('swap',13)+'</span>قابل للاستبدال</span>'+(it.exchange_for?'<span class="exfor">مقابل: '+esc(it.exchange_for)+'</span>':'<span class="exfor">مقابل أي حاجة</span>')+'</div>':'')+
    '<div class="tabs"><button class="on" id="bsTabD">التفاصيل</button><button id="bsTabC">التعليقات</button></div>'+
    '<div id="bsTabBody">'+
    '<div class="desc">'+(it.description||'لا يوجد وصف')+'</div>'+
@@ -849,7 +879,7 @@ function renderWallet(){
   box.innerHTML=SERVICES.map(function(x){
     return '<div class="wrow"><span class="wn">'+esc(x[0])+'</span><span class="wp'+(x[1]?'':' free')+'">'+(x[1]?x[1]+' نقطة':'مجاني')+'</span><button class="wgo" data-svc="'+esc(x[0])+'">ابدأ</button></div>';
   }).join('')+
-  '<div class="wrow"><span class="wn">إعلاناتك المسموحة</span><span class="wp">'+state_wallet.allowance+' إعلان</span><button class="wgo" id="bsWalUpgrade">ترقية</button></div>'+'<div class="wrow"><span class="wn">الاشتراك</span><span class="wp'+(state_wallet.plan&&state_wallet.plan!=='none'?'':' free')+'">'+(state_wallet.plan&&state_wallet.plan!=='none'?'مفعّل':'مش مفعّل')+'</span></div>';
+  '<div class="wrow"><span class="wn">إعلاناتك المسموحة</span><span class="wp">'+state_wallet.allowance+' إعلان</span><button class="wgo" id="bsWalUpgrade">ترقية</button></div>'+'<div class="wrow"><span class="wn">الاشتراك</span><span class="wp'+(state_wallet.plan&&state_wallet.plan!=='none'?'':' free')+'">'+(state_wallet.plan&&state_wallet.plan!=='none'?'مفع\u0651ل':'مش مفع\u0651ل')+'</span></div>';
   var tx=state_wallet.tx||[];
   $('bsWalTx').innerHTML=tx.length?tx.map(function(t){
     var up=(t.delta_points||0)>0;
@@ -946,8 +976,16 @@ function useGeo(){
     t.textContent='مقدرناش نجيب موقعك\u060C اكتب العنوان بالتفصيل';t.className='gtext';
   },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
 }
+function setExch(){
+  $('bsExchOk').checked=!!state.exOk;
+  $('bsExchOpts').style.display=state.exOk?'block':'none';
+  $('bsExAny').classList.toggle('on',state.exMode==='any');
+  $('bsExFor').classList.toggle('on',state.exMode==='for');
+  $('bsExchFor').style.display=(state.exOk&&state.exMode==='for')?'block':'none';
+  if($('bsExchFor').value!==state.exFor)$('bsExchFor').value=state.exFor||'';
+}
 function resetAddForm(){
-  state.editing=null;state.coords=null;state.main=null;state.images=[];state.catSel='';
+  state.editing=null;state.coords=null;state.main=null;state.images=[];state.catSel='';state.exOk=false;state.exMode='any';state.exFor='';setExch();
   $('bsTitle').value='';$('bsPrice').value='';$('bsDesc').value='';$('bsPhone').value='';$('bsAddr').value='';
   $('bsCatBtn').textContent='برجاء تحديد القسم';
   $('bsMainUp').innerHTML=svg('camera',34);
@@ -986,6 +1024,7 @@ async function openAdd(id){
     $('bsExtraRow').insertBefore(d,$('bsExtraUp'));
   });
   if(it.lat!=null&&it.lng!=null)state.coords={lat:it.lat,lng:it.lng};
+  state.exOk=!!it.exchange_ok;state.exFor=it.exchange_for||'';state.exMode=state.exFor?'for':'any';setExch();
   setGeoText();
   $('bsPublish').textContent='حفظ التعديلات';
 }
@@ -1004,6 +1043,10 @@ function wireProfile(){
   $('bsProfSaved').onclick=function(){openSaved();};
   $('bsBack6').onclick=function(){show('bsHome');};
   $('bsGeoBtn').onclick=function(){useGeo();};
+  $('bsExchOk').onchange=function(){state.exOk=this.checked;setExch();};
+  $('bsExAny').onclick=function(){state.exMode='any';setExch();};
+  $('bsExFor').onclick=function(){state.exMode='for';setExch();};
+  $('bsExchFor').oninput=function(){state.exFor=this.value;};
   $('bsGeoClear').onclick=function(){state.coords=null;setGeoText();};
   $('bsBack5').onclick=function(){show('bsHome');};
   $('bsSaveBtn').onclick=function(){if(state.cur)toggleSave(state.cur.id);};
@@ -1108,7 +1151,7 @@ function wireForm(){
             var lim=wrow.ad_allowance||6;
             var cnt=await sb.from('listings').select('id',{count:'exact',head:true}).eq('owner_id',state.user.id).eq('status','published').is('archived_at',null);
             if((cnt.count||0)>=lim){
-              showErr('وصلت للحد المسموح من الإعلانات ('+lim+'). تقدر ترقّي باقتك من المحفظة وتنشر براحتك.');
+              showErr('وصلت للحد المسموح من الإعلانات ('+lim+'). تقدر ترق\u0651ي باقتك من المحفظة وتنشر براحتك.');
               return;
             }
           }
