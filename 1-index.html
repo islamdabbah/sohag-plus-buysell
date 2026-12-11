@@ -539,7 +539,7 @@
 (function(){
 var URL_='https://ndymidwgdlhpttwmeyxx.supabase.co';
 var KEY='sb_publishable_HUvjLfNR85wiiUXorz1zDg_S3bOUZVp';
-var sb=supabase.createClient(URL_,KEY);
+var sb=supabase.createClient(URL_,KEY);window.__sb=sb;
 var CATS=['عقارات','سيارات','موبايلات وأجهزة','أثاث المنزل والمكتب','أكل بيتي','ملابس وأحذية','مستلزمات أطفال','حيوانات','رياضة','كتب وقرطاسية','أجهزة كهربائية','أدوات منزلية','هدايا ومناسبات'];
 var $=function(id){return document.getElementById(id);};
 var state={cat:'',q:'',items:[],byId:{},cur:null,promoted:[],promoById:{},banners:[],images:[],main:null,signed:false,user:null,me:null,profPic:'',savedIds:{},editing:null,coords:null,exOk:false,exMode:'any',exFor:''};
@@ -1598,3 +1598,75 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
 })();
 </script>
 </div>
+<script>
+(function(){
+  var sb=window.__sb; if(!sb) return;
+  var CSS='<style>.epf{display:block;margin:22px auto 0;max-width:420px;text-align:right}.epf input{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:14px 16px;border:1px solid #d8dcd8;border-radius:12px;font-family:inherit;font-size:15px;background:#fff}.epf button{display:block;width:100%;margin:8px 0 0;padding:14px 18px;border-radius:12px;border:0;background:#0f6b4f;color:#fff;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}.epf .ep2{background:transparent;color:#0f6b4f;border:1.5px solid #0f6b4f;font-weight:700}.epf .epm{font-size:13px;margin-top:10px;min-height:18px;line-height:1.6}.epf .epm.ok{color:#0a7f52}.epf .epm.err{color:#b3261e}.epf .eph{font-size:13px;opacity:.7;margin:16px 0 2px}</style>';
+  function arErr(m){
+    m=(m||'').toLowerCase();
+    if(m.indexOf('invalid login credentials')>=0) return 'البريد أو كلمة السر غلط';
+    if(m.indexOf('email not confirmed')>=0) return 'لازم تأكد بريدك الأول من الرسالة اللي بعتناها';
+    if(m.indexOf('already registered')>=0) return 'البريد ده متسجل قبل كده، جرب تسجيل الدخول';
+    if(m.indexOf('password should be')>=0) return 'كلمة السر ضعيفة، خليها 6 حروف على الأقل';
+    if(m.indexOf('rate limit')>=0||m.indexOf('too many')>=0) return 'محاولات كتير، استنى شوية وجرب تاني';
+    return 'مقدرناش نكمل: '+(m||'خطأ غير معروف');
+  }
+  function mount(host){
+    if(!host || host.querySelector('.epf')) return;
+    var wrap=document.createElement('div');
+    wrap.innerHTML=CSS+'<div class="epf">'+
+      '<div class="eph">أو بالإيميل وكلمة السر</div>'+
+      '<input type="email" autocomplete="email" placeholder="البريد الإلكتروني">'+
+      '<input type="password" autocomplete="current-password" placeholder="كلمة السر">'+
+      '<button class="ep1" type="button">دخول بالإيميل</button>'+
+      '<button class="ep2 eptog" type="button">معنديش حساب — إنشاء حساب جديد</button>'+
+      '<button class="ep2 epres" type="button">نسيت كلمة السر؟</button>'+
+      '<div class="epm"></div></div>';
+    host.appendChild(wrap);
+    var box=host.querySelector('.epf');
+    var email=box.querySelector('input[type=email]');
+    var pass=box.querySelector('input[type=password]');
+    var go=box.querySelector('.ep1');
+    var tog=box.querySelector('.eptog');
+    var res=box.querySelector('.epres');
+    var msg=box.querySelector('.epm');
+    var mode='in';
+    function say(t,ok){ msg.textContent=t; msg.className='epm '+(ok?'ok':'err'); }
+    tog.onclick=function(){
+      mode = mode==='in' ? 'up' : 'in';
+      go.textContent = mode==='in' ? 'دخول بالإيميل' : 'إنشاء الحساب';
+      tog.textContent = mode==='in' ? 'معنديش حساب — إنشاء حساب جديد' : 'عندي حساب — دخول بالإيميل';
+      pass.setAttribute('autocomplete', mode==='in'?'current-password':'new-password');
+      msg.textContent='';
+    };
+    go.onclick=async function(){
+      var e=(email.value||'').trim(), p=pass.value||'';
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){ say('اكتب بريد إلكتروني صحيح',false); return; }
+      if(p.length<6){ say('كلمة السر لازم 6 حروف على الأقل',false); return; }
+      var old=go.textContent; go.disabled=true; go.textContent='...';
+      try{
+        if(mode==='in'){
+          var r=await sb.auth.signInWithPassword({email:e,password:p});
+          if(r.error){ say(arErr(r.error.message),false); }
+          else { location.reload(); return; }
+        } else {
+          var r2=await sb.auth.signUp({email:e,password:p,options:{emailRedirectTo:location.origin+location.pathname}});
+          if(r2.error){ say(arErr(r2.error.message),false); }
+          else if(r2.data && r2.data.session){ location.reload(); return; }
+          else { say('تم إنشاء الحساب. افتح رسالة التأكيد في بريدك واضغط الرابط عشان تدخل.',true); }
+        }
+      }catch(err){ say(arErr(err&&err.message),false); }
+      go.disabled=false; go.textContent=old;
+    };
+    res.onclick=async function(){
+      var e=(email.value||'').trim();
+      if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){ say('اكتب بريدك الإلكتروني الأول عشان نبعت رابط الاستعادة',false); return; }
+      var r=await sb.auth.resetPasswordForEmail(e,{redirectTo:location.origin+location.pathname});
+      if(r.error) say(arErr(r.error.message),false);
+      else say('بعتنالك رابط استعادة على '+e,true);
+    };
+  }
+  mount(document.getElementById('bsGate'));
+  mount(document.getElementById('bsProfGate'));
+})();
+</script>
