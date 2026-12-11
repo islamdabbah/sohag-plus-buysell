@@ -188,17 +188,11 @@
 <div class="scr on" id="bsHome">
   <div class="top">
     <div class="tbar"><button class="ico" onclick="location.href='/'">→</button><h2>بيع واشتري</h2><button class="ico" id="bsBell" aria-label="الإشعارات">🔔</button></div>
-    <div class="bigrow">
-      <button class="bigcard" data-sec="عقارات"><span class="bic">🏠</span><span class="blb">عقارات</span></button>
-      <button class="bigcard" data-sec="سيارات"><span class="bic">🚗</span><span class="blb">سيارات</span></button>
-      <button class="bigcard brand" data-sec=""><span class="bic">🛍️</span><span class="blb">السوق العام</span></button>
-    </div>
     <div class="segwrap" id="bsSegWrap"><div class="seg" id="bsSeg"><button class="segb on" data-deal="buy">شراء</button><button class="segb" data-deal="rent">إيجار</button></div></div>
     <div class="srow"><button class="fbtn" id="bsFilter" aria-label="تصفية"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7.5 8.5V20l-3 1.5v-8z"/></svg></button><div class="sfield"><span class="si">🔍</span><input id="bsQ" placeholder="ابحث عما تريد ..."></div></div>
     <button class="addtop" id="bsAddTop">+ إضافة إعلان</button>
   </div>
   <div class="cats" id="bsCats"></div>
-  <div class="chips" id="bsChips"></div>
   <div class="list" id="bsGrid"><div class="load">…</div></div>
   <div class="bar"><button class="add" id="bsAddBtn">+ إضافة إعلان</button></div>
 </div>
@@ -261,7 +255,7 @@ function show(id){['bsHome','bsProduct','bsAdd'].forEach(function(k){$(k).classL
 function msg(el,txt,ok){el.textContent=txt;el.className='msg '+(ok?'ok':'err');setTimeout(function(){el.className='msg';},6000);}
 
 function renderChips(){
-  var c=$('bsChips');c.innerHTML='';
+  var c=$('bsChips');if(!c)return;c.innerHTML='';
   ['الكل'].concat(CATS).forEach(function(name){
     var b=document.createElement('button');b.className='chip'+((''+(name==='الكل'?'':name))===state.cat?' on':'');
     b.textContent=name;b.onclick=function(){state.cat=(name==='الكل'?'':name);renderChips();load();};
@@ -273,18 +267,19 @@ var CARDICONS={'عقارات':'https://cdn.jsdelivr.net/gh/microsoft/fluentui-em
 ICONS['وظائف']='https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Briefcase/3D/briefcase_3d.png';
 CARDICONS['']='https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Shopping%20bags/3D/shopping_bags_3d.png';
 var PTILES=[['عقارات عامة','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/House/3D/house_3d.png'],['شقق','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Bed/3D/bed_3d.png'],['ستوديو',''],['بنتهاوس',''],['فلل',''],['أراضي','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/National%20park/3D/national_park_3d.png'],['محلات',''],['مكاتب','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Office%20building/3D/office_building_3d.png']];
-var TILES=[['موبايلات و تابلت','📱'],['وظائف','💼'],['أثاث المنزل والمكتب','🛋️'],['أجهزة إلكترونية','🔌'],['تجارة و صناعة','🏭'],['هويات','🪪'],['مستلزمات أطفال','🚼'],['حيوانات أليفة','🐕'],['الموضة والجمال','👗'],['عربيات وقطع غيار','🚙'],['عقارات','🏠']];
+var CTILES=[['سيارات جديدة','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Oncoming%20automobile/3D/oncoming_automobile_3d.png'],['سيارات مستعملة','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Oncoming%20bus/3D/oncoming_bus_3d.png'],['إيجار سيارات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Minibus/3D/minibus_3d.png'],['قطع غيار','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Wrench/3D/wrench_3d.png'],['صيانة','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Hammer%20and%20wrench/3D/hammer_and_wrench_3d.png'],['إطارات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Gear/3D/gear_3d.png'],['بطاريات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Battery/3D/battery_3d.png'],['زيوت','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Oil%20drum/3D/oil_drum_3d.png'],['اكسسوارات سيارات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Gem%20stone/3D/gem_stone_3d.png'],['موتوسيكلات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Motorcycle/3D/motorcycle_3d.png']];
+var TILES=[['موبايلات و تابلت','📱'],['أثاث المنزل والمكتب','🛋️'],['أجهزة إلكترونية','🔌'],['تجارة و صناعة','🏭'],['هويات','🪪'],['مستلزمات أطفال','🚼'],['حيوانات أليفة','🐕'],['الموضة والجمال','👗'],['عربيات وقطع غيار','🚙'],['عقارات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/House/3D/house_3d.png'],['سيارات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Oncoming%20bus/3D/oncoming_bus_3d.png']];
 function renderTiles(){
   var c=$('bsCats');if(!c)return;c.innerHTML='';
   var w=$('bsSegWrap');if(w)w.style.display=(state.cat==='عقارات')?'block':'none';
-  var list=(state.cat==='عقارات')?PTILES:TILES;
+  var list=(state.cat==='عقارات')?PTILES:(state.cat==='سيارات'?CTILES:TILES);
   list.forEach(function(t){
     var b=document.createElement('button');
-    var active=(state.cat==='عقارات')?(state.sub===t[0]):(state.cat===t[0]);
+    var active=((state.cat==='عقارات'||state.cat==='سيارات')?(state.sub===t[0]):(state.cat===t[0]));
     b.className='tile'+(active?' on':'')+(t[1]?'':' noicon');
     b.innerHTML=(t[1]?'<img class="tic-img" alt="" src="'+t[1]+'">':'')+'<span class="tlb">'+t[0]+'</span>';
     b.onclick=function(){
-      if(state.cat==='عقارات'){state.sub=(state.sub===t[0]?'':t[0]);}
+      if(state.cat==='عقارات'||state.cat==='سيارات'){state.sub=(state.sub===t[0]?'':t[0]);}
       else{state.cat=(state.cat===t[0]?'':t[0]);state.sub='';}
       renderChips();renderTiles();load();
     };
@@ -448,7 +443,6 @@ function wireForm(){
   $('bsQ').oninput=(function(){var t;return function(){clearTimeout(t);t=setTimeout(function(){state.q=$('bsQ').value.trim();load();},350);};})();
 }
 wireForm();renderChips();renderTiles();load();
-document.querySelectorAll('#bsHome .bigcard').forEach(function(b){var u=CARDICONS[b.getAttribute('data-sec')];if(u){b.querySelector('.bic').outerHTML='<img class="bic-img" alt="" src="'+u+'">';}b.onclick=function(){state.cat=b.getAttribute('data-sec')||'';renderChips();renderTiles();load();};});
 document.querySelectorAll('#bsSeg .segb').forEach(function(b){b.onclick=function(){state.deal=b.getAttribute('data-deal');document.querySelectorAll('#bsSeg .segb').forEach(function(x){x.classList.toggle('on',x===b);});load();};});
 (function(){var f=$('bsFilter');if(f)f.onclick=function(){openSheet('filter');};})();
 window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid');if(g){g.innerHTML=a.map(card).join('');g.onclick=function(e){var r=e.target.closest('.lrow');if(r)openProduct(r.getAttribute('data-id'));};}}};
