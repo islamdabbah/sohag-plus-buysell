@@ -182,7 +182,7 @@ function fmtDate(s){
   try{return new Intl.DateTimeFormat('ar-EG',{day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit'}).format(d);}
   catch(e){return d.toLocaleString();}
 }
-function fmtNum(n){var v=Number(n||0);try{return new Intl.NumberFormat('ar-EG').format(v);}catch(e){return String(v);}}
+function fmtNum(n){var v=Number(n||0);try{return new Intl.NumberFormat('en-US').format(v);}catch(e){return String(v);}}
 function pill(st){return '<span class="pill '+(st||'pending')+'">'+esc(STATUS[st]||st||'بانتظار الاعتماد')+'</span>';}
 function showErr(m){var e=$('#err');e.textContent=m;e.style.display='block';setTimeout(function(){e.style.display='none';},7000);}
 function showOk(m){var e=$('#okmsg');e.textContent=m;e.style.display='block';setTimeout(function(){e.style.display='none';},5000);}
@@ -298,7 +298,7 @@ function listingRow(x){
     '<span class="pill kind">'+esc(KIND[x.kind]||x.kind||'')+'</span>'+promoBadge+'</div>'+
     '<div class="meta">'+esc(nz(x.section,'قسم غير محدد'))+(x.subtype?' / '+esc(x.subtype):'')+' · '+esc(nz(x.address,'عنوان غير محدد'))+' · '+esc(nz(x.contact_phone||x.whatsapp,'بلا رقم'))+'</div>'+
     '<div class="meta">'+esc((x.description||'').slice(0,160)||'لا يوجد وصف')+'</div>'+
-    '<div class="meta">السعر: '+esc(nz(x.price,'غير محدد'))+' · أُضيف: '+esc(fmtDate(x.created_at))+' · مشاهدات: '+esc(fmtNum(x.views))+'</div>'+
+    '<div class="meta">السعر: '+esc(x.price==null||x.price===''?'غير محدد':fmtNum(x.price)+' ج')+' · أُضيف: '+esc(fmtDate(x.created_at))+' · مشاهدات: '+esc(fmtNum(x.views))+'</div>'+
     '<div class="acts">'+acts+'</div></div></div>';
 }
 
@@ -330,7 +330,7 @@ function renderPromo(){
       :'<button class="btn warn" data-act="promoStop" data-id="'+x.id+'">إيقاف الترويج</button>';
     return '<div class="row"><div class="grow"><div class="name">'+esc(nz(x.title,'بلا عنوان'))+
       '<span class="pill '+(x.promotion_status==='approved'?'published':'promo')+'">'+(x.promotion_status==='approved'?'مروَّج':'طلب جديد')+'</span></div>'+
-      '<div class="meta">السعر المطلوب: '+esc(nz(x.promotion_price,'غير محدد'))+' · طُلب: '+esc(fmtDate(x.promotion_requested_at))+'</div>'+
+      '<div class="meta">السعر المطلوب: '+esc(x.promotion_price==null?'غير محدد':fmtNum(x.promotion_price)+' ج')+' · طُلب: '+esc(fmtDate(x.promotion_requested_at))+'</div>'+
       '<div class="meta">'+esc(nz(x.section,'قسم غير محدد'))+' · '+esc(nz(x.contact_phone||x.whatsapp,'بلا رقم'))+'</div>'+
       '<div class="acts">'+acts+'</div></div></div>';
   }).join('');
