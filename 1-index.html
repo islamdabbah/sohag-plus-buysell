@@ -68,9 +68,9 @@
 #spBS .lthumb img{width:100%;height:100%;object-fit:cover;display:block}
 #spBS .lthumb .noimg{width:100%;height:100%;display:grid;place-items:center;color:#c3ccd0;font-size:24px}
 #spBS .lbody{flex:1;min-width:0;display:flex;flex-direction:column;gap:5px}
-#spBS .lt{font-size:16px;font-weight:800;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#0b0f10}
+#spBS .lt{font-size:16px;font-weight:800;line-height:1.4;color:#0b0f10;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #spBS .lloc{font-size:13px;color:#8d979b;display:flex;align-items:center;gap:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-#spBS .lprice{font-size:16px;font-weight:800;color:#0b0f10;margin-top:1px}
+#spBS .lprice{font-size:16px;font-weight:800;color:var(--brand);margin-top:1px}
 #spBS .lviews{flex:0 0 auto;display:flex;align-items:center;gap:6px;color:#5b6669;font-size:14px;font-weight:700;padding-inline-start:4px}
 #spBS .lviews .eye{font-size:15px}
 @media(min-width:1000px){#spBS .list{display:grid;grid-template-columns:1fr 1fr;gap:16px}}
@@ -314,7 +314,7 @@ function card(it){
    '<div class="lthumb">'+(img?'<img loading="lazy" src="'+img+'" alt="">':'<div class="noimg">\u{1F6CD}</div>')+'</div>'+
    '<div class="lbody"><div class="lt">'+(it.title||'')+'</div>'+
    '<div class="lloc"><span>\u25C9</span><span>'+loc+'</span></div>'+
-   '<div class="lprice">'+(it.price!=null?(price1(it.price)+' ج'):'')+'</div></div>'+
+   '<div class="lprice">'+(it.price!=null?((Number(it.price)%1===0?money(it.price):price1(it.price))+' ج'):'')+'</div></div>'+
    '<div class="lviews"><span class="eye">\u{1F441}</span><span>'+(it.views||0)+'</span></div></div>';
 }
 async function load(){
