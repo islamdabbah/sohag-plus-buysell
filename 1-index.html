@@ -97,6 +97,13 @@
 #spBS .shead2 .sname{font-size:19px;font-weight:800}
 #spBS .shead2 .scount{font-size:13px;color:var(--muted)}
 
+#spBS #bsBell{position:relative}
+#spBS .badge{position:absolute;top:3px;inset-inline-end:3px;min-width:16px;height:16px;border-radius:999px;background:#e0245e;color:#fff;font-size:10px;font-weight:800;display:grid;place-items:center;padding:0 4px;line-height:1}
+#spBS .nrow{padding:14px 2px;border-bottom:1px solid #f1f3f4}
+#spBS .nrow:last-child{border-bottom:0}
+#spBS .nrow .nt{font-size:15px;font-weight:800}
+#spBS .nrow .nb{font-size:14px;color:#5b6669;line-height:1.7;margin-top:4px}
+#spBS .nrow .nd{font-size:12px;color:#9aa3a7;margin-top:6px}
 #spBS .savemsg{display:none;color:#c62828;font-size:12px;font-weight:800;padding:0 var(--pad) 8px}
 #spBS #bsSaveBtn.on{color:#e0245e}
 #spBS .i{display:inline-flex;align-items:center;justify-content:center;line-height:0}
@@ -239,7 +246,7 @@
 
 <div class="scr on" id="bsHome">
   <div class="top">
-    <div class="tbar"><button class="ico" id="bsBackHome" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2 id="bsTopTitle">بيع واشتري</h2><button class="ico" id="bsSavedBtn" aria-label="المحفوظات"><span class="i" data-ic="heart" data-sz="22"></span></button><button class="avbtn" id="bsMe" aria-label="حسابي"></button><button class="ico" id="bsBell" aria-label="الإشعارات"><span class="i" data-ic="bell" data-sz="22"></span></button></div>
+    <div class="tbar"><button class="ico" id="bsBackHome" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2 id="bsTopTitle">بيع واشتري</h2><button class="ico" id="bsSavedBtn" aria-label="المحفوظات"><span class="i" data-ic="heart" data-sz="22"></span></button><button class="avbtn" id="bsMe" aria-label="حسابي"></button><button class="ico" id="bsBell" aria-label="الإشعارات"><span class="i" data-ic="bell" data-sz="22"></span><span class="badge" id="bsBellBadge" style="display:none"></span></button></div>
     <div class="segwrap" id="bsSegWrap"><div class="seg" id="bsSeg"><button class="segb on" data-deal="buy">شراء</button><button class="segb" data-deal="rent">إيجار</button></div></div>
     <div class="srow"><button class="fbtn" id="bsFilter" aria-label="تصفية"><span class="i" data-ic="filter" data-sz="20"></span></button><div class="sfield"><span class="si"><span class="i" data-ic="search" data-sz="18"></span></span><input id="bsQ" placeholder="ابحث عما تريد ..."></div></div>
     <button class="addtop" id="bsAddTop">+ إضافة إعلان</button>
@@ -319,7 +326,7 @@
   <div class="top"><div class="tbar"><button class="ico" id="bsBack5" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>المحفوظات</h2><span class="ico ghost"></span></div></div>
   <div id="bsSavedBody"></div>
 </div>
-<div class="sheetwrap" id="bsNotif"><div class="sheet"><button class="sclose" id="bsNotifX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button><h3>الإشعارات</h3><div class="empty" style="padding:34px 8px"><span class="ei"><span class="i" data-ic="bell" data-sz="34"></span></span>مفيش إشعارات جديدة دلوقتي</div></div></div>
+<div class="sheetwrap" id="bsNotif"><div class="sheet"><button class="sclose" id="bsNotifX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button><h3>الإشعارات</h3><div id="bsNotifBody"></div></div></div>
 <div class="sheetwrap" id="bsSheet"><div class="sheet"><button class="sclose" id="bsSheetX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button>
   <h3>اختر القسم</h3>
   <div class="ssearch"><input id="bsCatQ" placeholder="البحث في الأقسام..."><span class="i" data-ic="search" data-sz="18"></span></div>
@@ -679,6 +686,59 @@ async function openSaved(){
     :'<div class="empty"><span class="ei">'+svg('heart',34)+'</span><div>الإعلانات اللي حفظتها مش متاحة دلوقتي</div></div>';
   var l=$('bsSavedList');if(l)l.onclick=function(e){var row=e.target.closest('.lrow');if(row)openProduct(row.getAttribute('data-id'));};
 }
+
+function whenText(ts){
+  if(!ts)return '';
+  var d=new Date(ts),m=Math.round((Date.now()-d.getTime())/60000);
+  if(m<1)return 'الآن';
+  if(m<60)return 'منذ '+m+' دقيقة';
+  var h=Math.round(m/60);if(h<24)return 'منذ '+h+' ساعة';
+  var dd=Math.round(h/24);if(dd<30)return 'منذ '+dd+' يوم';
+  try{return d.toLocaleDateString('ar-EG');}catch(e){return d.toISOString().slice(0,10);}
+}
+async function loadNotifs(){
+  var b=$('bsBellBadge');
+  if(!state.signed){if(b)b.style.display='none';return 0;}
+  try{
+    var r=await sb.from('notifications').select('id,title,body,created_at,read_at').order('created_at',{ascending:false}).limit(30);
+    if(r.error){return 0;}
+    state.notifs=r.data||[];
+    var unread=state.notifs.filter(function(x){return !x.read_at;}).length;
+    if(b){b.textContent=unread?String(unread>9?'9+':unread):'';b.style.display=unread?'grid':'none';}
+    return unread;
+  }catch(e){return 0;}
+}
+function renderNotifs(){
+  var box=$('bsNotifBody');if(!box)return;
+  if(!state.signed){
+    box.innerHTML='<div class="gate" style="padding:30px 10px"><p>سجل دخولك عشان تشوف إشعاراتك</p><button id="bsNotifSignIn">تسجيل الدخول بجوجل</button></div>';
+    $('bsNotifSignIn').onclick=function(){sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});};
+    return;
+  }
+  var rows=state.notifs||[];
+  if(!rows.length){box.innerHTML='<div class="empty" style="padding:34px 8px"><span class="ei">'+svg('bell',34)+'</span><div>مفيش إشعارات جديدة دلوقتي</div></div>';return;}
+  box.innerHTML=rows.map(function(n){
+    return '<div class="nrow"><div class="nt">'+esc(n.title||'')+'</div>'+(n.body?'<div class="nb">'+esc(n.body)+'</div>':'')+'<div class="nd">'+esc(whenText(n.created_at))+'</div></div>';
+  }).join('');
+}
+async function openNotifs(){
+  $('bsNotif').classList.add('on');
+  await loadNotifs();
+  renderNotifs();
+  if(!state.signed)return;
+  var unread=(state.notifs||[]).filter(function(x){return !x.read_at;});
+  if(!unread.length)return;
+  var now=new Date().toISOString();
+  var r=await sb.from('notifications').update({read_at:now}).is('read_at',null);
+  if(r.error){
+    var box=$('bsNotifBody');
+    if(box)box.insertAdjacentHTML('afterbegin','<div class="erbox" style="display:block;margin:0 0 10px">مقدرناش نعلم الإشعارات كمقروءة: '+esc(r.error.message)+'</div>');
+    return;
+  }
+  (state.notifs||[]).forEach(function(x){if(!x.read_at)x.read_at=now;});
+  var b=$('bsBellBadge');if(b){b.style.display='none';b.textContent='';}
+  renderNotifs();
+}
 function wireProfile(){
   $('bsMe').onclick=function(){openProfile();};
   $('bsSavedBtn').onclick=function(){openSaved();};
@@ -794,14 +854,14 @@ function wireForm(){
   
   $('bsNotifX').onclick=function(){$('bsNotif').classList.remove('on');};
   $('bsSheetX').onclick=function(){$('bsSheet').classList.remove('on');};
-  $('bsBell').onclick=function(){$('bsNotif').classList.add('on');};
+  $('bsBell').onclick=function(){openNotifs();};
   $('bsNotif').onclick=function(e){if(e.target===$('bsNotif'))$('bsNotif').classList.remove('on');};
   $('bsShare').onclick=async function(){var d={title:'بيع واشتري - سوهاج بلس',url:location.href};if(navigator.share){try{await navigator.share(d);}catch(e){}}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);}};
   $('bsBack1').onclick=function(){show('bsHome');};
   $('bsBack2').onclick=function(){show('bsHome');};
   $('bsQ').oninput=(function(){var t;return function(){clearTimeout(t);t=setTimeout(function(){state.q=$('bsQ').value.trim();load();},350);};})();
 }
-paintIcons();wireForm();wireProfile();renderChips();renderTiles();load();loadMe().then(loadSaved);
+paintIcons();wireForm();wireProfile();renderChips();renderTiles();load();loadMe().then(function(){loadSaved();loadNotifs();});
 (function(){var b=$('bsBackHome');if(b)b.onclick=function(){if(state.cat||state.sub){state.cat='';state.sub='';state.q='';var q=$('bsQ');if(q)q.value='';renderTiles();load();window.scrollTo(0,0);}else{location.href='/';}};})();
 document.querySelectorAll('#bsSeg .segb').forEach(function(b){b.onclick=function(){state.deal=b.getAttribute('data-deal');document.querySelectorAll('#bsSeg .segb').forEach(function(x){x.classList.toggle('on',x===b);});load();};});
 (function(){var f=$('bsFilter');if(f)f.onclick=function(){openSheet('filter');};})();
