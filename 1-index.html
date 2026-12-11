@@ -121,9 +121,12 @@
 #spBS .mrow{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #eceef0;border-radius:14px;background:#fff}
 #spBS .mrow .lthumb{width:72px;height:72px;flex:0 0 72px}
 #spBS .mrow .mt{font-size:15px;font-weight:800;line-height:1.4}
-#spBS .mrow .macts{display:flex;gap:8px;margin-top:8px}
-#spBS .mbtn2{border:1px solid #dfe6e4;background:#fff;color:var(--brand);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
-#spBS .mbtn2.del{color:#a12622;border-color:#f3c2c2}
+#spBS .mrow .macts{display:flex;align-items:center;gap:4px;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+#spBS .mbtn2{border:0;background:transparent;color:var(--brand);border-radius:8px;padding:7px 11px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
+#spBS .mbtn2:active{background:var(--brand-soft)}
+#spBS .mbtn2.del{color:#8c2f2b;margin-inline-start:auto;border-inline-start:1px solid var(--line);border-radius:0 8px 8px 0;padding-inline-start:13px}
+#spBS .upbox .updel{position:absolute;top:6px;inset-inline-start:6px;width:26px;height:26px;border:0;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-family:inherit;font-size:16px;font-weight:700;line-height:1;padding:0;display:grid;place-items:center;cursor:pointer;z-index:2}
+
 #spBS .geo{display:flex;align-items:center;gap:10px;margin:12px 0 0;flex-wrap:wrap}
 #spBS .geo .gbtn{border:1px solid #dfe6e4;background:#fff;color:var(--brand);border-radius:999px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px}
 #spBS .geo .gtext{font-size:13px;color:#8d979b;font-weight:700}
@@ -1347,13 +1350,33 @@ function setExch(){
   $('bsExchFor').style.display=(state.exOk&&state.exMode==='for')?'block':'none';
   if($('bsExchFor').value!==state.exFor)$('bsExchFor').value=state.exFor||'';
 }
+function photoDel(host,onDel){
+  var b=document.createElement('button');
+  b.type='button';b.className='updel';b.setAttribute('aria-label','احذف الصورة');b.textContent='\u00d7';
+  b.onclick=function(e){e.stopPropagation();e.preventDefault();onDel();};
+  host.appendChild(b);
+}
+function renderPhotos(){
+  var m=$('bsMainUp');
+  m.innerHTML=state.main?('<img src="'+esc(state.main)+'" alt="">'):svg('camera',34);
+  if(state.main)photoDel(m,function(){
+    state.main=state.images.length?state.images.shift():null;
+    renderPhotos();
+  });
+  var row=$('bsExtraRow');
+  row.innerHTML='<div class="upbox extra" id="bsExtraUp">'+svg('plus',26)+'</div>';
+  $('bsExtraUp').onclick=function(){$('bsExtraFile').click();};
+  state.images.forEach(function(u,i){
+    var d=document.createElement('div');d.className='upbox extra';d.innerHTML='<img src="'+esc(u)+'" alt="">';
+    photoDel(d,function(){state.images.splice(i,1);renderPhotos();});
+    row.insertBefore(d,$('bsExtraUp'));
+  });
+}
 function resetAddForm(){
   state.editing=null;state.coords=null;state.main=null;state.images=[];state.catSel='';state.exOk=false;state.exMode='any';state.exFor='';setExch();
   $('bsTitle').value='';$('bsPrice').value='';$('bsDesc').value='';$('bsPhone').value='';$('bsAddr').value='';
   $('bsCatBtn').textContent='برجاء تحديد القسم';
-  $('bsMainUp').innerHTML=svg('camera',34);
-  $('bsExtraRow').innerHTML='<div class="upbox extra" id="bsExtraUp">'+svg('plus',26)+'</div>';
-  $('bsExtraUp').onclick=function(){$('bsExtraFile').click();};
+  renderPhotos();
   $('bsPublish').textContent='+ نشر الإعلان';
   setGeoText();clearErrs();
 }
@@ -1380,11 +1403,7 @@ async function openAdd(id){
   $('bsCatBtn').textContent=it.section||'برجاء تحديد القسم';
   var imgs=(it.images||[]).filter(Boolean);
   state.main=imgs[0]||null;state.images=imgs.slice(1);
-  if(state.main)$('bsMainUp').innerHTML='<img src="'+esc(state.main)+'" alt="">';
-  state.images.forEach(function(u){
-    var d=document.createElement('div');d.className='upbox extra';d.innerHTML='<img src="'+esc(u)+'" alt="">';
-    $('bsExtraRow').insertBefore(d,$('bsExtraUp'));
-  });
+  renderPhotos();
   if(it.lat!=null&&it.lng!=null)state.coords={lat:it.lat,lng:it.lng};
   state.exOk=!!it.exchange_ok;state.exFor=it.exchange_for||'';state.exMode=state.exFor?'for':'any';setExch();
   setGeoText();
@@ -1481,16 +1500,14 @@ function wireForm(){
     var f=e.target.files&&e.target.files[0];if(!f)return;
     clearErrs();setErr('errPhoto','');
     $('bsMainUp').innerHTML='<span class="upwait">جاري تجهيز الصورة...</span>';
-    try{state.main=await upload(f);$('bsMainUp').innerHTML='<img src="'+state.main+'" alt="">';}
+    try{state.main=await upload(f);renderPhotos();}
     catch(err){state.main=null;$('bsMainUp').innerHTML='<span class="upwait">مقدرناش نرفع الصورة</span>';setErr('errPhoto','الصورة مرفعتش: '+(err&&err.message||err)+' \u2014 جر\u0651ب صورة تانية');}
   };
   $('bsExtraFile').onchange=async function(e){
     var files=Array.prototype.slice.call(e.target.files||[]).slice(0,5);
     for(var i=0;i<files.length;i++){
-      try{var u=await upload(files[i]);state.images.push(u);
-        var d=document.createElement('div');d.className='upbox extra';d.innerHTML='<img src="'+u+'" alt="">';
-        $('bsExtraRow').insertBefore(d,$('bsExtraUp'));
-      }catch(err){setErr('errPhoto','صورة إضافية مرفعتش: '+(err&&err.message||err));}
+      try{var u=await upload(files[i]);state.images.push(u);renderPhotos();}
+      catch(err){setErr('errPhoto','صورة إضافية مرفعتش: '+(err&&err.message||err));}
     }
   };
   (function(){var a=$('bsAddr');if(!a)return;var upd=function(){var v=(a.value||'').trim();var t=$('bsMapAddr'),l=$('bsMapLink');if(!t||!l)return;if(v){t.textContent=v;l.href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(v);l.style.display='inline-block';}else{t.textContent='اكتب العنوان الأول عشان يظهر هنا';l.style.display='none';}};a.addEventListener('input',upd);a.addEventListener('change',upd);upd();})();
