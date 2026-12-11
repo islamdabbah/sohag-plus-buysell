@@ -96,6 +96,11 @@
 #spBS .shead2 .pav{width:88px;height:88px;font-size:30px}
 #spBS .shead2 .sname{font-size:19px;font-weight:800}
 #spBS .shead2 .scount{font-size:13px;color:var(--muted)}
+
+#spBS .i{display:inline-flex;align-items:center;justify-content:center;line-height:0}
+#spBS .i svg{display:block}
+#spBS .sheet .sclose{position:absolute;top:12px;inset-inline-start:12px;width:34px;height:34px;border:0;background:#f4f5f8;color:#5b6669;border-radius:50%;cursor:pointer;display:grid;place-items:center;z-index:2}
+#spBS .upbox .i{color:var(--brand)}
 @media(min-width:1000px){#spBS .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:24px var(--pad) 40px}}
 #spBS .list{display:flex;flex-direction:column;gap:12px;padding:14px var(--pad) 24px}
 #spBS .lrow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #eceef0;border-radius:14px;padding:10px;cursor:pointer;transition:box-shadow .18s,border-color .18s}
@@ -232,9 +237,9 @@
 
 <div class="scr on" id="bsHome">
   <div class="top">
-    <div class="tbar"><button class="ico" id="bsBackHome">→</button><h2 id="bsTopTitle">بيع واشتري</h2><button class="avbtn" id="bsMe" aria-label="حسابي"></button><button class="ico" id="bsBell" aria-label="الإشعارات">🔔</button></div>
+    <div class="tbar"><button class="ico" id="bsBackHome" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2 id="bsTopTitle">بيع واشتري</h2><button class="avbtn" id="bsMe" aria-label="حسابي"></button><button class="ico" id="bsBell" aria-label="الإشعارات"><span class="i" data-ic="bell" data-sz="22"></span></button></div>
     <div class="segwrap" id="bsSegWrap"><div class="seg" id="bsSeg"><button class="segb on" data-deal="buy">شراء</button><button class="segb" data-deal="rent">إيجار</button></div></div>
-    <div class="srow"><button class="fbtn" id="bsFilter" aria-label="تصفية"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7.5 8.5V20l-3 1.5v-8z"/></svg></button><div class="sfield"><span class="si">🔍</span><input id="bsQ" placeholder="ابحث عما تريد ..."></div></div>
+    <div class="srow"><button class="fbtn" id="bsFilter" aria-label="تصفية"><span class="i" data-ic="filter" data-sz="20"></span></button><div class="sfield"><span class="si"><span class="i" data-ic="search" data-sz="18"></span></span><input id="bsQ" placeholder="ابحث عما تريد ..."></div></div>
     <button class="addtop" id="bsAddTop">+ إضافة إعلان</button>
   </div>
   <div class="cats" id="bsCats"></div>
@@ -242,20 +247,20 @@
   <div class="bar"><button class="add" id="bsAddBtn">+ إضافة إعلان</button></div>
 </div>
 <div class="scr" id="bsProduct">
-  <div class="top"><div class="tbar"><button class="ico" id="bsBack1">→</button><h2>تفاصيل المنتج</h2><button class="ico" id="bsShare" aria-label="مشاركة">↗</button></div></div>
+  <div class="top"><div class="tbar"><button class="ico" id="bsBack1" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>تفاصيل المنتج</h2><button class="ico" id="bsShare" aria-label="مشاركة"><span class="i" data-ic="share" data-sz="22"></span></button></div></div>
   <div id="bsProductBody"></div>
   <div class="bar"><button class="add" id="bsOrderBtn">أطلب الآن</button></div>
 </div>
 <div class="scr" id="bsAdd">
-  <div class="top"><div class="tbar"><button class="ico" id="bsBack2">→</button><h2>إضافة إعلان</h2><span class="ico ghost"></span></div></div>
+  <div class="top"><div class="tbar"><button class="ico" id="bsBack2" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>إضافة إعلان</h2><span class="ico ghost"></span></div></div>
   <div id="bsGate" class="gate" style="display:none"><p>لازم تسجل دخول الأول عشان تنشر إعلان</p><button id="bsSignIn">تسجيل الدخول بجوجل</button></div>
   <div class="form" id="bsForm" style="display:none">
     <label class="lbl">صورة المنتج الرئيسية <span class="r">*</span></label>
-    <div class="upbox main" id="bsMainUp">+</div>
+    <div class="upbox main" id="bsMainUp"><span class="i" data-ic="camera" data-sz="34"></span></div>
     <div class="ferr" id="errPhoto"></div>
     <input type="file" id="bsMainFile" accept="image/*" style="display:none">
     <label class="lbl">صور المنتج</label>
-    <div class="uprow" id="bsExtraRow"><div class="upbox extra" id="bsExtraUp">+</div></div>
+    <div class="uprow" id="bsExtraRow"><div class="upbox extra" id="bsExtraUp"><span class="i" data-ic="plus" data-sz="26"></span></div></div>
     <input type="file" id="bsExtraFile" accept="image/*" multiple style="display:none">
     <label class="lbl">إسم المنتج <span class="r">*</span></label>
     <input class="inp" id="bsTitle" placeholder="برجاء إدخال اسم المنتج">
@@ -283,7 +288,7 @@
 
 
 <div class="scr" id="bsProfile">
-  <div class="top"><div class="tbar"><button class="ico" id="bsBack3">→</button><h2>حسابي</h2><span class="ico ghost"></span></div></div>
+  <div class="top"><div class="tbar"><button class="ico" id="bsBack3" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>حسابي</h2><span class="ico ghost"></span></div></div>
   <div class="coverwrap"><div class="cover" id="bsProfCover"></div><button class="chgcov" id="bsProfCoverBtn">تغيير الغلاف</button></div>
   <input type="file" id="bsProfCoverFile" accept="image/*" style="display:none">
   <div id="bsProfGate" class="gate" style="display:none"><p>سجل دخولك عشان تعدل بياناتك</p><button id="bsProfSignIn">تسجيل الدخول بجوجل</button></div>
@@ -304,13 +309,13 @@
   <div class="bar" id="bsProfBar" style="display:none"><button class="add" id="bsProfSave">حفظ</button></div>
 </div>
 <div class="scr" id="bsSeller">
-  <div class="top"><div class="tbar"><button class="ico" id="bsBack4">→</button><h2>صفحة البائع</h2><span class="ico ghost"></span></div></div>
+  <div class="top"><div class="tbar"><button class="ico" id="bsBack4" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>صفحة البائع</h2><span class="ico ghost"></span></div></div>
   <div id="bsSellerBody"></div>
 </div>
-<div class="sheetwrap" id="bsNotif"><div class="sheet"><h3>الإشعارات</h3><div class="empty" style="padding:34px 8px"><span class="ei">🔔</span>مفيش إشعارات جديدة دلوقتي</div></div></div>
-<div class="sheetwrap" id="bsSheet"><div class="sheet">
+<div class="sheetwrap" id="bsNotif"><div class="sheet"><button class="sclose" id="bsNotifX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button><h3>الإشعارات</h3><div class="empty" style="padding:34px 8px"><span class="ei"><span class="i" data-ic="bell" data-sz="34"></span></span>مفيش إشعارات جديدة دلوقتي</div></div></div>
+<div class="sheetwrap" id="bsSheet"><div class="sheet"><button class="sclose" id="bsSheetX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button>
   <h3>اختر القسم</h3>
-  <div class="ssearch"><input id="bsCatQ" placeholder="البحث في الأقسام..."><span>⌕</span></div>
+  <div class="ssearch"><input id="bsCatQ" placeholder="البحث في الأقسام..."><span class="i" data-ic="search" data-sz="18"></span></div>
   <div id="bsCatList"></div>
 </div></div>
 </div>
@@ -325,6 +330,27 @@ var CATS=['عقارات','سيارات','موبايلات وأجهزة','أثا�
 var $=function(id){return document.getElementById(id);};
 var state={cat:'',q:'',items:[],byId:{},cur:null,images:[],main:null,signed:false,user:null,me:null,profPic:''};
 var sheetMode='form';
+
+var ICONS={
+ back:'M5 12h14M13 6l6 6-6 6',
+ bell:'M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0',
+ search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.6-3.6',
+ filter:'M3 5h18l-7.5 8.5V20l-3 1.5v-8z',
+ share:'M12 15V4M8 8l4-4 4 4M5 13v6a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-6',
+ close:'M6 6l12 12M18 6L6 18',
+ phone:'M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z',
+ eye:'M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z',
+ pin:'M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11zM12 7.4a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2z',
+ camera:'M4 8h3l1.6-2h6.8L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM12 9.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8z',
+ plus:'M12 5v14M5 12h14',
+ chev:'M15 6l-6 6 6 6',
+ box:'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',
+ person:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6 8-6s8 2 8 6'
+};
+var WAPATH='M17.5 14.4c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.4.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.8-.8-1.4-1.7-1.5-2-.2-.3 0-.4.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5 2.9 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z';
+function svg(n,sz){var z=sz||20;return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(ICONS[n]||'')+'"/></svg>';}
+function svgWa(sz){var z=sz||20;return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="'+WAPATH+'"/></svg>';}
+function paintIcons(root){Array.prototype.forEach.call((root||document).querySelectorAll('[data-ic]'),function(el){var n=el.getAttribute('data-ic'),z=Number(el.getAttribute('data-sz'))||20;el.innerHTML=(n==='wa')?svgWa(z):svg(n,z);});}
 function openSheet(mode){sheetMode=mode;renderCats();$('bsSheet').classList.add('on');}
 
 function show(id){['bsHome','bsProduct','bsAdd','bsProfile','bsSeller'].forEach(function(k){$(k).classList.toggle('on',k===id);});window.scrollTo(0,0);}
@@ -382,9 +408,9 @@ function card(it){
   return '<div class="lrow" data-id="'+it.id+'">'+
    '<div class="lthumb">'+(img?'<img loading="lazy" src="'+img+'" alt="">':'<img loading="lazy" src="https://islamdabbah.github.io/sohag-plus-buysell/img/placeholder.png" alt="">')+'</div>'+
    '<div class="lbody"><div class="lt">'+(it.title||'')+'</div>'+
-   '<div class="lloc"><span>\u25C9</span><span>'+loc+'</span></div>'+
+   '<div class="lloc"><span class="i" style="color:#a9b2b5">'+svg('pin',15)+'</span><span>'+loc+'</span></div>'+
    '<div class="lprice">'+(it.price!=null?((Number(it.price)%1===0?money(it.price):price1(it.price))+' ج'):'')+'</div></div>'+
-   '<div class="lviews"><span class="eye">\u{1F441}</span><span>'+(it.views||0)+'</span></div></div>';
+   '<div class="lviews"><span class="eye">'+svg('eye',16)+'</span><span>'+(it.views||0)+'</span></div></div>';
 }
 async function load(){
   var g=$('bsGrid');g.innerHTML=new Array(10).join('<div class="skel"><div class="simg"></div><div class="stxt"></div><div class="stxt s"></div></div>');
@@ -398,7 +424,7 @@ async function load(){
   state.items=rows;rows.forEach(function(x){state.byId[x.id]=x;});
   var cnt=$('bsCount');if(cnt)cnt.textContent=state.items.length?(state.items.length+' إعلان'):'';
   if(state.items.length){g.innerHTML=state.items.map(card).join('');}
-  else{g.innerHTML='<div class="empty"><span class="ei">\u{1F5C2}</span><div>مفيش إعلانات في القسم ده لسه</div><button class="emptycta" id="bsEmptyAdd">+ أضف إعلانك</button></div>';
+  else{g.innerHTML='<div class="empty"><span class="ei">'+svg('box',34)+'</span><div>مفيش إعلانات في القسم ده لسه</div><button class="emptycta" id="bsEmptyAdd">+ أضف إعلانك</button></div>';
     var eb=$('bsEmptyAdd');if(eb)eb.onclick=function(){$('bsAddBtn').click();};}
   Array.prototype.forEach.call(g.querySelectorAll('.lrow'),function(el){
     el.onclick=function(){openProduct(el.getAttribute('data-id'));};
@@ -412,7 +438,7 @@ function openProduct(id){
   var imgs=(it.images&&it.images.length)?it.images:[];
   var slides=imgs.length?imgs.map(function(u){return '<img src="'+u+'" alt="">';}).join(''):'<img alt="">';
   var addr=(it.address||it.city||'').trim();var map=addr?('<div class="maphead">العنوان</div><div class="mapbox"><div class="maddr">'+addr+'</div><a class="mbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(addr)+'">افتح في خرائط جوجل</a></div>'):'';
-  var pin='<span style="font-size:14px">\u25C9</span>';
+  var pin=svg('pin',15);
   $('bsProductBody').innerHTML=
    '<div class="carousel"><div class="slides" id="bsSlides">'+slides+'</div><div class="counter" id="bsCnt">1/'+Math.max(imgs.length,1)+'</div></div>'+
    '<div class="pbody"><div class="phead"><h3 class="ptitle">'+(it.title||'')+'</h3><div class="price">'+(it.price!=null?(money(it.price)+' ج'):'')+'</div></div>'+
@@ -420,12 +446,12 @@ function openProduct(id){
    '<div class="tabs"><button class="on" id="bsTabD">التفاصيل</button><button id="bsTabC">التعليقات</button></div>'+
    '<div id="bsTabBody">'+
    '<div class="desc">'+(it.description||'لا يوجد وصف')+'</div>'+
-   '<div class="seller" id="bsSellerBox">'+(it.owner_photo?'<img src="'+it.owner_photo+'" alt="">':'<div class="sav">'+((it.shop_name||'إعلان').trim().charAt(0))+'</div>')+'<div class="sinfo"><div class="sn">'+(it.shop_name||'إعلان')+'</div><div class="sbio" id="bsSellerBio"></div><div class="sp">'+(it.contact_phone||'')+'</div></div><span class="chev">\u2039</span></div>'+
+   '<div class="seller" id="bsSellerBox">'+(it.owner_photo?'<img src="'+it.owner_photo+'" alt="">':'<div class="sav">'+((it.shop_name||'إعلان').trim().charAt(0))+'</div>')+'<div class="sinfo"><div class="sn">'+(it.shop_name||'إعلان')+'</div><div class="sbio" id="bsSellerBio"></div><div class="sp">'+(it.contact_phone||'')+'</div></div><span class="chev">'+svg('chev',20)+'</span></div>'+
    '<div class="inforow">'+
-   '<div class="infobox"><span class="ic">\u25C9</span><div><div class="l">عدد المشاهدات</div><div class="v">'+(it.views||0)+'</div></div></div>'+
-   '<div class="infobox" id="bsCallBox" style="display:none"><span class="ic">\u260E</span><div><div class="l">رقم الموبايل</div><div class="v" id="bsCallNum"></div></div></div>'+
+   '<div class="infobox"><span class="ic">'+svg('pin',18)+'</span><div><div class="l">عدد المشاهدات</div><div class="v">'+(it.views||0)+'</div></div></div>'+
+   '<div class="infobox" id="bsCallBox" style="display:none"><span class="ic">'+svg('phone',18)+'</span><div><div class="l">رقم الموبايل</div><div class="v" id="bsCallNum"></div></div></div>'+
    '</div>'+
-   '<div class="warow" id="bsWaBtn" style="display:none"><span class="ic">\u2706</span><span class="t">واتساب</span></div>'+
+   '<div class="warow" id="bsWaBtn" style="display:none"><span class="ic">'+svgWa(18)+'</span><span class="t">واتساب</span></div>'+
    map+
    '</div>'+
    '<div id="bsComments" style="display:none"></div></div>';
@@ -507,7 +533,7 @@ async function loadMe(){
     var s=await sb.auth.getSession();
     state.signed=!!(s.data&&s.data.session);state.user=state.signed?s.data.session.user:null;
     var b=$('bsMe');if(!b)return;
-    if(!state.signed){b.innerHTML='\u{1F464}';return;}
+    if(!state.signed){b.innerHTML=svg('person',20);return;}
     var r=await sb.from('profiles').select('name,photo_url').eq('id',state.user.id).limit(1);
     var p=(r.data||[])[0]||{};
     var md=state.user.user_metadata||{};
@@ -573,7 +599,7 @@ async function fillSeller(it){
   if(!p)return;
   var av=p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="">':'<div class="sav">'+esc((p.name||'?').trim().charAt(0))+'</div>';
   var ph=phoneParts(it.contact_phone)||phoneParts(p.phone);
-  box.innerHTML=av+'<div class="sinfo"><div class="sn">'+esc(p.name||'مستخدم')+'</div>'+(p.bio?'<div class="sbio">'+esc(p.bio)+'</div>':'')+'<div class="sp">'+(ph?ph.local:'')+'</div></div><span class="chev">\u2039</span>';
+  box.innerHTML=av+'<div class="sinfo"><div class="sn">'+esc(p.name||'مستخدم')+'</div>'+(p.bio?'<div class="sbio">'+esc(p.bio)+'</div>':'')+'<div class="sp">'+(ph?ph.local:'')+'</div></div><span class="chev">'+svg('chev',20)+'</span>';
   box.onclick=function(){openSeller(it.owner_id);};
   applyPhone(it,it.contact_phone||p.phone);
 }
@@ -590,7 +616,7 @@ async function openSeller(uid){
   var cov='<div class="cover">'+(p.cover_url?'<img src="'+esc(p.cover_url)+'" alt="">':'')+'</div>';
   body.innerHTML=cov+'<div class="shead2"><div class="pavwrap">'+av+'</div><div class="sname">'+esc(p.name||'مستخدم')+'</div>'+(p.bio?'<div class="sbio">'+esc(p.bio)+'</div>':'')+'<div class="scount">'+(rows.length?rows.length+' إعلان منشور':'مفيش إعلانات منشورة')+'</div></div>'+
     '<div class="seclbl">إعلاناته</div>'+
-    (rows.length?'<div class="slist" id="bsSellerList">'+rows.map(card).join('')+'</div>':'<div class="empty"><span class="ei">\u{1F5C2}</span><div>مفيش إعلانات منشورة لسه</div></div>');
+    (rows.length?'<div class="slist" id="bsSellerList">'+rows.map(card).join('')+'</div>':'<div class="empty"><span class="ei">'+svg('box',34)+'</span><div>مفيش إعلانات منشورة لسه</div></div>');
   var l=$('bsSellerList');if(l)l.onclick=function(e){var row=e.target.closest('.lrow');if(row)openProduct(row.getAttribute('data-id'));};
 }
 function wireProfile(){
@@ -689,7 +715,7 @@ function wireForm(){
       if(r.error){showErr('الإعلان منتشرش: '+r.error.message+' ('+(r.error.code||'')+')');return;}
       showOk('تم إرسال إعلانك وبانتظار الموافقة. هتلاقيه في لوحة التحكم.');
       $('bsTitle').value='';$('bsPrice').value='';$('bsDesc').value='';state.main=null;state.images=[];state.catSel='';
-      $('bsMainUp').textContent='+';$('bsExtraRow').innerHTML='<div class="upbox extra" id="bsExtraUp">+</div>';
+      $('bsMainUp').innerHTML=svg('camera',34);$('bsExtraRow').innerHTML='<div class="upbox extra" id="bsExtraUp">'+svg('plus',26)+'</div>';
       $('bsExtraUp').onclick=function(){$('bsExtraFile').click();};
       $('bsCatBtn').textContent='برجاء تحديد القسم';
     }catch(err){
@@ -703,6 +729,8 @@ function wireForm(){
   };
   ['bsAddBtn','bsAddTop'].forEach(function(id){var el=$(id);if(el)el.onclick=function(){show('bsAdd');ensureAuth().then(function(){var g=$('bsGate'),f=$('bsForm');if(g&&f){g.style.display=state.signed?'none':'block';f.style.display=state.signed?'block':'none';}}).catch(function(e){showErr('مشكلة في تسجيل الدخول: '+(e&&e.message||e));});};});
   
+  $('bsNotifX').onclick=function(){$('bsNotif').classList.remove('on');};
+  $('bsSheetX').onclick=function(){$('bsSheet').classList.remove('on');};
   $('bsBell').onclick=function(){$('bsNotif').classList.add('on');};
   $('bsNotif').onclick=function(e){if(e.target===$('bsNotif'))$('bsNotif').classList.remove('on');};
   $('bsShare').onclick=async function(){var d={title:'بيع واشتري - سوهاج بلس',url:location.href};if(navigator.share){try{await navigator.share(d);}catch(e){}}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);}};
@@ -710,7 +738,7 @@ function wireForm(){
   $('bsBack2').onclick=function(){show('bsHome');};
   $('bsQ').oninput=(function(){var t;return function(){clearTimeout(t);t=setTimeout(function(){state.q=$('bsQ').value.trim();load();},350);};})();
 }
-wireForm();wireProfile();renderChips();renderTiles();load();loadMe();
+paintIcons();wireForm();wireProfile();renderChips();renderTiles();load();loadMe();
 (function(){var b=$('bsBackHome');if(b)b.onclick=function(){if(state.cat||state.sub){state.cat='';state.sub='';state.q='';var q=$('bsQ');if(q)q.value='';renderTiles();load();window.scrollTo(0,0);}else{location.href='/';}};})();
 document.querySelectorAll('#bsSeg .segb').forEach(function(b){b.onclick=function(){state.deal=b.getAttribute('data-deal');document.querySelectorAll('#bsSeg .segb').forEach(function(x){x.classList.toggle('on',x===b);});load();};});
 (function(){var f=$('bsFilter');if(f)f.onclick=function(){openSheet('filter');};})();
