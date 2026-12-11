@@ -412,7 +412,7 @@
   <div class="bar"><button class="add" id="bsOrderBtn">أطلب الآن</button></div>
 </div>
 <div class="scr" id="bsAdd">
-  <div class="top"><div class="tbar"><button class="ico" id="bsBack2" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>إضافة إعلان</h2><span class="ico ghost"></span></div></div>
+  <div class="top"><div class="tbar"><button class="ico" id="bsBack2" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2 id="bsAddTitle">إضافة إعلان</h2><span class="ico ghost"></span></div></div>
   <div id="bsGate" class="gate" style="display:none"><p>لازم تسجل دخول الأول عشان تنشر إعلان</p><button id="bsSignIn">تسجيل الدخول بجوجل</button></div>
   <div class="form" id="bsForm" style="display:none">
     <label class="lbl">صورة المنتج الرئيسية <span class="r">*</span></label>
@@ -1382,6 +1382,7 @@ function resetAddForm(){
 }
 async function openAdd(id){
   state.editing=id||null;
+  $('bsAddTitle').textContent=id?'تعديل إعلان':'إضافة إعلان';
   show('bsAdd');
   await ensureAuth();
   if(!state.signed)return;
@@ -1565,7 +1566,7 @@ function wireForm(){
       var r=editing?await sb.from('listings').update(row).eq('id',editing)
                    :await sb.from('listings').insert(Object.assign({owner_id:state.user.id,status:'pending'},row));
       if(r.error){showErr((editing?'التعديل محصلش: ':'الإعلان منتشرش: ')+r.error.message+' ('+(r.error.code||'')+')');return;}
-      if(editing){showOk('تم حفظ التعديلات على إعلانك.');state.editing=null;$('bsPublish').textContent='+ نشر الإعلان';}
+      if(editing){showOk('تم حفظ التعديلات على إعلانك.');state.editing=null;$('bsPublish').textContent='+ نشر الإعلان';$('bsAddTitle').textContent='إضافة إعلان';}
       else{showOk('تم إرسال إعلانك وبانتظار الموافقة. هتلاقيه في لوحة التحكم.');resetAddForm();}
     }catch(err){
       showErr('حصل خطأ والإعلان منتشرش: '+(err&&err.message||err));
