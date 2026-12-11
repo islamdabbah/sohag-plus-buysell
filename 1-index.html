@@ -875,6 +875,7 @@ async function openNotifs(){
 }
 
 
+var EX_LIVE=false;
 var SERVICES=[['إضافة منشأتك للميز',20,'build'],['إعلان في الرئيسية',5,'mega'],['إضافة عرض جديد',15,'plusbox'],['إضافة منتج جديد',0,'bag']];
 var PLANS=[['الاشتراك الشهري',null],['الاشتراك السنوي',null]];
 var state_wallet={points:0,allowance:6,tx:[],plan:'none'};
@@ -1146,6 +1147,7 @@ function wireForm(){
         images:[state.main].concat(state.images),
         lat:(state.coords?state.coords.lat:null),lng:(state.coords?state.coords.lng:null)};
       var editing=state.editing;
+      if(EX_LIVE){row.exchange_ok=!!state.exOk;row.exchange_for=(state.exOk&&state.exMode==='for')?(state.exFor||null):null;}
       if(!editing){
         try{
           var wl=await sb.from('wallets').select('ad_allowance,plan,expires_at').eq('user_id',state.user.id).limit(1);
