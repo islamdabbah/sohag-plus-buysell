@@ -84,6 +84,18 @@
 #spBS .shead .scount{font-size:13px;color:var(--muted)}
 #spBS .seclbl{font-size:15px;font-weight:800;padding:18px var(--pad) 4px}
 #spBS .slist{display:flex;flex-direction:column;gap:10px;padding:8px var(--pad) 20px}
+
+#spBS .coverwrap{position:relative}
+#spBS .cover{height:150px;background:linear-gradient(135deg,#005755 0%,#0a8f86 55%,#7fd0c6 100%);overflow:hidden}
+#spBS .cover img{width:100%;height:100%;object-fit:cover;display:block}
+#spBS .chgcov{position:absolute;bottom:10px;inset-inline-start:14px;background:rgba(255,255,255,.94);border:0;color:var(--brand);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:800;cursor:pointer}
+#spBS .chgcov:disabled{opacity:.6}
+#spBS .pavwrap{display:flex;justify-content:center;margin-top:-46px;position:relative;z-index:2}
+#spBS .pavwrap .pav{border:4px solid #fff;box-shadow:0 2px 10px rgba(0,0,0,.10)}
+#spBS .shead2{background:#fff;border-bottom:1px solid #f1f3f4;padding:0 var(--pad) 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+#spBS .shead2 .pav{width:88px;height:88px;font-size:30px}
+#spBS .shead2 .sname{font-size:19px;font-weight:800}
+#spBS .shead2 .scount{font-size:13px;color:var(--muted)}
 @media(min-width:1000px){#spBS .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:24px var(--pad) 40px}}
 #spBS .list{display:flex;flex-direction:column;gap:12px;padding:14px var(--pad) 24px}
 #spBS .lrow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #eceef0;border-radius:14px;padding:10px;cursor:pointer;transition:box-shadow .18s,border-color .18s}
@@ -272,13 +284,13 @@
 
 <div class="scr" id="bsProfile">
   <div class="top"><div class="tbar"><button class="ico" id="bsBack3">→</button><h2>حسابي</h2><span class="ico ghost"></span></div></div>
+  <div class="coverwrap"><div class="cover" id="bsProfCover"></div><button class="chgcov" id="bsProfCoverBtn">تغيير الغلاف</button></div>
+  <input type="file" id="bsProfCoverFile" accept="image/*" style="display:none">
   <div id="bsProfGate" class="gate" style="display:none"><p>سجل دخولك عشان تعدل بياناتك</p><button id="bsProfSignIn">تسجيل الدخول بجوجل</button></div>
   <div class="form" id="bsProfForm" style="display:none">
-    <div class="profhead">
-      <div class="pav" id="bsProfAv"></div>
-      <button class="chg" id="bsProfPhotoBtn">تغيير الصورة</button>
-      <input type="file" id="bsProfFile" accept="image/*" style="display:none">
-    </div>
+    <div class="pavwrap"><div class="pav" id="bsProfAv"></div></div>
+    <div style="text-align:center;margin:12px 0 0"><button class="chg" id="bsProfPhotoBtn">تغيير الصورة</button></div>
+    <input type="file" id="bsProfFile" accept="image/*" style="display:none">
     <label class="lbl" for="bsProfName">الاسم <span class="r">*</span></label>
     <input class="inp" id="bsProfName" placeholder="اسمك اللي هيظهر للناس">
     <div class="ferr" id="errProfName"></div>
@@ -411,9 +423,9 @@ function openProduct(id){
    '<div class="seller" id="bsSellerBox">'+(it.owner_photo?'<img src="'+it.owner_photo+'" alt="">':'<div class="sav">'+((it.shop_name||'إعلان').trim().charAt(0))+'</div>')+'<div class="sinfo"><div class="sn">'+(it.shop_name||'إعلان')+'</div><div class="sbio" id="bsSellerBio"></div><div class="sp">'+(it.contact_phone||'')+'</div></div><span class="chev">\u2039</span></div>'+
    '<div class="inforow">'+
    '<div class="infobox"><span class="ic">\u25C9</span><div><div class="l">عدد المشاهدات</div><div class="v">'+(it.views||0)+'</div></div></div>'+
-   '<div class="infobox" id="bsCallBox"><span class="ic">\u260E</span><div><div class="l">رقم الموبايل</div><div class="v">'+(it.contact_phone||'-')+'</div></div></div>'+
+   '<div class="infobox" id="bsCallBox" style="display:none"><span class="ic">\u260E</span><div><div class="l">رقم الموبايل</div><div class="v" id="bsCallNum"></div></div></div>'+
    '</div>'+
-   (wa?'<div class="warow" id="bsWaBtn"><span class="ic">\u2706</span><span class="t">واتساب</span></div>':'')+
+   '<div class="warow" id="bsWaBtn" style="display:none"><span class="ic">\u2706</span><span class="t">واتساب</span></div>'+
    map+
    '</div>'+
    '<div id="bsComments" style="display:none"></div></div>';
@@ -423,11 +435,7 @@ function openProduct(id){
   if(sl)sl.addEventListener('scroll',function(){
     var i=Math.round(sl.scrollLeft/Math.max(sl.clientWidth,1))+1;$('bsCnt').textContent=i+'/'+Math.max(imgs.length,1);
   });
-  var cb=$('bsCallBox');if(cb&&raw)cb.onclick=function(){location.href='tel:'+raw;};
-  var wb=$('bsWaBtn');if(wb)wb.onclick=function(){openWa();};
-  function openWa(){if(!wa)return;var t='السلام عليكم\u060C شفت إعلانك على سوهاج بلس: '+(it.title||'')+' - '+(it.price!=null?money(it.price)+' ج':'')+' '+location.href;window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(t),'_blank');}
-  $('bsOrderBtn').onclick=function(){if(wa){openWa();}else if(raw){location.href='tel:'+raw;}};
-  var wb=$('bsWaBtn');if(wb)wb.onclick=function(){if(!wa)return;var t='السلام عليكم\u060C شفت إعلانك على سوهاج بلس: '+(it.title||'')+' - '+(it.price!=null?money(it.price)+' ج':'')+' '+location.href;window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(t),'_blank');};
+  applyPhone(it,it.contact_phone);
   show('bsProduct');fillSeller(it);
 }
 async function loadComments(pid){
@@ -492,6 +500,7 @@ async function upload(file){
 }
 
 function esc(s){return String(s==null?'':s).replace(/[\u0026<>"']/g,function(c){return '\u0026#'+c.charCodeAt(0)+';';});}
+function setCover(id,url){var el=$(id);if(!el)return;el.innerHTML=url?'<img src="'+esc(url)+'" alt="">':'';}
 function setProfAv(pic,name){var b=$('bsProfAv');if(!b)return;b.innerHTML=pic?'<img src="'+esc(pic)+'" alt="">':esc((name||'?').trim().charAt(0));}
 async function loadMe(){
   try{
@@ -502,7 +511,9 @@ async function loadMe(){
     var r=await sb.from('profiles').select('name,photo_url').eq('id',state.user.id).limit(1);
     var p=(r.data||[])[0]||{};
     var md=state.user.user_metadata||{};
-    var pic=p.photo_url||md.picture||md.avatar_url||'';
+    var gp=md.picture||md.avatar_url||'';
+    var pic=p.photo_url||gp;
+    if(!p.photo_url&&gp){try{await sb.from('profiles').update({photo_url:gp}).eq('id',state.user.id);}catch(e){}}
     b.innerHTML=pic?'<img src="'+esc(pic)+'" alt="">':esc((p.name||md.full_name||state.user.email||'?').trim().charAt(0));
   }catch(e){}
 }
@@ -519,12 +530,41 @@ async function openProfile(){
   var p=(r.data||[])[0]||{};state.me=p;
   var md=state.user.user_metadata||{};
   var pic=p.photo_url||md.picture||md.avatar_url||'';
-  state.profPic=pic;
+  state.profPic=pic;state.profCover=p.cover_url||'';
+  setCover('bsProfCover',p.cover_url||'');
   $('bsProfName').value=p.name||md.full_name||md.name||'';
   $('bsProfPhone').value=p.phone||'';
   $('bsProfBio').value=p.bio||'';
   setProfAv(pic,$('bsProfName').value);
   form.style.opacity='1';
+}
+
+function phoneParts(raw){
+  var d=String(raw==null?'':raw).replace(/[^\d]/g,'');
+  if(!d)return null;
+  if(d.indexOf('00')===0)d=d.slice(2);
+  var local=d;
+  if(d.length===12&&d.slice(0,2)==='20')local='0'+d.slice(2);
+  else if(d.length===12&&d.slice(0,3)==='201')local='0'+d.slice(3);
+  else if(d.length===10&&d.charAt(0)==='1')local='0'+d;
+  else if(d.length===11&&d.charAt(0)==='0')local=d;
+  else return null;
+  if(!/^01[0125]\d{8}$/.test(local))return null;
+  if(/^01[0125](\d)\1{7}$/.test(local))return null;
+  return {local:local,intl:'20'+local.slice(1)};
+}
+function openWaFor(it,ph){
+  var t='السلام عليكم\u060C مهتم بـ\u00AB'+(it.title||'')+'\u00BB على سوهاج بلس: '+location.href;
+  window.open('https://wa.me/'+ph.intl+'?text='+encodeURIComponent(t),'_blank');
+}
+function applyPhone(it,phone){
+  var ph=phoneParts(phone);
+  var cb=$('bsCallBox'),wb=$('bsWaBtn'),num=$('bsCallNum'),ord=$('bsOrderBtn');
+  if(!ph){if(cb)cb.style.display='none';if(wb)wb.style.display='none';if(num)num.textContent='';if(ord)ord.style.display='none';return;}
+  if(num)num.textContent=ph.local;
+  if(cb){cb.style.display='flex';cb.onclick=function(){location.href='tel:'+ph.local;};}
+  if(wb){wb.style.display='flex';wb.onclick=function(){openWaFor(it,ph);};}
+  if(ord){ord.style.display='';ord.onclick=function(){openWaFor(it,ph);};}
 }
 async function fillSeller(it){
   var box=$('bsSellerBox');if(!box||!it.owner_id)return;
@@ -532,8 +572,10 @@ async function fillSeller(it){
   var p=(r.data||[])[0];
   if(!p)return;
   var av=p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="">':'<div class="sav">'+esc((p.name||'?').trim().charAt(0))+'</div>';
-  box.innerHTML=av+'<div class="sinfo"><div class="sn">'+esc(p.name||'مستخدم')+'</div>'+(p.bio?'<div class="sbio">'+esc(p.bio)+'</div>':'')+'<div class="sp">'+(it.contact_phone||'')+'</div></div><span class="chev">\u2039</span>';
+  var ph=phoneParts(it.contact_phone)||phoneParts(p.phone);
+  box.innerHTML=av+'<div class="sinfo"><div class="sn">'+esc(p.name||'مستخدم')+'</div>'+(p.bio?'<div class="sbio">'+esc(p.bio)+'</div>':'')+'<div class="sp">'+(ph?ph.local:'')+'</div></div><span class="chev">\u2039</span>';
   box.onclick=function(){openSeller(it.owner_id);};
+  applyPhone(it,it.contact_phone||p.phone);
 }
 async function openSeller(uid){
   show('bsSeller');
@@ -545,7 +587,8 @@ async function openSeller(uid){
   var rows=lr.data||[];
   rows.forEach(function(x){state.byId[x.id]=x;});
   var av=p.photo_url?'<div class="pav"><img src="'+esc(p.photo_url)+'" alt=""></div>':'<div class="pav">'+esc((p.name||'?').trim().charAt(0))+'</div>';
-  body.innerHTML='<div class="shead">'+av+'<div class="sname">'+esc(p.name||'مستخدم')+'</div>'+(p.bio?'<div class="sbio">'+esc(p.bio)+'</div>':'')+'<div class="scount">'+(rows.length?rows.length+' إعلان منشور':'مفيش إعلانات منشورة')+'</div></div>'+
+  var cov='<div class="cover">'+(p.cover_url?'<img src="'+esc(p.cover_url)+'" alt="">':'')+'</div>';
+  body.innerHTML=cov+'<div class="shead2"><div class="pavwrap">'+av+'</div><div class="sname">'+esc(p.name||'مستخدم')+'</div>'+(p.bio?'<div class="sbio">'+esc(p.bio)+'</div>':'')+'<div class="scount">'+(rows.length?rows.length+' إعلان منشور':'مفيش إعلانات منشورة')+'</div></div>'+
     '<div class="seclbl">إعلاناته</div>'+
     (rows.length?'<div class="slist" id="bsSellerList">'+rows.map(card).join('')+'</div>':'<div class="empty"><span class="ei">\u{1F5C2}</span><div>مفيش إعلانات منشورة لسه</div></div>');
   var l=$('bsSellerList');if(l)l.onclick=function(e){var row=e.target.closest('.lrow');if(row)openProduct(row.getAttribute('data-id'));};
@@ -556,6 +599,20 @@ function wireProfile(){
   $('bsBack4').onclick=function(){show('bsHome');};
   $('bsProfSignIn').onclick=function(){sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});};
   $('bsProfPhotoBtn').onclick=function(){$('bsProfFile').click();};
+  $('bsProfCoverBtn').onclick=function(){$('bsProfCoverFile').click();};
+  $('bsProfCoverFile').onchange=async function(){
+    var f=this.files&&this.files[0];if(!f)return;
+    var btn=$('bsProfCoverBtn'),old=btn.textContent;
+    $('bsProfErr').style.display='none';$('bsProfOk').style.display='none';
+    btn.disabled=true;btn.textContent='جاري الرفع...';
+    try{
+      var url=await upload(f);
+      state.profCover=url;setCover('bsProfCover',url);
+      $('bsProfOk').textContent='الغلاف اترفع. اضغط حفظ عشان تثبت.';$('bsProfOk').style.display='block';
+    }catch(err){
+      $('bsProfErr').textContent='الغلاف مرفعتش: '+(err&&err.message||err);$('bsProfErr').style.display='block';
+    }finally{btn.disabled=false;btn.textContent=old;this.value='';}
+  };
   $('bsProfFile').onchange=async function(){
     var f=this.files&&this.files[0];if(!f)return;
     var btn=$('bsProfPhotoBtn'),old=btn.textContent;
@@ -575,7 +632,7 @@ function wireProfile(){
     if(!state.signed){$('bsProfErr').textContent='لازم تسجل دخول الأول';$('bsProfErr').style.display='block';return;}
     if(!name){setErr('errProfName','اكتب اسمك');return;}
     var old=btn.textContent;btn.disabled=true;btn.textContent='جاري الحفظ...';
-    var row={name:name,phone:($('bsProfPhone').value.trim()||null),bio:($('bsProfBio').value.trim()||null),photo_url:(state.profPic||null)};
+    var row={name:name,phone:($('bsProfPhone').value.trim()||null),bio:($('bsProfBio').value.trim()||null),photo_url:(state.profPic||null),cover_url:(state.profCover||null)};
     try{
       var has=await sb.from('profiles').select('id').eq('id',state.user.id).limit(1);
       var r;
