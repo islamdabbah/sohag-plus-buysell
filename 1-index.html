@@ -104,6 +104,39 @@
 #spBS .nrow .nt{font-size:15px;font-weight:800}
 #spBS .nrow .nb{font-size:14px;color:#5b6669;line-height:1.7;margin-top:4px}
 #spBS .nrow .nd{font-size:12px;color:#9aa3a7;margin-top:6px}
+
+#spBS .menu{position:fixed;inset:0;background:rgba(0,0,0,.42);display:none;z-index:80}
+#spBS .menu.on{display:block}
+#spBS .menupanel{position:absolute;top:0;right:0;bottom:0;width:80%;max-width:320px;background:#fff;padding:18px 16px;overflow:auto}
+#spBS .menuhead{display:flex;align-items:center;gap:12px;padding:4px 2px 16px;border-bottom:1px solid #f1f3f4}
+#spBS .menuhead .pav{width:52px;height:52px;font-size:20px}
+#spBS .menuhead .mname{font-size:16px;font-weight:800}
+#spBS .menuhead .memail{font-size:12px;color:#9aa3a7;direction:ltr;text-align:right;margin-top:2px}
+#spBS .mitem{display:flex;align-items:center;gap:12px;padding:15px 4px;border:0;border-bottom:1px solid #f4f5f8;font-size:15px;font-weight:700;cursor:pointer;color:#0b0f10;background:none;width:100%;font-family:inherit;text-align:right}
+#spBS .mitem .i{color:var(--brand)}
+#spBS .mitem:last-child{border-bottom:0}
+#spBS .mstat{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:4px 10px;background:#eef2f1;color:#5b6669}
+#spBS .mstat.pub{background:#e4eeec;color:var(--brand)}
+#spBS .mstat.pend{background:#fdf3e2;color:#9a6b12}
+#spBS .mrow{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #eceef0;border-radius:14px;background:#fff}
+#spBS .mrow .lthumb{width:72px;height:72px;flex:0 0 72px}
+#spBS .mrow .mt{font-size:15px;font-weight:800;line-height:1.4}
+#spBS .mrow .macts{display:flex;gap:8px;margin-top:8px}
+#spBS .mbtn2{border:1px solid #dfe6e4;background:#fff;color:var(--brand);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
+#spBS .mbtn2.del{color:#a12622;border-color:#f3c2c2}
+#spBS .geo{display:flex;align-items:center;gap:10px;margin:12px 0 0;flex-wrap:wrap}
+#spBS .geo .gbtn{border:1px solid #dfe6e4;background:#fff;color:var(--brand);border-radius:999px;padding:10px 16px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;display:inline-flex;align-items:center;gap:8px}
+#spBS .geo .gtext{font-size:13px;color:#8d979b;font-weight:700}
+#spBS .geo .gtext.ok{color:var(--brand)}
+#spBS .confirmwrap{position:fixed;inset:0;background:rgba(0,0,0,.42);display:none;z-index:90;place-items:center;padding:24px}
+#spBS .confirmwrap.on{display:grid}
+#spBS .confirmbox{background:#fff;border-radius:18px;padding:22px;max-width:340px;width:100%}
+#spBS .confirmbox h4{margin:0 0 8px;font-size:17px;font-weight:800}
+#spBS .confirmbox p{margin:0 0 18px;font-size:14px;color:#5b6669;line-height:1.7}
+#spBS .confirmacts{display:flex;gap:10px}
+#spBS .confirmacts button{flex:1;border-radius:12px;padding:14px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;border:0}
+#spBS .confirmacts .no{background:#f4f5f8;color:#2c3336}
+#spBS .confirmacts .yes{background:#c62828;color:#fff}
 #spBS .savemsg{display:none;color:#c62828;font-size:12px;font-weight:800;padding:0 var(--pad) 8px}
 #spBS #bsSaveBtn.on{color:#e0245e}
 #spBS .i{display:inline-flex;align-items:center;justify-content:center;line-height:0}
@@ -246,7 +279,7 @@
 
 <div class="scr on" id="bsHome">
   <div class="top">
-    <div class="tbar"><button class="ico" id="bsBackHome" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2 id="bsTopTitle">بيع واشتري</h2><button class="ico" id="bsSavedBtn" aria-label="المحفوظات"><span class="i" data-ic="heart" data-sz="22"></span></button><button class="avbtn" id="bsMe" aria-label="حسابي"></button><button class="ico" id="bsBell" aria-label="الإشعارات"><span class="i" data-ic="bell" data-sz="22"></span><span class="badge" id="bsBellBadge" style="display:none"></span></button></div>
+    <div class="tbar"><button class="ico" id="bsMenuBtn" aria-label="القائمة"><span class="i" data-ic="menu" data-sz="22"></span></button><h2 id="bsTopTitle">بيع واشتري</h2><button class="avbtn" id="bsMe" aria-label="حسابي"></button><button class="ico" id="bsBell" aria-label="الإشعارات"><span class="i" data-ic="bell" data-sz="22"></span><span class="badge" id="bsBellBadge" style="display:none"></span></button></div>
     <div class="segwrap" id="bsSegWrap"><div class="seg" id="bsSeg"><button class="segb on" data-deal="buy">شراء</button><button class="segb" data-deal="rent">إيجار</button></div></div>
     <div class="srow"><button class="fbtn" id="bsFilter" aria-label="تصفية"><span class="i" data-ic="filter" data-sz="20"></span></button><div class="sfield"><span class="si"><span class="i" data-ic="search" data-sz="18"></span></span><input id="bsQ" placeholder="ابحث عما تريد ..."></div></div>
     <button class="addtop" id="bsAddTop">+ إضافة إعلان</button>
@@ -289,6 +322,7 @@
     <label class="lbl">التفاصيل</label>
     <textarea class="inp" id="bsDesc" rows="4" placeholder="برجاء إدخال التفاصيل"></textarea>
     <label class="lbl">العنوان على الخريطة</label>
+    <div class="geo" id="bsGeo"><button class="gbtn" id="bsGeoBtn"><span class="i" data-ic="gps" data-sz="16"></span><span id="bsGeoLabel">استخدم موقعي</span></button><span class="gtext" id="bsGeoText"></span><button class="gbtn" id="bsGeoClear" style="display:none">امسح</button></div>
     <div class="mapbox" id="bsMapBox"><div class="maddr" id="bsMapAddr">اكتب العنوان الأول عشان يظهر هنا</div><a class="mbtn" id="bsMapLink" href="#" target="_blank" rel="noopener" style="display:none">افتح في خرائط جوجل</a></div>
     <div class="okbox" id="bsOk"></div>
     <div class="erbox" id="bsErr"></div>
@@ -326,6 +360,20 @@
   <div class="top"><div class="tbar"><button class="ico" id="bsBack5" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>المحفوظات</h2><span class="ico ghost"></span></div></div>
   <div id="bsSavedBody"></div>
 </div>
+
+<div class="menu" id="bsMenu"><div class="menupanel">
+  <div class="menuhead"><div class="pav" id="bsMenuAv"></div><div><div class="mname" id="bsMenuName"></div><div class="memail" id="bsMenuMail"></div></div></div>
+  <button class="mitem" id="bsMenuMine"><span class="i" data-ic="box" data-sz="20"></span><span>إعلاناتي</span></button>
+  <button class="mitem" id="bsMenuAdd"><span class="i" data-ic="plus" data-sz="20"></span><span>إضافة إعلان</span></button>
+  <button class="mitem" id="bsSavedBtn"><span class="i" data-ic="heart" data-sz="20"></span><span>المحفوظات</span></button>
+  <button class="mitem" id="bsMenuProfile"><span class="i" data-ic="person" data-sz="20"></span><span>حسابي</span></button>
+  <button class="mitem" id="bsMenuHome"><span class="i" data-ic="back" data-sz="20"></span><span>الصفحة الرئيسية</span></button>
+</div></div>
+<div class="scr" id="bsMine">
+  <div class="top"><div class="tbar"><button class="ico" id="bsBack6" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>إعلاناتي</h2><span class="ico ghost"></span></div></div>
+  <div id="bsMineBody"></div>
+</div>
+<div class="confirmwrap" id="bsConfirm"><div class="confirmbox"><h4 id="bsConfirmTitle">تأكيد</h4><p id="bsConfirmText"></p><div class="confirmacts"><button class="no" id="bsConfirmNo">إلغاء</button><button class="yes" id="bsConfirmYes">احذف</button></div></div></div>
 <div class="sheetwrap" id="bsNotif"><div class="sheet"><button class="sclose" id="bsNotifX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button><h3>الإشعارات</h3><div id="bsNotifBody"></div></div></div>
 <div class="sheetwrap" id="bsSheet"><div class="sheet"><button class="sclose" id="bsSheetX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button>
   <h3>اختر القسم</h3>
@@ -342,7 +390,7 @@ var KEY='sb_publishable_HUvjLfNR85wiiUXorz1zDg_S3bOUZVp';
 var sb=supabase.createClient(URL_,KEY);
 var CATS=['عقارات','سيارات','موبايلات وأجهزة','أثاث المنزل والمكتب','أكل بيتي','ملابس وأحذية','مستلزمات أطفال','حيوانات','رياضة','كتب وقرطاسية','أجهزة كهربائية','أدوات منزلية','هدايا ومناسبات'];
 var $=function(id){return document.getElementById(id);};
-var state={cat:'',q:'',items:[],byId:{},cur:null,images:[],main:null,signed:false,user:null,me:null,profPic:'',savedIds:{}};
+var state={cat:'',q:'',items:[],byId:{},cur:null,images:[],main:null,signed:false,user:null,me:null,profPic:'',savedIds:{},editing:null,coords:null};
 var sheetMode='form';
 
 var SVI={
@@ -360,7 +408,11 @@ var SVI={
  chev:'M15 6l-6 6 6 6',
  box:'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',
  person:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6 8-6s8 2 8 6',
- heart:'M12 20.5l-7.3-7.2a4.6 4.6 0 1 1 6.5-6.5l.8.8.8-.8a4.6 4.6 0 1 1 6.5 6.5z'
+ heart:'M12 20.5l-7.3-7.2a4.6 4.6 0 1 1 6.5-6.5l.8.8.8-.8a4.6 4.6 0 1 1 6.5 6.5z',
+ menu:'M4 7h16M4 12h16M4 17h16',
+ edit:'M4 20h4L19 9l-4-4L4 16zM14 6l4 4',
+ trash:'M4 7h16M9 7V5h6v2M6 7l1 13h10l1-13M10 11v6M14 11v6',
+ gps:'M12 3v3M12 18v3M3 12h3M18 12h3M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8z'
 };
 var WAPATH='M17.5 14.4c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.4.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.8-.8-1.4-1.7-1.5-2-.2-.3 0-.4.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5 2.9 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z';
 function svg(n,sz){var z=sz||20;return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(SVI[n]||'')+'"/></svg>';}
@@ -369,7 +421,7 @@ function svgWa(sz){var z=sz||20;return '<svg width="'+z+'" height="'+z+'" viewBo
 function paintIcons(root){Array.prototype.forEach.call((root||document).querySelectorAll('[data-ic]'),function(el){var n=el.getAttribute('data-ic'),z=Number(el.getAttribute('data-sz'))||20;el.innerHTML=(n==='wa')?svgWa(z):svg(n,z);});}
 function openSheet(mode){sheetMode=mode;renderCats();$('bsSheet').classList.add('on');}
 
-function show(id){['bsHome','bsProduct','bsAdd','bsProfile','bsSeller','bsSaved'].forEach(function(k){$(k).classList.toggle('on',k===id);});window.scrollTo(0,0);}
+function show(id){['bsHome','bsProduct','bsAdd','bsProfile','bsSeller','bsSaved','bsMine'].forEach(function(k){$(k).classList.toggle('on',k===id);});window.scrollTo(0,0);}
 function msg(el,txt,ok){el.textContent=txt;el.className='msg '+(ok?'ok':'err');setTimeout(function(){el.className='msg';},6000);}
 
 function renderChips(){
@@ -739,9 +791,151 @@ async function openNotifs(){
   var b=$('bsBellBadge');if(b){b.style.display='none';b.textContent='';}
   renderNotifs();
 }
+
+function closeMenu(){$('bsMenu').classList.remove('on');}
+function openMenu(){
+  var m=$('bsMenu');m.classList.add('on');
+  var av=$('bsMenuAv'),nm=$('bsMenuName'),ml=$('bsMenuMail');
+  if(state.signed){
+    var md=state.user.user_metadata||{};
+    var pic=(state.me&&state.me.photo_url)||md.picture||'';
+    av.innerHTML=pic?'<img src="'+esc(pic)+'" alt="">':esc(((state.me&&state.me.name)||md.full_name||'?').trim().charAt(0));
+    nm.textContent=(state.me&&state.me.name)||md.full_name||'حسابي';
+    ml.textContent=state.user.email||'';
+  }else{
+    av.innerHTML=svg('person',22);nm.textContent='زائر';ml.textContent='سجل دخولك بجوجل';
+  }
+}
+function statusChip(st){
+  if(st==='published')return '<span class="mstat pub">منشور</span>';
+  if(st==='pending')return '<span class="mstat pend">بانتظار الموافقة</span>';
+  if(st==='rejected'||st==='archived')return '<span class="mstat rej">مرفوض</span>';
+  return '<span class="mstat">'+esc(st||'')+'</span>';
+}
+async function openMine(){
+  show('bsMine');
+  var box=$('bsMineBody');
+  if(!state.signed){
+    box.innerHTML='<div class="gate"><p>سجل دخولك عشان تشوف إعلاناتك</p><button id="bsMineSignIn">تسجيل الدخول بجوجل</button></div>';
+    $('bsMineSignIn').onclick=function(){sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});};
+    return;
+  }
+  box.innerHTML='<div class="load">...</div>';
+  var r=await sb.from('listings').select('*').eq('owner_id',state.user.id).order('created_at',{ascending:false});
+  if(r.error){box.innerHTML='<div class="empty">'+esc(r.error.message)+'</div>';return;}
+  var rows=r.data||[];
+  rows.forEach(function(x){state.byId[x.id]=x;});
+  if(!rows.length){box.innerHTML='<div class="empty"><span class="ei">'+svg('box',34)+'</span><div>مفيش إعلانات ليك لسه</div><button class="emptycta" id="bsMineAdd">+ أضف إعلانك</button></div>';
+    $('bsMineAdd').onclick=function(){openAdd(null);};return;}
+  box.innerHTML='<div class="slist">'+rows.map(function(x){
+    var img=(x.images&&x.images[0])||'';
+    return '<div class="mrow"><div class="lthumb">'+(img?'<img src="'+esc(img)+'" alt="">':'')+'</div>'+
+      '<div class="lbody"><div class="mt">'+esc(x.title||'')+'</div><div>'+statusChip(x.status)+'</div>'+
+      '<div class="macts"><button class="mbtn2" data-edit="'+x.id+'">تعديل</button><button class="mbtn2 del" data-del="'+x.id+'">حذف</button></div></div></div>';
+  }).join('')+'</div>';
+  box.onclick=function(e){
+    var ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]');
+    if(ed)openAdd(ed.getAttribute('data-edit'));
+    else if(dl)askDelete(dl.getAttribute('data-del'));
+  };
+}
+function askDelete(id){
+  var it=state.byId[id]||{};
+  $('bsConfirmTitle').textContent='تحذف الإعلان\u061F';
+  $('bsConfirmText').textContent=(it.title||'')+' - الحذف نهائي ومش هينفع ترجعه.';
+  var w=$('bsConfirm');w.classList.add('on');
+  $('bsConfirmNo').onclick=function(){w.classList.remove('on');};
+  $('bsConfirmYes').onclick=async function(){
+    var b=this;b.disabled=true;b.textContent='جاري الحذف...';
+    try{
+      var r=await sb.from('listings').delete().eq('id',id);
+      if(r.error)throw r.error;
+      var imgs=(it.images||[]).filter(Boolean);
+      for(var i=0;i<imgs.length;i++){
+        var p=String(imgs[i]).split('/object/public/ad-images/')[1];
+        if(p){try{await sb.storage.from('ad-images').remove([p]);}catch(e){}}
+      }
+      w.classList.remove('on');
+      openMine();
+    }catch(err){
+      $('bsConfirmText').textContent='مقدرناش نحذف: '+(err&&err.message||err);
+    }finally{b.disabled=false;b.textContent='احذف';}
+  };
+}
+function setGeoText(){
+  var t=$('bsGeoText'),c=$('bsGeoClear'),l=$('bsGeoLabel');
+  if(state.coords){
+    t.textContent='موقعك اتحدد';t.className='gtext ok';c.style.display='inline-block';l.textContent='تحديث الموقع';
+  }else{
+    t.textContent='من غير موقع\u060C العنوان اللي كتبته هو اللي هيظهر';t.className='gtext';c.style.display='none';l.textContent='استخدم موقعي';
+  }
+}
+function useGeo(){
+  var t=$('bsGeoText');
+  if(!navigator.geolocation){t.textContent='المتصفح ده مش بيدعم تحديد الموقع';t.className='gtext';return;}
+  t.textContent='بنجيب موقعك...';t.className='gtext';
+  navigator.geolocation.getCurrentPosition(function(pos){
+    state.coords={lat:pos.coords.latitude,lng:pos.coords.longitude};
+    setGeoText();
+  },function(err){
+    t.textContent='مقدرناش نجيب موقعك\u060C اكتب العنوان بالتفصيل';t.className='gtext';
+  },{enableHighAccuracy:true,timeout:12000,maximumAge:0});
+}
+function resetAddForm(){
+  state.editing=null;state.coords=null;state.main=null;state.images=[];state.catSel='';
+  $('bsTitle').value='';$('bsPrice').value='';$('bsDesc').value='';$('bsPhone').value='';$('bsAddr').value='';
+  $('bsCatBtn').textContent='برجاء تحديد القسم';
+  $('bsMainUp').innerHTML=svg('camera',34);
+  $('bsExtraRow').innerHTML='<div class="upbox extra" id="bsExtraUp">'+svg('plus',26)+'</div>';
+  $('bsExtraUp').onclick=function(){$('bsExtraFile').click();};
+  $('bsPublish').textContent='+ نشر الإعلان';
+  setGeoText();clearErrs();
+}
+async function openAdd(id){
+  closeMenu();
+  state.editing=id||null;
+  show('bsAdd');
+  await ensureAuth();
+  if(!state.signed)return;
+  if(!id){resetAddForm();return;}
+  var it=state.byId[id];
+  if(!it){
+    var r=await sb.from('listings').select('*').eq('id',id).limit(1);
+    it=(r.data||[])[0];if(it)state.byId[id]=it;
+  }
+  if(!it){showErr('مقدرناش نحم\u0651ل الإعلان');return;}
+  resetAddForm();
+  state.editing=id;
+  $('bsTitle').value=it.title||'';
+  $('bsPrice').value=it.price!=null?String(it.price):'';
+  $('bsPhone').value=it.contact_phone||'';
+  $('bsAddr').value=it.address||'';
+  $('bsDesc').value=it.description||'';
+  state.catSel=it.section||'';
+  $('bsCatBtn').textContent=it.section||'برجاء تحديد القسم';
+  var imgs=(it.images||[]).filter(Boolean);
+  state.main=imgs[0]||null;state.images=imgs.slice(1);
+  if(state.main)$('bsMainUp').innerHTML='<img src="'+esc(state.main)+'" alt="">';
+  state.images.forEach(function(u){
+    var d=document.createElement('div');d.className='upbox extra';d.innerHTML='<img src="'+esc(u)+'" alt="">';
+    $('bsExtraRow').insertBefore(d,$('bsExtraUp'));
+  });
+  if(it.lat!=null&&it.lng!=null)state.coords={lat:it.lat,lng:it.lng};
+  setGeoText();
+  $('bsPublish').textContent='حفظ التعديلات';
+}
 function wireProfile(){
   $('bsMe').onclick=function(){openProfile();};
-  $('bsSavedBtn').onclick=function(){openSaved();};
+  $('bsSavedBtn').onclick=function(){closeMenu();openSaved();};
+  $('bsMenuBtn').onclick=function(){openMenu();};
+  $('bsMenu').onclick=function(e){if(e.target===$('bsMenu'))closeMenu();};
+  $('bsMenuMine').onclick=function(){closeMenu();openMine();};
+  $('bsMenuAdd').onclick=function(){closeMenu();openAdd(null);};
+  $('bsMenuProfile').onclick=function(){closeMenu();openProfile();};
+  $('bsMenuHome').onclick=function(){closeMenu();location.href='/';};
+  $('bsBack6').onclick=function(){show('bsHome');};
+  $('bsGeoBtn').onclick=function(){useGeo();};
+  $('bsGeoClear').onclick=function(){state.coords=null;setGeoText();};
   $('bsBack5').onclick=function(){show('bsHome');};
   $('bsSaveBtn').onclick=function(){if(state.cur)toggleSave(state.cur.id);};
   $('bsBack3').onclick=function(){show('bsHome');};
@@ -831,16 +1025,16 @@ function wireForm(){
     var btn=$('bsPublish');
     btn.disabled=true;btn.textContent='جاري النشر...';
     try{
-      var row={owner_id:state.user.id,kind:'sell',section:state.catSel,title:t,price:Number(p),
+      var row={kind:'sell',section:state.catSel,title:t,price:Number(p),
         contact_phone:$('bsPhone').value.trim(),address:$('bsAddr').value.trim(),description:$('bsDesc').value.trim(),
-        images:[state.main].concat(state.images),status:'pending'};
-      var r=await sb.from('listings').insert(row);
-      if(r.error){showErr('الإعلان منتشرش: '+r.error.message+' ('+(r.error.code||'')+')');return;}
-      showOk('تم إرسال إعلانك وبانتظار الموافقة. هتلاقيه في لوحة التحكم.');
-      $('bsTitle').value='';$('bsPrice').value='';$('bsDesc').value='';state.main=null;state.images=[];state.catSel='';
-      $('bsMainUp').innerHTML=svg('camera',34);$('bsExtraRow').innerHTML='<div class="upbox extra" id="bsExtraUp">'+svg('plus',26)+'</div>';
-      $('bsExtraUp').onclick=function(){$('bsExtraFile').click();};
-      $('bsCatBtn').textContent='برجاء تحديد القسم';
+        images:[state.main].concat(state.images),
+        lat:(state.coords?state.coords.lat:null),lng:(state.coords?state.coords.lng:null)};
+      var editing=state.editing;
+      var r=editing?await sb.from('listings').update(row).eq('id',editing)
+                   :await sb.from('listings').insert(Object.assign({owner_id:state.user.id,status:'pending'},row));
+      if(r.error){showErr((editing?'التعديل محصلش: ':'الإعلان منتشرش: ')+r.error.message+' ('+(r.error.code||'')+')');return;}
+      if(editing){showOk('تم حفظ التعديلات على إعلانك.');state.editing=null;$('bsPublish').textContent='+ نشر الإعلان';}
+      else{showOk('تم إرسال إعلانك وبانتظار الموافقة. هتلاقيه في لوحة التحكم.');resetAddForm();}
     }catch(err){
       showErr('حصل خطأ والإعلان منتشرش: '+(err&&err.message||err));
     }finally{
@@ -861,7 +1055,7 @@ function wireForm(){
   $('bsBack2').onclick=function(){show('bsHome');};
   $('bsQ').oninput=(function(){var t;return function(){clearTimeout(t);t=setTimeout(function(){state.q=$('bsQ').value.trim();load();},350);};})();
 }
-paintIcons();wireForm();wireProfile();renderChips();renderTiles();load();loadMe().then(function(){loadSaved();loadNotifs();});
+paintIcons();wireForm();wireProfile();renderChips();renderTiles();load();loadMe().then(function(){loadSaved();loadNotifs();setGeoText();});
 (function(){var b=$('bsBackHome');if(b)b.onclick=function(){if(state.cat||state.sub){state.cat='';state.sub='';state.q='';var q=$('bsQ');if(q)q.value='';renderTiles();load();window.scrollTo(0,0);}else{location.href='/';}};})();
 document.querySelectorAll('#bsSeg .segb').forEach(function(b){b.onclick=function(){state.deal=b.getAttribute('data-deal');document.querySelectorAll('#bsSeg .segb').forEach(function(x){x.classList.toggle('on',x===b);});load();};});
 (function(){var f=$('bsFilter');if(f)f.onclick=function(){openSheet('filter');};})();
