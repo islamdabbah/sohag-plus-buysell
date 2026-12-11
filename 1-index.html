@@ -431,6 +431,11 @@
   <div id="bsSavedBody"></div>
 </div>
 
+<div class="scr" id="bsMissing">
+  <div class="top"><div class="tbar"><button class="ico" id="bsBack9" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>الإعلان</h2><span class="ico ghost"></span></div></div>
+  <div class="gate"><p>الإعلان مش موجود</p><button id="bsMissingBack">رجوع للإعلانات</button></div>
+</div>
+
 <div class="scr" id="bsWallet">
   <div class="top"><div class="tbar"><button class="ico" id="bsBack7" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>المحفظة</h2><span class="ico ghost"></span></div></div>
   <div class="wcard"><div class="wlab">رصيدك</div><div class="wbal"><b id="bsWalPoints">0</b><span class="wunit">نقطة</span></div><button class="wbtn" id="bsWalTop">إضافة رصيد</button></div>
@@ -511,7 +516,36 @@ function svgWa(sz){var z=sz||20;return '<svg width="'+z+'" height="'+z+'" viewBo
 function paintIcons(root){Array.prototype.forEach.call((root||document).querySelectorAll('[data-ic]'),function(el){var n=el.getAttribute('data-ic'),z=Number(el.getAttribute('data-sz'))||20;el.innerHTML=(n==='wa')?svgWa(z):svg(n,z);});}
 function openSheet(mode){sheetMode=mode;renderCats();$('bsSheet').classList.add('on');}
 
-function show(id){['bsHome','bsProduct','bsAdd','bsProfile','bsSeller','bsSaved','bsMine','bsWallet'].forEach(function(k){$(k).classList.toggle('on',k===id);});var n=$('bsNav');if(n)n.classList.toggle('hide',id==='bsProduct'||id==='bsAdd');var map={bsHome:'bsNavHome',bsMine:'bsNavMine',bsProfile:'bsNavMe',bsSaved:'bsNavMine'};['bsNavHome','bsNavMine','bsNavMe','bsNavWallet'].forEach(function(b){var e=$(b);if(e)e.classList.toggle('on',map[id]===b);});window.scrollTo(0,0);}
+function show(id){['bsHome','bsProduct','bsAdd','bsProfile','bsSeller','bsSaved','bsMine','bsWallet','bsMissing'].forEach(function(k){$(k).classList.toggle('on',k===id);});var n=$('bsNav');if(n)n.classList.toggle('hide',id==='bsProduct'||id==='bsAdd');var map={bsHome:'bsNavHome',bsMine:'bsNavMine',bsProfile:'bsNavMe',bsSaved:'bsNavMine'};['bsNavHome','bsNavMine','bsNavMe','bsNavWallet'].forEach(function(b){var e=$(b);if(e)e.classList.toggle('on',map[id]===b);});window.scrollTo(0,0);}
+var suppressHash=false;
+function setHash(h){
+  var want=h?('#'+h):'';
+  if((location.hash||'')===want)return;
+  suppressHash=true;
+  try{location.hash=h||'';}catch(e){}
+  setTimeout(function(){suppressHash=false;},120);
+}
+function deepLink(id){return location.origin+location.pathname+'#ad='+encodeURIComponent(id);}
+function showMissing(){
+  state.cur=null;
+  show('bsMissing');
+  var b=$('bsMissingBack');
+  if(b)b.onclick=function(){setHash('');show('bsHome');};
+}
+var routing=false;
+function route(){
+  if(suppressHash||routing)return;
+  routing=true;
+  setTimeout(function(){routing=false;},150);
+  var h=(location.hash||'').replace(/^#/,'');
+  var m=/^ad=(.+)$/.exec(h);
+  var sl=/^seller=(.+)$/.exec(h);
+  if(m){openProduct(decodeURIComponent(m[1]));return;}
+  if(sl){openSeller(decodeURIComponent(sl[1]));return;}
+  if(h==='wallet'){openWallet();return;}
+  if(h==='saved'){openSaved();return;}
+  show('bsHome');
+}
 function msg(el,txt,ok){el.textContent=txt;el.className='msg '+(ok?'ok':'err');setTimeout(function(){el.className='msg';},6000);}
 
 function renderChips(){
@@ -589,8 +623,16 @@ async function load(){
     el.onclick=function(){openProduct(el.getAttribute('data-id'));};
   });
 }
-function openProduct(id){
-  var it=state.byId[id]||state.items.filter(function(x){return x.id===id;})[0];if(!it)return;
+async function openProduct(id){
+  var it=state.byId[id]||state.items.filter(function(x){return x.id===id;})[0];
+  if(!it){
+    try{
+      var q=await sb.from('listings').select('*').eq('id',id).limit(1);
+      it=(q.data||[])[0];
+    }catch(e){}
+    if(it)state.byId[id]=it;
+  }
+  if(!it){showMissing();return;}
   state.cur=it;
   var raw=(it.contact_phone||it.whatsapp||'').replace(/[^\d]/g,'');
   var wa=raw?(raw.indexOf('00')===0?raw.slice(2):(raw.charAt(0)==='0'?'20'+raw.slice(1):(raw.length===10&&raw.charAt(0)==='1'?'20'+raw:raw))):'';
@@ -625,7 +667,7 @@ function openProduct(id){
     var dt=$('bsDots');if(dt){var k=dt.children;for(var j=0;j<k.length;j++)k[j].className=(j===i-1)?'on':'';}
   });
   applyPhone(it,it.contact_phone);
-  show('bsProduct');saveMsg('');fillSeller(it);markSaveBtn(it.id);
+  show('bsProduct');saveMsg('');fillSeller(it);markSaveBtn(it.id);setHash('ad='+encodeURIComponent(it.id));
 }
 async function loadComments(pid){
   var box=$('bsComments');box.innerHTML='<div class="load">...</div>';
@@ -782,7 +824,7 @@ async function fillSeller(it){
   applyPhone(it,it.contact_phone||p.phone);
 }
 async function openSeller(uid){
-  show('bsSeller');
+  show('bsSeller');setHash('seller='+encodeURIComponent(uid));
   var body=$('bsSellerBody');
   body.innerHTML='<div class="load">...</div>';
   var pr=await sb.from('public_sellers').select('*').eq('id',uid).limit(1);
@@ -946,7 +988,7 @@ async function renderWalletPayment(){
 }
 var state_pay={qrUrl:'',numbers:[],cashNote:''};
 async function openWallet(){
-  show('bsWallet');
+  show('bsWallet');setHash('wallet');
   state_wallet={points:0,allowance:6,tx:[],plan:'none'};
   renderWallet();
   if(!state.signed)return;
@@ -1094,7 +1136,7 @@ function wireProfile(){
   $('bsNavAdd').onclick=function(){openAdd(null);};
   $('bsNavMe').onclick=function(){openProfile();};
   $('bsNavWallet').onclick=function(){openWallet();};
-  $('bsBack7').onclick=function(){show('bsHome');};
+  $('bsBack7').onclick=function(){setHash('');show('bsHome');};
   $('bsWalTop').onclick=function(){renderWalletPayment();$('bsPay').classList.add('on');};
   document.addEventListener('click',function(e){var u=e.target.closest&&e.target.closest('#bsWalUpgrade');if(u)$('bsPay').classList.add('on');});
   $('bsPayX').onclick=function(){$('bsPay').classList.remove('on');};
@@ -1110,7 +1152,7 @@ function wireProfile(){
   $('bsBack5').onclick=function(){show('bsHome');};
   $('bsSaveBtn').onclick=function(){if(state.cur)toggleSave(state.cur.id);};
   $('bsBack3').onclick=function(){show('bsHome');};
-  $('bsBack4').onclick=function(){show('bsHome');};
+  $('bsBack4').onclick=function(){setHash('');show('bsHome');};
   $('bsProfSignIn').onclick=function(){sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});};
   $('bsProfPhotoBtn').onclick=function(){$('bsProfFile').click();};
   $('bsProfCoverBtn').onclick=function(){$('bsProfCoverFile').click();};
@@ -1251,12 +1293,13 @@ function wireForm(){
   $('bsSheetX').onclick=function(){$('bsSheet').classList.remove('on');};
   $('bsBell').onclick=function(){openNotifs();};
   $('bsNotif').onclick=function(e){if(e.target===$('bsNotif'))$('bsNotif').classList.remove('on');};
-  $('bsShare').onclick=async function(){var d={title:'بيع واشتري - سوهاج بلس',url:location.href};if(navigator.share){try{await navigator.share(d);}catch(e){}}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);}};
-  $('bsBack1').onclick=function(){show('bsHome');};
+  $('bsShare').onclick=async function(){var u=(state.cur&&state.cur.id)?deepLink(state.cur.id):location.href;var d={title:'بيع واشتري - سوهاج بلس',url:u};if(navigator.share){try{await navigator.share(d);}catch(e){}}else if(navigator.clipboard){try{await navigator.clipboard.writeText(u);}catch(e){}}};
+  $('bsBack1').onclick=function(){setHash('');show('bsHome');};
   $('bsBack2').onclick=function(){show('bsHome');};
   $('bsQ').oninput=(function(){var t;return function(){clearTimeout(t);t=setTimeout(function(){state.q=$('bsQ').value.trim();load();},350);};})();
 }
 paintIcons();wireForm();wireProfile();renderChips();renderTiles();load();loadMe().then(function(){loadSaved();loadNotifs();setGeoText();});
+window.addEventListener('hashchange',route);window.addEventListener('popstate',route);route();
 (function(){var b=$('bsBackHome');if(b)b.onclick=function(){if(state.cat||state.sub){state.cat='';state.sub='';state.q='';var q=$('bsQ');if(q)q.value='';renderTiles();load();window.scrollTo(0,0);}else{location.href='/';}};})();
 document.querySelectorAll('#bsSeg .segb').forEach(function(b){b.onclick=function(){state.deal=b.getAttribute('data-deal');document.querySelectorAll('#bsSeg .segb').forEach(function(x){x.classList.toggle('on',x===b);});load();};});
 (function(){var f=$('bsFilter');if(f)f.onclick=function(){openSheet('filter');};})();
