@@ -31,6 +31,8 @@
 #spBS .cats::-webkit-scrollbar{display:none}
 #spBS .tile{width:98px;border:1px solid #eceef0;background:#fff;border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;font-family:inherit}
 #spBS .tile .tic{font-size:26px;line-height:1}
+#spBS .tile .tic-img{width:38px;height:38px;object-fit:contain;display:block}
+#spBS .bigcard .bic-img{width:34px;height:34px;object-fit:contain;display:block}
 #spBS .tile .tlb{font-size:12px;font-weight:700;color:#2c3336;text-align:center;line-height:1.35}
 #spBS .tile.on{border-color:var(--brand);background:#f3f8f7}
 
@@ -264,12 +266,14 @@ function renderChips(){
     c.appendChild(b);
   });
 }
+var ICONS={'موبايلات و تابلت':'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Mobile%20phone/3D/mobile_phone_3d.png','وظائف':'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/File%20folder/3D/file_folder_3d.png','أثاث المنزل والمكتب':'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Chair/3D/chair_3d.png','أجهزة إلكترونية':'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Electric%20plug/3D/electric_plug_3d.png','خدمات':'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Hammer%20and%20wrench/3D/hammer_and_wrench_3d.png','تجارة و صناعة':'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Office%20building/3D/office_building_3d.png','هويات':'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Identification%20card/3D/identification_card_3d.png','مستلزمات أطفال':'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Baby%20bottle/3D/baby_bottle_3d.png','حيوانات أليفة':'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Paw%20prints/3D/paw_prints_3d.png','الموضة والجمال':'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/T-shirt/3D/t-shirt_3d.png','عربيات وقطع غيار':'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Wrench/3D/wrench_3d.png','عقارات':'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/House/3D/house_3d.png'};
+var CARDICONS={'عقارات':'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/House/3D/house_3d.png','سيارات':'https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Oncoming%20bus/3D/oncoming_bus_3d.png'};
 var TILES=[['موبايلات و تابلت','📱'],['وظائف','💼'],['أثاث المنزل والمكتب','🛋️'],['أجهزة إلكترونية','🔌'],['خدمات','🧰'],['تجارة و صناعة','🏭'],['هويات','🪪'],['مستلزمات أطفال','🚼'],['حيوانات أليفة','🐕'],['الموضة والجمال','👗'],['عربيات وقطع غيار','🚙'],['عقارات','🏠']];
 function renderTiles(){
   var c=$('bsCats');if(!c)return;c.innerHTML='';
   TILES.forEach(function(t){
     var b=document.createElement('button');b.className='tile'+(state.cat===t[0]?' on':'');
-    b.innerHTML='<span class="tic">'+t[1]+'</span><span class="tlb">'+t[0]+'</span>';
+    b.innerHTML='<img class="tic-img" alt="" src="'+(ICONS[t[0]]||'')+'"><span class="tlb">'+t[0]+'</span>';
     b.onclick=function(){state.cat=(state.cat===t[0]?'':t[0]);renderChips();renderTiles();load();};
     c.appendChild(b);
   });
@@ -430,7 +434,7 @@ function wireForm(){
   $('bsQ').oninput=(function(){var t;return function(){clearTimeout(t);t=setTimeout(function(){state.q=$('bsQ').value.trim();load();},350);};})();
 }
 wireForm();renderChips();renderTiles();load();
-document.querySelectorAll('#bsHome .bigcard').forEach(function(b){b.onclick=function(){state.cat=b.getAttribute('data-sec')||'';renderChips();renderTiles();load();};});
+document.querySelectorAll('#bsHome .bigcard').forEach(function(b){var u=CARDICONS[b.getAttribute('data-sec')];if(u){b.querySelector('.bic').outerHTML='<img class="bic-img" alt="" src="'+u+'">';}b.onclick=function(){state.cat=b.getAttribute('data-sec')||'';renderChips();renderTiles();load();};});
 document.querySelectorAll('#bsSeg .segb').forEach(function(b){b.onclick=function(){state.deal=b.getAttribute('data-deal');document.querySelectorAll('#bsSeg .segb').forEach(function(x){x.classList.toggle('on',x===b);});load();};});
 (function(){var f=$('bsFilter');if(f)f.onclick=function(){openSheet('filter');};})();
 window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid');if(g){g.innerHTML=a.map(card).join('');g.onclick=function(e){var r=e.target.closest('.lrow');if(r)openProduct(r.getAttribute('data-id'));};}}};
