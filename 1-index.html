@@ -717,19 +717,19 @@ function bannerTap(n){
   if(cat){state.cat=cat;state.sub='';renderChips();load();show('bsHome');return;}
   if(url){try{window.open(url,'_blank','noopener');}catch(e){}}
 }
-function paintSlot(id,name,allow){
+function paintSlot(id,name,allow,house){
   var el=$(id);if(!el)return;
   if(!allow){el.innerHTML='';return;}
   var b=slotFor(name);
-  el.innerHTML=b?bannerNode(b):houseBanner();
+  el.innerHTML=b?bannerNode(b):(house?houseBanner():'');
   var n=el.firstChild;
   if(n&&n.className&&n.className.indexOf('tap')>-1)n.onclick=function(){bannerTap(n);};
 }
 function renderBanners(){
-  paintSlot('bsSlotTop','home_top',true);
-  paintSlot('bsSlotMid','home_middle',!state.cat);
-  paintSlot('bsSlotCat','category',!!state.cat);
-  paintSlot('bsSlotProduct','product',!!state.cur);
+  paintSlot('bsSlotTop','home_top',true,true);
+  paintSlot('bsSlotMid','home_middle',!state.cat,false);
+  paintSlot('bsSlotCat','category',!!state.cat,true);
+  paintSlot('bsSlotProduct','product',!!state.cur,true);
 }
 async function loadBanners(){
   try{
@@ -1109,6 +1109,9 @@ var SERVICES=[['إضافة منشأتك للميز',20,'build'],['إعلان ف�
 var PLANS=[['الاشتراك الشهري',null],['الاشتراك السنوي',null]];
 var state_wallet={points:0,allowance:6,tx:[],plan:'none'};
 var state_pkg={label:'',amount:0};
+function pointsForAmount(amount){
+  return Number(amount||0);
+}
 function openReceipt(label,amount){
   state_pkg={label:label,amount:Number(amount||0)};
   var s=$('bsRecSum');
@@ -1132,7 +1135,7 @@ async function sendReceipt(){
     var path=state.user.id+'/'+Date.now()+'.'+ext;
     var up=await sb.storage.from('receipts').upload(path,f,{contentType:f.type||'image/jpeg'});
     if(up.error)throw up.error;
-    var ins=await sb.from('topup_requests').insert({user_id:state.user.id,package_label:state_pkg.label,points:state_pkg.amount,amount:state_pkg.amount,receipt_path:path});
+    var ins=await sb.from('topup_requests').insert({user_id:state.user.id,package_label:state_pkg.label,points:pointsForAmount(state_pkg.amount),amount:state_pkg.amount,receipt_path:path});
     if(ins.error)throw ins.error;
     ok.textContent='وصلنا إيصالك، والطلب عند الإدارة. النقاط بتتضاف بعد الموافقة، ومش هتزيد في رصيدك قبل كده.';
     ok.style.display='block';
