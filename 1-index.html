@@ -614,10 +614,10 @@ async function fillSeller(it){
   var p=(r.data||[])[0];
   if(!p)return;
   var av=p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="">':'<div class="sav">'+esc((p.name||'?').trim().charAt(0))+'</div>';
-  var ph=phoneParts(p.phone)||phoneParts(it.contact_phone);
+  var ph=phoneParts(it.contact_phone)||phoneParts(p.phone);
   box.innerHTML=av+'<div class="sinfo"><div class="sn">'+esc(p.name||'مستخدم')+'</div>'+(p.bio?'<div class="sbio">'+esc(p.bio)+'</div>':'')+'<div class="sp">'+(ph?ph.local:'')+'</div></div><span class="chev">'+svg('chev',20)+'</span>';
   box.onclick=function(){openSeller(it.owner_id);};
-  applyPhone(it,p.phone||it.contact_phone);
+  applyPhone(it,it.contact_phone||p.phone);
 }
 async function openSeller(uid){
   show('bsSeller');
