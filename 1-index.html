@@ -27,7 +27,7 @@
 #spBS .chip:hover{border-color:#cfe6e1;color:var(--brand-d);background:#fbfdfd}
 #spBS .chip.on{background:var(--brand);border-color:var(--brand);color:#fff;box-shadow:0 8px 16px -10px rgba(15,123,108,.9)}
 #spBS .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:16px var(--pad) 8px;align-items:start}
-@media(min-width:620px){#spBS .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(min-width:620px){#spBS .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}#spBS .pt{font-size:14px}#spBS .pp{font-size:16.5px}#spBS .pc{font-size:12px}}
 @media(min-width:1000px){#spBS .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;padding-top:22px}}
 #spBS .pcard{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;box-shadow:var(--sh1);transition:transform .18s,box-shadow .18s,border-color .18s;display:flex;flex-direction:column}
 #spBS .pcard:hover{transform:translateY(-3px);box-shadow:var(--sh2);border-color:#d9e6e9}
@@ -64,7 +64,8 @@
 #spBS .tabs button{flex:1;border:0;background:transparent;border-radius:999px;padding:10px;font-family:inherit;font-weight:800;font-size:13px;color:#63747e;cursor:pointer;transition:all .15s}
 #spBS .tabs button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(15,31,38,.10)}
 #spBS .seller{display:flex;align-items:center;gap:11px;padding:16px 0;border-bottom:1px solid var(--line);margin-top:8px}
-#spBS .seller img{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#eef2f4;border:2px solid #fff;box-shadow:0 2px 8px rgba(15,31,38,.10)}
+#spBS .seller img,#spBS .seller .av{width:46px;height:46px;border-radius:50%;object-fit:cover;background:#eef2f4;border:2px solid #fff;box-shadow:0 2px 8px rgba(15,31,38,.10)}
+#spBS .seller .av{display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-d);font-weight:800;font-size:17px}
 #spBS .seller .sn{font-weight:800;font-size:14px}
 #spBS .seller .sp{font-size:12.5px;color:var(--muted);direction:ltr;text-align:right;margin-top:2px}
 #spBS .statrow{display:flex;gap:10px;padding:16px 0}
@@ -225,7 +226,7 @@ function openProduct(id){
    '<div class="loc">⌖ '+(it.address||it.city||'')+'</div>'+
    '<div class="tabs"><button class="on" id="bsTabD">التفاصيل</button><button id="bsTabC">التعليقات</button></div>'+
    '<div id="bsTabBody"><div style="font-size:13px;line-height:1.9">'+(it.description||'لا يوجد وصف')+'</div>'+
-   '<div class="seller"><img src="'+(it.owner_photo||'')+'" alt=""><div style="flex:1"><div class="sn">'+(it.shop_name||'إعلان')+'</div><div class="sp">'+(it.contact_phone||it.whatsapp||'')+'</div></div></div>'+
+   '<div class="seller">'+(it.owner_photo?'<img src="'+it.owner_photo+'" alt="">':'<div class="av">'+((it.shop_name||'إعلان').trim().charAt(0))+'</div>')+'<div style="flex:1"><div class="sn">'+(it.shop_name||'إعلان')+'</div><div class="sp">'+(it.contact_phone||it.whatsapp||'')+'</div></div></div>'+
    '<div class="statrow"><div class="stat"><div class="l">عدد المشاهدات</div><div class="v">'+(it.views||0)+'</div></div>'+
    '<div class="stat"><div class="l">رقم الموبايل</div><div class="v">'+(it.contact_phone||'—')+'</div></div></div>'+
    map+'</div>'+
