@@ -182,6 +182,31 @@
 #spBS .pqr{margin-top:14px;background:#fff;border-radius:16px;border:1px solid #eceef0;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
 #spBS .pqr img{width:170px;height:170px;object-fit:contain;display:block}
 #spBS .pqr span{font-size:12.5px;font-weight:700;color:var(--muted)}
+#spBS .mrow.del{background:#fff}
+#spBS .deli{display:grid;place-items:center;color:#b3261e;background:#fdecec;border-radius:12px}
+#spBS .chipdel{background:#fdecec;color:#b3261e;font-size:11.5px;font-weight:800;border-radius:999px;padding:3px 9px}
+#spBS .delnote{font-size:13px;color:var(--ink2);margin-top:5px;line-height:1.6}
+#spBS .delmeta{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:11.5px;color:var(--muted)}
+#spBS .recsum{background:var(--brand-soft);color:var(--brand-d);border-radius:14px;padding:14px;font-size:14px;font-weight:800;line-height:1.7}
+#spBS .recfile{display:flex;align-items:center;gap:10px;justify-content:center;border:1.5px dashed #cfd6d8;border-radius:14px;padding:20px 14px;margin:14px 0 0;font-size:14px;font-weight:800;color:var(--ink2);cursor:pointer}
+#spBS .recfile.has{border-style:solid;border-color:var(--brand);color:var(--brand);background:#f3f8f7}
+#spBS .recbtn{width:100%;border:0;border-radius:14px;background:var(--brand);color:#fff;font-family:inherit;font-size:16px;font-weight:800;padding:16px;margin-top:14px;cursor:pointer}
+#spBS .recbtn[disabled]{opacity:.6}
+#spBS .pendrow{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px 14px;margin-bottom:10px}
+#spBS .pendrow .pname{flex:1;font-size:14px;font-weight:800}
+#spBS .pends{font-size:12px;font-weight:800;color:#8a5b00;background:#fdf3e2;border-radius:999px;padding:4px 10px}
+#spBS .bnr{display:block;margin:10px var(--pad);border-radius:16px;overflow:hidden;background:#0b0f10}
+#spBS .bnr img,#spBS .bnr video{display:block;width:100%;max-height:190px;object-fit:cover}
+#spBS .bnr.tap{cursor:pointer}
+#spBS .promostrip{display:flex;gap:12px;overflow-x:auto;padding:12px var(--pad) 4px;scrollbar-width:none;scroll-snap-type:x proximity}
+#spBS .promostrip::-webkit-scrollbar{display:none}
+#spBS .pcardx{flex:0 0 232px;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.05);scroll-snap-align:start;cursor:pointer}
+#spBS .pcardx img{width:100%;height:128px;object-fit:cover;display:block}
+#spBS .pcardx .px{padding:10px 12px 12px}
+#spBS .pcardx .pt2{font-size:14px;font-weight:800;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#spBS .pcardx .pp2{font-size:15px;font-weight:800;color:var(--brand);margin-top:6px}
+#spBS .promobadge{display:inline-flex;align-items:center;gap:5px;background:#fff4e5;color:#8a5b00;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;margin-bottom:6px}
+#spBS .promobadge.gl{background:var(--brand-soft);color:var(--brand-d)}
 #spBS .pay-empty{padding:16px 2px;font-size:13.5px;font-weight:700;color:var(--muted)}
 #spBS .paynote{margin:14px 0 0;background:#fdf3e2;color:#8a5b00;border-radius:12px;padding:14px;font-size:13.5px;font-weight:700;line-height:1.7}
 
@@ -357,8 +382,12 @@
     <div class="srow"><button class="fbtn" id="bsFilter" aria-label="تصفية"><span class="i" data-ic="filter" data-sz="20"></span></button><div class="sfield"><span class="si"><span class="i" data-ic="search" data-sz="18"></span></span><input id="bsQ" placeholder="ابحث عما تريد ..."></div></div>
     <button class="addtop" id="bsAddTop">+ إضافة إعلان</button>
   </div>
+  <div id="bsSlotTop"></div>
   <div class="cats" id="bsCats"></div>
+  <div id="bsPromo"></div>
+  <div id="bsSlotCat"></div>
   <div class="list" id="bsGrid"><div class="load">...</div></div>
+  <div id="bsSlotMid"></div>
   <div class="bar"><button class="add" id="bsAddBtn">+ إضافة إعلان</button></div>
 </div>
 <div class="scr" id="bsProduct">
@@ -453,6 +482,7 @@
   <div class="wcard"><div class="wlab">رصيدك</div><div class="wbal"><b id="bsWalPoints">0</b><span class="wunit">نقطة</span></div><button class="wbtn" id="bsWalTop">إضافة رصيد</button></div>
   <div class="seclbl">خدماتنا</div>
   <div id="bsWalServices"></div>
+  <div id="bsWalPending"></div>
   <div class="seclbl">سجل المعاملات</div>
   <div id="bsWalTx"></div>
 </div>
@@ -472,6 +502,14 @@
   <div id="payNumbers"></div>
   <div id="payCashNote" class="paynote" style="display:none"></div>
 </div></div>
+<div class="sheetwrap" id="bsReceipt"><div class="sheet"><button class="sclose" id="bsRecX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button><h3>إرسال إيصال التحويل</h3>
+  <div class="recsum" id="bsRecSum"></div>
+  <label class="recfile" for="bsRecFile"><span class="i" data-ic="plusbox" data-sz="20"></span><span id="bsRecName">اختار صورة الإيصال</span></label>
+  <input type="file" id="bsRecFile" accept="image/*,application/pdf" style="display:none">
+  <div class="erbox" id="bsRecErr"></div>
+  <div class="okbox" id="bsRecOk"></div>
+  <button class="add recbtn" id="bsRecSend">إرسال الإيصال</button>
+</div></div>
 <div class="confirmwrap" id="bsConfirm"><div class="confirmbox"><h4 id="bsConfirmTitle">تأكيد</h4><p id="bsConfirmText"></p><div class="confirmacts"><button class="no" id="bsConfirmNo">إلغاء</button><button class="yes" id="bsConfirmYes">احذف</button></div></div></div>
 <div class="sheetwrap" id="bsNotif"><div class="sheet"><button class="sclose" id="bsNotifX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button><h3>الإشعارات</h3><div id="bsNotifBody"></div></div></div>
 <div class="sheetwrap" id="bsSheet"><div class="sheet"><button class="sclose" id="bsSheetX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button>
@@ -489,7 +527,7 @@ var KEY='sb_publishable_HUvjLfNR85wiiUXorz1zDg_S3bOUZVp';
 var sb=supabase.createClient(URL_,KEY);
 var CATS=['عقارات','سيارات','موبايلات وأجهزة','أثاث المنزل والمكتب','أكل بيتي','ملابس وأحذية','مستلزمات أطفال','حيوانات','رياضة','كتب وقرطاسية','أجهزة كهربائية','أدوات منزلية','هدايا ومناسبات'];
 var $=function(id){return document.getElementById(id);};
-var state={cat:'',q:'',items:[],byId:{},cur:null,images:[],main:null,signed:false,user:null,me:null,profPic:'',savedIds:{},editing:null,coords:null,exOk:false,exMode:'any',exFor:''};
+var state={cat:'',q:'',items:[],byId:{},cur:null,promoted:[],promoById:{},banners:[],images:[],main:null,signed:false,user:null,me:null,profPic:'',savedIds:{},editing:null,coords:null,exOk:false,exMode:'any',exFor:''};
 var sheetMode='form';
 
 var SVI={
@@ -608,13 +646,88 @@ function price1(v){return v==null?'':(Number(v)||0).toFixed(1);}
 function card(it){
   var img=(it.images&&it.images[0])||'';
   var loc=it.city||it.address||'';
+  var plv=(state.promoById&&state.promoById[it.id])||'';
+  var pbadge=plv?('<span class="promobadge'+(plv==='global'?' gl':'')+'"><span class="i">'+svg('mega',12)+'</span>'+(plv==='global'?'إعلان عالمي':'إعلان مميز')+'</span>'):'';
   return '<div class="lrow" data-id="'+it.id+'">'+
    '<div class="lthumb">'+(img?'<img loading="lazy" src="'+img+'" alt="">':'<img loading="lazy" src="https://islamdabbah.github.io/sohag-plus-buysell/img/placeholder.png" alt="">')+'</div>'+
-   '<div class="lbody"><div class="lt">'+(it.title||'')+'</div>'+
+   '<div class="lbody">'+pbadge+'<div class="lt">'+(it.title||'')+'</div>'+
    (it.exchange_ok?'<span class="exbadge"><span class="i">'+svg('swap',12)+'</span>قابل للاستبدال</span>':'')+
    '<div class="lloc"><span class="i" style="color:#a9b2b5">'+svg('pin',15)+'</span><span>'+loc+'</span></div>'+
    '<div class="lprice">'+(it.price!=null?((Number(it.price)%1===0?money(it.price):price1(it.price))+' ج'):'')+'</div></div>'+
    '<div class="lviews"><span class="eye">'+svg('eye',16)+'</span><span>'+(it.views||0)+'</span></div></div>';
+}
+async function loadPromo(){
+  state.promoted=[];state.promoById={};
+  try{
+    var r=await sb.from('promoted_listings').select('id,title,section,promo_level,promo_expires_at,images').limit(60);
+    if(!r.error){
+      state.promoted=r.data||[];
+      state.promoted.forEach(function(x){state.promoById[x.id]=x.promo_level;});
+    }
+  }catch(e){}
+}
+function bannerNode(b){
+  if(!b||!b.media_url)return '';
+  var inner=(b.media_type==='video')
+    ? '<video src="'+esc(b.media_url)+'" muted playsinline loop autoplay preload="metadata"></video>'
+    : '<img src="'+esc(b.media_url)+'" alt="">';
+  var lt=b.link_type||'none',lv=b.link_value||'',attrs='';
+  if(lt==='url'&&lv)attrs=' data-url="'+esc(lv)+'"';
+  else if(lt==='ad'&&lv)attrs=' data-ad="'+esc(lv)+'"';
+  else if((lt==='category'||lt==='section')&&lv)attrs=' data-cat="'+esc(lv)+'"';
+  return '<div class="bnr'+(attrs?' tap':'')+'"'+attrs+'>'+inner+'</div>';
+}
+function slotFor(name){
+  var list=(state.banners||[]).filter(function(b){return b.slot===name;});
+  if(!list.length)return null;
+  if(name==='category'&&state.cat){
+    var m=list.filter(function(b){return (b.link_type==='category'||b.link_type==='section')&&(b.link_value===state.cat||b.link_value===state.sub);});
+    if(m.length)return m[0];
+  }
+  if(name==='product'&&state.cur){
+    var m2=list.filter(function(b){return b.link_type==='ad'&&b.link_value===state.cur.id;});
+    if(m2.length)return m2[0];
+  }
+  return list[0];
+}
+function bannerTap(n){
+  var ad=n.getAttribute('data-ad'),cat=n.getAttribute('data-cat'),url=n.getAttribute('data-url');
+  if(ad){openProduct(ad);return;}
+  if(cat){state.cat=cat;state.sub='';renderChips();load();show('bsHome');return;}
+  if(url){try{window.open(url,'_blank','noopener');}catch(e){}}
+}
+function paintSlot(id,name,allow){
+  var el=$(id);if(!el)return;
+  if(!allow){el.innerHTML='';return;}
+  var b=slotFor(name);
+  el.innerHTML=b?bannerNode(b):'';
+  var n=el.firstChild;
+  if(n&&n.className&&n.className.indexOf('tap')>-1)n.onclick=function(){bannerTap(n);};
+}
+function renderBanners(){
+  paintSlot('bsSlotTop','home_top',true);
+  paintSlot('bsSlotMid','home_middle',!state.cat);
+  paintSlot('bsSlotCat','category',!!state.cat);
+  paintSlot('bsSlotProduct','product',!!state.cur);
+}
+async function loadBanners(){
+  try{
+    var r=await sb.from('banners').select('slot,media_url,media_type,link_type,link_value');
+    state.banners=(!r.error&&r.data)?r.data:[];
+  }catch(e){state.banners=[];}
+  renderBanners();
+}
+function renderPromoStrip(){
+  var el=$('bsPromo');if(!el)return;
+  var g=(state.promoted||[]).filter(function(x){return x.promo_level==='global';});
+  if(state.cat||state.q||!g.length){el.innerHTML='';return;}
+  el.innerHTML='<div class="promostrip">'+g.map(function(x){
+    var img=(x.images&&x.images[0])||'';
+    return '<div class="pcardx" data-id="'+esc(x.id)+'">'+(img?'<img src="'+esc(img)+'" alt="">':'')+
+      '<div class="px"><span class="promobadge gl"><span class="i">'+svg('mega',12)+'</span>إعلان عالمي</span>'+
+      '<div class="pt2">'+esc(x.title||'')+'</div></div></div>';
+  }).join('')+'</div>';
+  el.onclick=function(e){var c=e.target.closest('.pcardx');if(c)openProduct(c.getAttribute('data-id'));};
 }
 async function load(){
   var g=$('bsGrid');g.innerHTML=new Array(10).join('<div class="skel"><div class="simg"></div><div class="stxt"></div><div class="stxt s"></div></div>');
@@ -623,7 +736,19 @@ async function load(){
   if(state.q)q=q.ilike('title','%'+state.q+'%');
   var r=await q;
   if(r.error){g.innerHTML='<div class="empty">'+r.error.message+'</div>';return;}
-  var rows=r.data||[];if(state.deal==='rent')rows=rows.filter(function(x){return x.deal==='rent';});
+  var rows=r.data||[];
+  if(state.deal==='rent')rows=rows.filter(function(x){return x.deal==='rent';});
+  if(state.cat){
+    var gl=(state.promoted||[]).filter(function(x){return x.promo_level==='global';}).map(function(x){return x.id;});
+    if(gl.length){
+      try{
+        var gr=await sb.from('listings').select('*').in('id',gl);
+        (gr.data||[]).forEach(function(x){if(!rows.some(function(y){return y.id===x.id;}))rows.unshift(x);});
+      }catch(e){}
+    }
+  }
+  var pm=state.promoById||{};
+  rows.sort(function(a,b){var pa=pm[a.id]?(pm[a.id]==='global'?2:1):0,pb=pm[b.id]?(pm[b.id]==='global'?2:1):0;return pb-pa;});
   if(state.sub)rows=rows.filter(function(x){return x.section===state.sub||((x.title||'').indexOf(state.sub)>-1);});
   state.items=rows;rows.forEach(function(x){state.byId[x.id]=x;});
   var cnt=$('bsCount');if(cnt)cnt.textContent=state.items.length?(state.items.length+' إعلان'):'';
@@ -633,6 +758,7 @@ async function load(){
   Array.prototype.forEach.call(g.querySelectorAll('.lrow'),function(el){
     el.onclick=function(){openProduct(el.getAttribute('data-id'));};
   });
+  renderPromoStrip();renderBanners();
 }
 async function openProduct(id){
   var it=state.byId[id]||state.items.filter(function(x){return x.id===id;})[0];
@@ -653,7 +779,7 @@ async function openProduct(id){
   var pin=svg('pin',15);
   $('bsProductBody').innerHTML=
    '<div class="carousel"><div class="slides" id="bsSlides">'+slides+'</div><div class="counter" id="bsCnt">1/'+Math.max(imgs.length,1)+'</div>'+(imgs.length>1?'<div class="dots" id="bsDots">'+imgs.map(function(u,k){return '<i'+(k===0?' class="on"':'')+'></i>';}).join('')+'</div>':'')+'</div>'+
-   '<div class="pbody"><div class="phead"><h3 class="ptitle">'+(it.title||'')+'</h3><div class="price">'+(it.price!=null?(money(it.price)+' ج'):'')+'</div></div>'+
+   '<div class="pbody"><div id="bsSlotProduct"></div><div class="phead"><h3 class="ptitle">'+(it.title||'')+'</h3><div class="price">'+(it.price!=null?(money(it.price)+' ج'):'')+'</div></div>'+
    '<div class="loc">'+pin+'<span>'+(it.address||it.city||'')+'</span></div>'+
    (it.exchange_ok?'<div class="pex"><span class="exbadge"><span class="i">'+svg('swap',13)+'</span>قابل للاستبدال</span>'+(it.exchange_for?'<span class="exfor">مقابل: '+esc(it.exchange_for)+'</span>':'<span class="exfor">مقابل أي حاجة</span>')+'</div>':'')+
    '<div class="tabs"><button class="on" id="bsTabD">التفاصيل</button><button id="bsTabC">التعليقات</button></div>'+
@@ -678,7 +804,7 @@ async function openProduct(id){
     var dt=$('bsDots');if(dt){var k=dt.children;for(var j=0;j<k.length;j++)k[j].className=(j===i-1)?'on':'';}
   });
   applyPhone(it,it.contact_phone);
-  show('bsProduct');saveMsg('');fillSeller(it);markSaveBtn(it.id);setHash('ad='+encodeURIComponent(it.id));
+  show('bsProduct');saveMsg('');fillSeller(it);markSaveBtn(it.id);setHash('ad='+encodeURIComponent(it.id));renderBanners();
 }
 async function loadComments(pid){
   var box=$('bsComments');box.innerHTML='<div class="load">...</div>';
@@ -961,11 +1087,63 @@ var EX_LIVE=true;
 var SERVICES=[['إضافة منشأتك للميز',20,'build'],['إعلان في الرئيسية',5,'mega'],['إضافة عرض جديد',15,'plusbox'],['إضافة منتج جديد',0,'bag']];
 var PLANS=[['الاشتراك الشهري',null],['الاشتراك السنوي',null]];
 var state_wallet={points:0,allowance:6,tx:[],plan:'none'};
+var state_pkg={label:'',amount:0};
+function openReceipt(label,amount){
+  state_pkg={label:label,amount:Number(amount||0)};
+  var s=$('bsRecSum');
+  s.textContent=label+(amount?(' — '+amount+' نقطة'):'');
+  $('bsRecName').textContent='اختار صورة الإيصال';
+  $('bsRecFile').value='';
+  document.querySelector('.recfile').classList.remove('has');
+  $('bsRecErr').style.display='none';$('bsRecOk').style.display='none';
+  var b=$('bsRecSend');b.disabled=false;b.textContent='إرسال الإيصال';
+  $('bsReceipt').classList.add('on');
+}
+async function sendReceipt(){
+  var err=$('bsRecErr'),ok=$('bsRecOk'),btn=$('bsRecSend');
+  err.style.display='none';ok.style.display='none';
+  var f=$('bsRecFile').files&&$('bsRecFile').files[0];
+  if(!f){err.textContent='اختار صورة أو ملف الإيصال الأول';err.style.display='block';return;}
+  if(!state.user){err.textContent='لازم تسجل دخول الأول عشان نبعت الطلب';err.style.display='block';return;}
+  btn.disabled=true;btn.textContent='جاري الإرسال...';
+  try{
+    var ext=(f.name&&f.name.indexOf('.')>-1)?f.name.split('.').pop().toLowerCase():'jpg';
+    var path=state.user.id+'/'+Date.now()+'.'+ext;
+    var up=await sb.storage.from('receipts').upload(path,f,{contentType:f.type||'image/jpeg'});
+    if(up.error)throw up.error;
+    var ins=await sb.from('topup_requests').insert({user_id:state.user.id,package_label:state_pkg.label,points:state_pkg.amount,amount:state_pkg.amount,receipt_path:path});
+    if(ins.error)throw ins.error;
+    ok.textContent='وصلنا إيصالك، والطلب عند الإدارة. النقاط بتتضاف بعد الموافقة، ومش هتزيد في رصيدك قبل كده.';
+    ok.style.display='block';
+    btn.textContent='تم الإرسال';
+    loadPendingTopups();
+  }catch(e){
+    err.textContent='الإيصال مابعتش: '+((e&&e.message)||e);
+    err.style.display='block';
+    btn.disabled=false;btn.textContent='إرسال الإيصال';
+  }
+}
+async function loadPendingTopups(){
+  var box=$('bsWalPending');if(!box)return;
+  box.innerHTML='';
+  if(!state.signed)return;
+  try{
+    var r=await sb.from('topup_requests').select('id,package_label,points,amount,status,created_at').eq('user_id',state.user.id).eq('status','pending').order('created_at',{ascending:false}).limit(10);
+    if(r.error||!r.data||!r.data.length)return;
+    box.innerHTML='<div class="seclbl">طلبات شحن بانتظار المراجعة</div>'+r.data.map(function(x){
+      return '<div class="pendrow"><span class="pname">'+esc(x.package_label||'شحن رصيد')+' — '+esc(String(x.amount||x.points||0))+'</span><span class="pends">بانتظار المراجعة</span></div>';
+    }).join('');
+  }catch(e){}
+}
 function renderWallet(){
   $('bsWalPoints').textContent=String(state_wallet.points);
   var box=$('bsWalServices');
-  box.innerHTML=SERVICES.map(function(x){
-    return '<div class="wrow"><span class="wic"><span class="i">'+svg(x[2],18)+'</span></span><span class="wn">'+esc(x[0])+'</span><span class="wp'+(x[1]?'':' free')+'">'+(x[1]?x[1]+' نقطة':'مجاني')+'</span><button class="wgo" data-svc="'+esc(x[0])+'">ابدأ</button></div>';
+  var svcList=SERVICES;
+  if(state_pay&&state_pay.services&&state_pay.services.length){
+    svcList=state_pay.services.map(function(x,i){return [String(x.label||('خدمة '+(i+1))),Number(x.amount||0),'plusbox'];});
+  }
+  box.innerHTML=svcList.map(function(x){
+    return '<div class="wrow"><span class="wic"><span class="i">'+svg(x[2],18)+'</span></span><span class="wn">'+esc(x[0])+'</span><span class="wp'+(x[1]?'':' free')+'">'+(x[1]?x[1]+' نقطة':'مجاني')+'</span><button class="wgo" data-svc="'+esc(x[0])+'" data-amt="'+x[1]+'">ابدأ</button></div>';
   }).join('')+
   '<div class="wrow"><span class="wn">إعلاناتك المسموحة</span><span class="wp">'+state_wallet.allowance+' إعلان</span><button class="wgo" id="bsWalUpgrade">ترقية</button></div>'+'<div class="wrow"><span class="wn">الاشتراك</span><span class="wp'+(state_wallet.plan&&state_wallet.plan!=='none'?'':' free')+'">'+(state_wallet.plan&&state_wallet.plan!=='none'?'مفع\u0651ل':'مش مفع\u0651ل')+'</span></div>';
   var tx=state_wallet.tx||[];
@@ -1037,7 +1215,7 @@ async function openWallet(){
     state_wallet.tx=t.data||[];
   }catch(e){}
   renderWallet();
-  renderWalletPayment();
+  renderWalletPayment().then(function(){renderWallet();loadPendingTopups();});
 }
 function statusChip(st){
   if(st==='published')return '<span class="mstat pub">منشور</span>';
@@ -1058,13 +1236,24 @@ async function openMine(){
   if(r.error){box.innerHTML='<div class="empty">'+esc(r.error.message)+'</div>';return;}
   var rows=r.data||[];
   rows.forEach(function(x){state.byId[x.id]=x;});
-  if(!rows.length){box.innerHTML='<div class="empty"><span class="ei">'+svg('box',34)+'</span><div>مفيش إعلانات ليك لسه</div><button class="emptycta" id="bsMineAdd">+ أضف إعلانك</button></div>';
+  var delRows=[];
+  try{
+    var dn=await sb.from('notifications').select('id,title,body,listing_id,reason,created_at,read_at').eq('user_id',state.user.id).eq('kind','ad_deleted').order('created_at',{ascending:false}).limit(20);
+    if(!dn.error)delRows=dn.data||[];
+  }catch(e){}
+  if(!rows.length&&!delRows.length){box.innerHTML='<div class="empty"><span class="ei">'+svg('box',34)+'</span><div>مفيش إعلانات ليك لسه</div><button class="emptycta" id="bsMineAdd">+ أضف إعلانك</button></div>';
     $('bsMineAdd').onclick=function(){openAdd(null);};return;}
   box.innerHTML='<div class="slist">'+rows.map(function(x){
     var img=(x.images&&x.images[0])||'';
     return '<div class="mrow"><div class="lthumb">'+(img?'<img src="'+esc(img)+'" alt="">':'')+'</div>'+
       '<div class="lbody"><div class="mt">'+esc(x.title||'')+'</div><div>'+statusChip(x.status)+'</div>'+
       '<div class="macts"><button class="mbtn2" data-edit="'+x.id+'">تعديل</button><button class="mbtn2 del" data-del="'+x.id+'">حذف</button></div></div></div>';
+  }).join('')+delRows.map(function(d){
+    return '<div class="mrow del"><div class="lthumb deli">'+svg('box',22)+'</div>'+
+      '<div class="lbody"><div class="mt">'+esc(d.title||'تم حذف إعلانك')+'</div>'+
+      (d.body?'<div class="delnote">'+esc(d.body)+'</div>':'')+
+      '<div class="delmeta"><span class="chipdel">محذوف</span>'+(d.reason?'<span>'+esc(d.reason)+'</span>':'')+(d.created_at?'<span>'+esc(whenText(d.created_at))+'</span>':'')+'</div>'+
+      '</div></div>';
   }).join('')+'</div>';
   box.onclick=function(e){
     var ed=e.target.closest('[data-edit]'),dl=e.target.closest('[data-del]');
@@ -1175,6 +1364,17 @@ function wireProfile(){
   $('bsNavWallet').onclick=function(){openWallet();};
   $('bsBack7').onclick=function(){setHash('');show('bsHome');};
   $('bsWalTop').onclick=function(){renderWalletPayment();$('bsPay').classList.add('on');};
+  document.addEventListener('click',function(e){
+    var b=e.target.closest&&e.target.closest('#bsWalServices [data-svc]');
+    if(b){openReceipt(b.getAttribute('data-svc'),b.getAttribute('data-amt'));}
+  });
+  (function(){
+    var x=$('bsRecX');if(x)x.onclick=function(){$('bsReceipt').classList.remove('on');};
+    var w=$('bsReceipt');if(w)w.onclick=function(e){if(e.target===w)w.classList.remove('on');};
+    var fi=$('bsRecFile');
+    if(fi)fi.onchange=function(){var f=fi.files&&fi.files[0];var lb=document.querySelector('.recfile');if(f){$('bsRecName').textContent=f.name;lb.classList.add('has');}else{$('bsRecName').textContent='اختار صورة الإيصال';lb.classList.remove('has');}};
+    var sb2=$('bsRecSend');if(sb2)sb2.onclick=sendReceipt;
+  })();
   document.addEventListener('click',function(e){var u=e.target.closest&&e.target.closest('#bsWalUpgrade');if(u)$('bsPay').classList.add('on');});
   $('bsPayX').onclick=function(){$('bsPay').classList.remove('on');};
   $('bsPay').onclick=function(e){if(e.target===$('bsPay'))$('bsPay').classList.remove('on');};
@@ -1335,7 +1535,7 @@ function wireForm(){
   $('bsBack2').onclick=function(){show('bsHome');};
   $('bsQ').oninput=(function(){var t;return function(){clearTimeout(t);t=setTimeout(function(){state.q=$('bsQ').value.trim();load();},350);};})();
 }
-paintIcons();wireForm();wireProfile();renderChips();renderTiles();load();loadMe().then(function(){loadSaved();loadNotifs();setGeoText();});
+paintIcons();wireForm();wireProfile();renderChips();renderTiles();(async function(){await loadPromo();await loadBanners();load();})();loadMe().then(function(){loadSaved();loadNotifs();setGeoText();});
 window.addEventListener('hashchange',route);window.addEventListener('popstate',route);route();
 (function(){var b=$('bsBackHome');if(b)b.onclick=function(){if(state.cat||state.sub){state.cat='';state.sub='';state.q='';var q=$('bsQ');if(q)q.value='';renderTiles();load();window.scrollTo(0,0);}else{location.href='/';}};})();
 document.querySelectorAll('#bsSeg .segb').forEach(function(b){b.onclick=function(){state.deal=b.getAttribute('data-deal');document.querySelectorAll('#bsSeg .segb').forEach(function(x){x.classList.toggle('on',x===b);});load();};});
