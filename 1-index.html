@@ -841,15 +841,15 @@ async function openNotifs(){
 
 
 var SERVICES=[['إضافة منشأتك للميز',20],['إعلان في الرئيسية',5],['إضافة عرض جديد',15],['إضافة منتج جديد',0]];
-var PACKAGES=[['الباقة الأساسية',5,0],['باقة 8 إعلانات',8,null],['باقة 15 إعلان',15,null],['باقة 30 إعلان',30,null]];
-var state_wallet={points:0,allowance:5,tx:[]};
+var PLANS=[['الاشتراك الشهري',null],['الاشتراك السنوي',null]];
+var state_wallet={points:0,allowance:6,tx:[],plan:'none'};
 function renderWallet(){
   $('bsWalPoints').textContent=String(state_wallet.points);
   var box=$('bsWalServices');
   box.innerHTML=SERVICES.map(function(x){
     return '<div class="wrow"><span class="wn">'+esc(x[0])+'</span><span class="wp'+(x[1]?'':' free')+'">'+(x[1]?x[1]+' نقطة':'مجاني')+'</span><button class="wgo" data-svc="'+esc(x[0])+'">ابدأ</button></div>';
   }).join('')+
-  '<div class="wrow"><span class="wn">إعلاناتك المسموحة</span><span class="wp">'+state_wallet.allowance+' إعلان</span><button class="wgo" id="bsWalUpgrade">ترقية</button></div>';
+  '<div class="wrow"><span class="wn">إعلاناتك المسموحة</span><span class="wp">'+state_wallet.allowance+' إعلان</span><button class="wgo" id="bsWalUpgrade">ترقية</button></div>'+'<div class="wrow"><span class="wn">الاشتراك</span><span class="wp'+(state_wallet.plan&&state_wallet.plan!=='none'?'':' free')+'">'+(state_wallet.plan&&state_wallet.plan!=='none'?'مفعّل':'مش مفعّل')+'</span></div>';
   var tx=state_wallet.tx||[];
   $('bsWalTx').innerHTML=tx.length?tx.map(function(t){
     var up=(t.delta_points||0)>0;
@@ -859,13 +859,13 @@ function renderWallet(){
 }
 async function openWallet(){
   show('bsWallet');
-  state_wallet={points:0,allowance:5,tx:[]};
+  state_wallet={points:0,allowance:6,tx:[],plan:'none'};
   renderWallet();
   if(!state.signed)return;
   try{
-    var w=await sb.from('wallets').select('points,ad_allowance').eq('user_id',state.user.id).limit(1);
+    var w=await sb.from('wallets').select('points,ad_allowance,plan,expires_at').eq('user_id',state.user.id).limit(1);
     var row=(w.data||[])[0];
-    if(row){state_wallet.points=row.points||0;state_wallet.allowance=row.ad_allowance||5;}
+    if(row){state_wallet.points=row.points||0;state_wallet.allowance=row.ad_allowance||6;state_wallet.plan=row.plan||'none';}
     var t=await sb.from('wallet_tx').select('delta_points,kind,note,created_at').eq('user_id',state.user.id).order('created_at',{ascending:false}).limit(30);
     state_wallet.tx=t.data||[];
   }catch(e){}
@@ -998,6 +998,7 @@ function wireProfile(){
   $('bsNavWallet').onclick=function(){openWallet();};
   $('bsBack7').onclick=function(){show('bsHome');};
   $('bsWalTop').onclick=function(){$('bsPay').classList.add('on');};
+  document.addEventListener('click',function(e){var u=e.target.closest&&e.target.closest('#bsWalUpgrade');if(u)$('bsPay').classList.add('on');});
   $('bsPayX').onclick=function(){$('bsPay').classList.remove('on');};
   $('bsPay').onclick=function(e){if(e.target===$('bsPay'))$('bsPay').classList.remove('on');};
   $('bsProfSaved').onclick=function(){openSaved();};
