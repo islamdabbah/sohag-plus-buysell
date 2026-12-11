@@ -201,7 +201,7 @@
 
 <div class="scr on" id="bsHome">
   <div class="top">
-    <div class="tbar"><button class="ico" id="bsBackHome">→</button><h2 id="bsTitle">بيع واشتري</h2><button class="ico" id="bsBell" aria-label="الإشعارات">🔔</button></div>
+    <div class="tbar"><button class="ico" id="bsBackHome">→</button><h2 id="bsTopTitle">بيع واشتري</h2><button class="ico" id="bsBell" aria-label="الإشعارات">🔔</button></div>
     <div class="segwrap" id="bsSegWrap"><div class="seg" id="bsSeg"><button class="segb on" data-deal="buy">شراء</button><button class="segb" data-deal="rent">إيجار</button></div></div>
     <div class="srow"><button class="fbtn" id="bsFilter" aria-label="تصفية"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7.5 8.5V20l-3 1.5v-8z"/></svg></button><div class="sfield"><span class="si">🔍</span><input id="bsQ" placeholder="ابحث عما تريد ..."></div></div>
     <button class="addtop" id="bsAddTop">+ إضافة إعلان</button>
@@ -294,7 +294,7 @@ var TYPES={'عقارات':[['عقارات عامة','https://cdn.jsdelivr.net/gh
 var SHORT={'أثاث المنزل والمكتب':'أثاث المنزل','موبايلات وأجهزة':'موبايلات وأجهزة'};
 function renderTiles(){
   var c=$('bsCats');if(!c)return;c.innerHTML='';
-  var ttl=$('bsTitle');if(ttl)ttl.textContent=state.cat||'بيع واشتري';
+  var ttl=$('bsTopTitle');if(ttl)ttl.textContent=state.cat||'بيع واشتري';
   var sec=state.cat;
   c.classList.toggle('fit',!!sec);
   var w=$('bsSegWrap');if(w)w.style.display=(sec==='عقارات')?'block':'none';
