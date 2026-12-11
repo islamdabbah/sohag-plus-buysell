@@ -1,6 +1,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>بيع واشتري — سوهاج بلس</title>
+<title>بيع واشتري - سوهاج بلس</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -45,6 +45,10 @@
 #spBS .tile .tlb{font-size:12px;font-weight:700;color:#2c3336;text-align:center;line-height:1.35}
 #spBS .tile.on{border-color:var(--brand);background:#f3f8f7}
 
+#spBS .mapbox{border:1px solid var(--line);border-radius:14px;padding:14px;margin:10px 0;display:flex;flex-direction:column;gap:10px;background:#fbfcfc}
+#spBS .mapbox .maddr{font-size:14px;font-weight:700;color:#2c3336;line-height:1.6}
+#spBS .mapbox .mbtn{display:inline-block;text-align:center;border:1px solid var(--brand);color:var(--brand);border-radius:999px;padding:10px 16px;font-size:13.5px;font-weight:800;text-decoration:none}
+#spBS .selbtn::after{content:'';display:inline-block;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-top:6px solid #5b6669;margin-inline-start:8px;vertical-align:middle}
 #spBS .fbtn{width:54px;height:54px;flex:0 0 54px;border-radius:50%;border:1px solid #e7e9ea;background:#fff;display:grid;place-items:center;cursor:pointer;color:#0b0f10}
 #spBS .fbtn:active{background:#f4f5f8}
 #spBS .sfield{flex:1;min-width:0;display:flex;align-items:center;gap:10px;border:1px solid #e7e9ea;border-radius:999px;background:#fff;padding:0 18px;height:54px;transition:border-color .15s,box-shadow .15s}
@@ -200,7 +204,7 @@
     <button class="addtop" id="bsAddTop">+ إضافة إعلان</button>
   </div>
   <div class="cats" id="bsCats"></div>
-  <div class="list" id="bsGrid"><div class="load">…</div></div>
+  <div class="list" id="bsGrid"><div class="load">...</div></div>
   <div class="bar"><button class="add" id="bsAddBtn">+ إضافة إعلان</button></div>
 </div>
 <div class="scr" id="bsProduct">
@@ -224,7 +228,7 @@
     <input class="inp" id="bsPrice" type="number" inputmode="numeric" placeholder="برجاء إدخال سعر المنتج">
     <div class="auction"><input type="checkbox" id="bsAuction"><label for="bsAuction">هل تريد إضافته ك مزاد ؟</label></div>
     <label class="lbl">القسم <span class="r">*</span></label>
-    <button class="selbtn" id="bsCatBtn">برجاء تحديد القسم ⌄</button>
+    <button class="selbtn" id="bsCatBtn">برجاء تحديد القسم</button>
     <label class="lbl">رقم الموبايل</label>
     <input class="inp" id="bsPhone" type="tel" inputmode="tel" placeholder="برجاء إدخال رقم الموبايل للاعلان">
     <label class="lbl">العنوان</label>
@@ -342,7 +346,7 @@ function openProduct(id){
   var wa=raw?(raw.indexOf('00')===0?raw.slice(2):(raw.charAt(0)==='0'?'20'+raw.slice(1):(raw.length===10&&raw.charAt(0)==='1'?'20'+raw:raw))):'';
   var imgs=(it.images&&it.images.length)?it.images:[];
   var slides=imgs.length?imgs.map(function(u){return '<img src="'+u+'" alt="">';}).join(''):'<img alt="">';
-  var map=(it.lat&&it.lng)?'<div class="maphead">العنوان على الخريطة</div><div class="map"><iframe src="https://www.openstreetmap.org/export/embed.html?bbox='+(it.lng-0.01)+','+(it.lat-0.01)+','+(it.lng+0.01)+','+(it.lat+0.01)+'&layer=mapnik&marker='+it.lat+','+it.lng+'"></iframe></div>':'';
+  var addr=(it.address||it.city||'').trim();var map=addr?('<div class="maphead">العنوان</div><div class="mapbox"><div class="maddr">'+addr+'</div><a class="mbtn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(addr)+'">افتح في خرائط جوجل</a></div>'):'';
   var pin='<span style="font-size:14px">\u25C9</span>';
   $('bsProductBody').innerHTML=
    '<div class="carousel"><div class="slides" id="bsSlides">'+slides+'</div><div class="counter" id="bsCnt">1/'+Math.max(imgs.length,1)+'</div></div>'+
@@ -354,7 +358,7 @@ function openProduct(id){
    '<div class="seller">'+(it.owner_photo?'<img src="'+it.owner_photo+'" alt="">':'<div class="sav">'+((it.shop_name||'إعلان').trim().charAt(0))+'</div>')+'<div class="sinfo"><div class="sn">'+(it.shop_name||'إعلان')+'</div><div class="sp">'+(it.contact_phone||'')+'</div></div></div>'+
    '<div class="inforow">'+
    '<div class="infobox"><span class="ic">\u25C9</span><div><div class="l">عدد المشاهدات</div><div class="v">'+(it.views||0)+'</div></div></div>'+
-   '<div class="infobox" id="bsCallBox"><span class="ic">\u260E</span><div><div class="l">رقم الموبايل</div><div class="v">'+(it.contact_phone||'—')+'</div></div></div>'+
+   '<div class="infobox" id="bsCallBox"><span class="ic">\u260E</span><div><div class="l">رقم الموبايل</div><div class="v">'+(it.contact_phone||'-')+'</div></div></div>'+
    '</div>'+
    (wa?'<div class="warow" id="bsWaBtn"><span class="ic">\u2706</span><span class="t">واتساب</span></div>':'')+
    map+
@@ -368,13 +372,13 @@ function openProduct(id){
   });
   var cb=$('bsCallBox');if(cb&&raw)cb.onclick=function(){location.href='tel:'+raw;};
   var wb=$('bsWaBtn');if(wb)wb.onclick=function(){openWa();};
-  function openWa(){if(!wa)return;var t='السلام عليكم، شفت إعلانك على سوهاج بلس: '+(it.title||'')+' — '+(it.price!=null?money(it.price)+' ج':'')+' '+location.href;window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(t),'_blank');}
+  function openWa(){if(!wa)return;var t='السلام عليكم، شفت إعلانك على سوهاج بلس: '+(it.title||'')+' - '+(it.price!=null?money(it.price)+' ج':'')+' '+location.href;window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(t),'_blank');}
   $('bsOrderBtn').onclick=function(){if(wa){openWa();}else if(raw){location.href='tel:'+raw;}};
-  var wb=$('bsWaBtn');if(wb)wb.onclick=function(){if(!wa)return;var t='السلام عليكم، شفت إعلانك على سوهاج بلس: '+(it.title||'')+' — '+(it.price!=null?money(it.price)+' ج':'')+' '+location.href;window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(t),'_blank');};
+  var wb=$('bsWaBtn');if(wb)wb.onclick=function(){if(!wa)return;var t='السلام عليكم، شفت إعلانك على سوهاج بلس: '+(it.title||'')+' - '+(it.price!=null?money(it.price)+' ج':'')+' '+location.href;window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(t),'_blank');};
   show('bsProduct');
 }
 async function loadComments(pid){
-  var box=$('bsComments');box.innerHTML='<div class="load">…</div>';
+  var box=$('bsComments');box.innerHTML='<div class="load">...</div>';
   var r=await sb.from('comments').select('*').eq('post_id',pid).eq('status','published').order('created_at',{ascending:false});
   var list=(r.data||[]);
   box.innerHTML='<div style="font-size:13px;font-weight:800;margin-bottom:8px">التعليقات ('+list.length+')</div>'+
@@ -392,7 +396,7 @@ function renderCats(){
   var list=CATS.filter(function(c){return !q||c.indexOf(q)>=0;});
   $('bsCatList').innerHTML=list.map(function(c){return '<div class="opt" data-c="'+c+'">'+c+'</div>';}).join('')||'<div class="empty">لا نتائج</div>';
   Array.prototype.forEach.call($('bsCatList').querySelectorAll('.opt'),function(el){
-    el.onclick=function(){var c=el.getAttribute('data-c');$('bsSheet').classList.remove('on');if(sheetMode==='filter'){state.cat=c;renderChips();load();}else{state.catSel=c;$('bsCatBtn').textContent=c+' ⌄';}};
+    el.onclick=function(){var c=el.getAttribute('data-c');$('bsSheet').classList.remove('on');if(sheetMode==='filter'){state.cat=c;renderChips();load();}else{state.catSel=c;$('bsCatBtn').textContent=c;}};
   });
 }
 async function ensureAuth(){
@@ -413,7 +417,7 @@ function wireForm(){
   $('bsExtraUp').onclick=function(){$('bsExtraFile').click();};
   $('bsMainFile').onchange=async function(e){
     var f=e.target.files[0];if(!f)return;
-    $('bsMainUp').innerHTML='…';
+    $('bsMainUp').innerHTML='...';
     try{state.main=await upload(f);$('bsMainUp').innerHTML='<img src="'+state.main+'" alt="">';}
     catch(err){$('bsMainUp').textContent='+';msg($('bsFormMsg'),'الصورة مرفعتش: '+err.message,false);}
   };
@@ -435,6 +439,7 @@ function wireForm(){
     if(!p){msg($('bsFormMsg'),'اكتب سعر المنتج',false);return;}
     if(!state.catSel){msg($('bsFormMsg'),'اختار القسم',false);return;}
     if(!state.main){msg($('bsFormMsg'),'لازم صورة رئيسية للمنتج',false);return;}
+    if(!state.user){msg($('bsFormMsg'),'لازم تسجل دخول الأول عشان تنشر إعلان',false);return;}
     $('bsPublish').disabled=true;$('bsPublish').textContent='جاري النشر...';
     var row={owner_id:state.user.id,kind:'sell',section:state.catSel,title:t,price:Number(p),
       contact_phone:$('bsPhone').value.trim(),address:$('bsAddr').value.trim(),description:$('bsDesc').value.trim(),
@@ -446,16 +451,16 @@ function wireForm(){
     $('bsTitle').value='';$('bsPrice').value='';$('bsDesc').value='';state.main=null;state.images=[];state.catSel='';
     $('bsMainUp').textContent='+';$('bsExtraRow').innerHTML='<div class="upbox extra" id="bsExtraUp">+</div>';
     $('bsExtraUp').onclick=function(){$('bsExtraFile').click();};
-    $('bsCatBtn').textContent='برجاء تحديد القسم ⌄';
+    $('bsCatBtn').textContent='برجاء تحديد القسم';
   };
   $('bsSignIn').onclick=async function(){
     await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});
   };
-  ['bsAddBtn','bsAddTop'].forEach(function(id){var el=$(id);if(el)el.onclick=async function(){await ensureAuth();show('bsAdd');};});
-  $('bsAddTop').onclick=async function(){await ensureAuth();show('bsAdd');};
+  ['bsAddBtn','bsAddTop'].forEach(function(id){var el=$(id);if(el)el.onclick=function(){show('bsAdd');ensureAuth().then(function(){var g=$('bsGate'),f=$('bsForm');if(g&&f){g.style.display=state.signed?'none':'block';f.style.display=state.signed?'block':'none';}}).catch(function(e){msg($('bsFormMsg'),'مشكلة في تسجيل الدخول: '+(e&&e.message||e),false);});};});
+  
   $('bsBell').onclick=function(){$('bsNotif').classList.add('on');};
   $('bsNotif').onclick=function(e){if(e.target===$('bsNotif'))$('bsNotif').classList.remove('on');};
-  $('bsShare').onclick=async function(){var d={title:'بيع واشتري — سوهاج بلس',url:location.href};if(navigator.share){try{await navigator.share(d);}catch(e){}}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);}};
+  $('bsShare').onclick=async function(){var d={title:'بيع واشتري - سوهاج بلس',url:location.href};if(navigator.share){try{await navigator.share(d);}catch(e){}}else if(navigator.clipboard){navigator.clipboard.writeText(location.href);}};
   $('bsBack1').onclick=function(){show('bsHome');};
   $('bsBack2').onclick=function(){show('bsHome');};
   $('bsQ').oninput=(function(){var t;return function(){clearTimeout(t);t=setTimeout(function(){state.q=$('bsQ').value.trim();load();},350);};})();
