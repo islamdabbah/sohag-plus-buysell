@@ -380,9 +380,9 @@ function openProduct(id){
   });
   var cb=$('bsCallBox');if(cb&&raw)cb.onclick=function(){location.href='tel:'+raw;};
   var wb=$('bsWaBtn');if(wb)wb.onclick=function(){openWa();};
-  function openWa(){if(!wa)return;var t='السلام عليكم، شفت إعلانك على سوهاج بلس: '+(it.title||'')+' - '+(it.price!=null?money(it.price)+' ج':'')+' '+location.href;window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(t),'_blank');}
+  function openWa(){if(!wa)return;var t='السلام عليكم\u060C شفت إعلانك على سوهاج بلس: '+(it.title||'')+' - '+(it.price!=null?money(it.price)+' ج':'')+' '+location.href;window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(t),'_blank');}
   $('bsOrderBtn').onclick=function(){if(wa){openWa();}else if(raw){location.href='tel:'+raw;}};
-  var wb=$('bsWaBtn');if(wb)wb.onclick=function(){if(!wa)return;var t='السلام عليكم، شفت إعلانك على سوهاج بلس: '+(it.title||'')+' - '+(it.price!=null?money(it.price)+' ج':'')+' '+location.href;window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(t),'_blank');};
+  var wb=$('bsWaBtn');if(wb)wb.onclick=function(){if(!wa)return;var t='السلام عليكم\u060C شفت إعلانك على سوهاج بلس: '+(it.title||'')+' - '+(it.price!=null?money(it.price)+' ج':'')+' '+location.href;window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(t),'_blank');};
   show('bsProduct');
 }
 async function loadComments(pid){
@@ -453,7 +453,7 @@ function wireForm(){
     clearErrs();setErr('errPhoto','');
     $('bsMainUp').innerHTML='<span class="upwait">جاري تجهيز الصورة...</span>';
     try{state.main=await upload(f);$('bsMainUp').innerHTML='<img src="'+state.main+'" alt="">';}
-    catch(err){state.main=null;$('bsMainUp').innerHTML='<span class="upwait">مقدرناش نرفع الصورة</span>';setErr('errPhoto','الصورة مرفعتش: '+(err&&err.message||err)+' — جرّب صورة تانية');}
+    catch(err){state.main=null;$('bsMainUp').innerHTML='<span class="upwait">مقدرناش نرفع الصورة</span>';setErr('errPhoto','الصورة مرفعتش: '+(err&&err.message||err)+' \u2014 جر\u0651ب صورة تانية');}
   };
   $('bsExtraFile').onchange=async function(e){
     var files=Array.prototype.slice.call(e.target.files||[]).slice(0,5);
