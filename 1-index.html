@@ -1099,6 +1099,21 @@ function wireForm(){
         images:[state.main].concat(state.images),
         lat:(state.coords?state.coords.lat:null),lng:(state.coords?state.coords.lng:null)};
       var editing=state.editing;
+      if(!editing){
+        try{
+          var wl=await sb.from('wallets').select('ad_allowance,plan,expires_at').eq('user_id',state.user.id).limit(1);
+          var wrow=(wl.data||[])[0]||{ad_allowance:6,plan:'none'};
+          var subOn=wrow.plan&&wrow.plan!=='none'&&wrow.expires_at&&(new Date(wrow.expires_at)>new Date());
+          if(!subOn){
+            var lim=wrow.ad_allowance||6;
+            var cnt=await sb.from('listings').select('id',{count:'exact',head:true}).eq('owner_id',state.user.id).eq('status','published').is('archived_at',null);
+            if((cnt.count||0)>=lim){
+              showErr('وصلت للحد المسموح من الإعلانات ('+lim+'). تقدر ترقّي باقتك من المحفظة وتنشر براحتك.');
+              return;
+            }
+          }
+        }catch(e){}
+      }
       var r=editing?await sb.from('listings').update(row).eq('id',editing)
                    :await sb.from('listings').insert(Object.assign({owner_id:state.user.id,status:'pending'},row));
       if(r.error){showErr((editing?'التعديل محصلش: ':'الإعلان منتشرش: ')+r.error.message+' ('+(r.error.code||'')+')');return;}
