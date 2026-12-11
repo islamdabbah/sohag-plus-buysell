@@ -146,6 +146,27 @@
 #spBS .nplus button{width:56px;height:56px;border-radius:50%;border:0;background:var(--brand);color:#fff;display:grid;place-items:center;margin-top:-22px;box-shadow:0 6px 16px rgba(0,87,85,.28);cursor:pointer}
 #spBS .navsp{height:76px}
 #spBS #bsHome .bar{display:none}
+
+#spBS .wcard{margin:16px var(--pad) 0;border-radius:18px;background:linear-gradient(135deg,#005755 0%,#0a8f86 100%);color:#fff;padding:20px}
+#spBS .wcard .wlab{font-size:13px;opacity:.85;font-weight:700}
+#spBS .wcard .wbal{display:flex;align-items:baseline;gap:8px;margin:8px 0 16px}
+#spBS .wcard .wbal b{font-size:34px;font-weight:800;letter-spacing:-.5px}
+#spBS .wcard .wunit{font-size:13px;opacity:.85}
+#spBS .wcard .wbtn{width:100%;border:0;border-radius:12px;background:#fff;color:var(--brand);font-family:inherit;font-size:15px;font-weight:800;padding:14px;cursor:pointer}
+#spBS .wrow{display:flex;align-items:center;gap:12px;padding:14px var(--pad);border-bottom:1px solid #f4f5f8}
+#spBS .wrow .wn{flex:1;font-size:15px;font-weight:700}
+#spBS .wrow .wp{font-size:14px;font-weight:800;color:var(--brand);white-space:nowrap}
+#spBS .wrow .wp.free{color:#8d979b}
+#spBS .wrow .wgo{border:1px solid #dfe6e4;background:#fff;color:var(--brand);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
+#spBS .txrow{display:flex;align-items:center;gap:12px;padding:12px var(--pad);border-bottom:1px solid #f4f5f8}
+#spBS .txrow .txn{flex:1;font-size:14px;font-weight:700}
+#spBS .txrow .txd{font-size:12px;color:#9aa3a7;margin-top:2px}
+#spBS .txrow .txv{font-size:15px;font-weight:800;white-space:nowrap}
+#spBS .txrow .txv.up{color:var(--brand)}
+#spBS .txrow .txv.down{color:#a12622}
+#spBS .payrow{display:flex;align-items:center;gap:12px;padding:15px 2px;border-bottom:1px solid #f1f3f4;font-size:15px;font-weight:700}
+#spBS .payrow .payic{width:38px;height:38px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:13px;font-weight:800}
+#spBS .paynote{margin:14px 0 0;background:#fdf3e2;color:#8a5b00;border-radius:12px;padding:14px;font-size:13.5px;font-weight:700;line-height:1.7}
 #spBS .savemsg{display:none;color:#c62828;font-size:12px;font-weight:800;padding:0 var(--pad) 8px}
 #spBS #bsSaveBtn.on{color:#e0245e}
 #spBS .i{display:inline-flex;align-items:center;justify-content:center;line-height:0}
@@ -373,7 +394,11 @@
 
 <div class="scr" id="bsWallet">
   <div class="top"><div class="tbar"><button class="ico" id="bsBack7" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>المحفظة</h2><span class="ico ghost"></span></div></div>
-  <div class="empty" style="padding:70px 24px"><span class="ei">⁠</span><div>المحفظة لسه مش جاهزة. هنعلن هنا لما تبقى موجودة.</div></div>
+  <div class="wcard"><div class="wlab">رصيدك</div><div class="wbal"><b id="bsWalPoints">0</b><span class="wunit">نقطة</span></div><button class="wbtn" id="bsWalTop">إضافة رصيد</button></div>
+  <div class="seclbl">خدماتنا</div>
+  <div id="bsWalServices"></div>
+  <div class="seclbl">سجل المعاملات</div>
+  <div id="bsWalTx"></div>
 </div>
 <div class="scr" id="bsMine">
   <div class="top"><div class="tbar"><button class="ico" id="bsBack6" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>إعلاناتي</h2><span class="ico ghost"></span></div></div>
@@ -387,6 +412,12 @@
   <button class="nitem" id="bsNavWallet"><span class="i" data-ic="wallet" data-sz="22"></span><span>المحفظة</span></button>
   <button class="nitem" id="bsNavMe"><span class="i" data-ic="person" data-sz="22"></span><span>حسابي</span></button>
 </div>
+<div class="sheetwrap" id="bsPay"><div class="sheet"><button class="sclose" id="bsPayX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button><h3>إضافة رصيد</h3>
+  <div class="payrow"><span class="payic">IP</span><span>إنستا باي</span></div>
+  <div class="payrow"><span class="payic">VF</span><span>فودافون كاش</span></div>
+  <div class="payrow"><span class="payic">C</span><span>كاش</span></div>
+  <p class="paynote">الشحن مش مفعّل لسه. لما يشتغل هتلاقي هنا بيانات التحويل، والرصيد بيتضاف بعد تأكيد التحويل. مفيش دفع تلقائي.</p>
+</div></div>
 <div class="confirmwrap" id="bsConfirm"><div class="confirmbox"><h4 id="bsConfirmTitle">تأكيد</h4><p id="bsConfirmText"></p><div class="confirmacts"><button class="no" id="bsConfirmNo">إلغاء</button><button class="yes" id="bsConfirmYes">احذف</button></div></div></div>
 <div class="sheetwrap" id="bsNotif"><div class="sheet"><button class="sclose" id="bsNotifX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button><h3>الإشعارات</h3><div id="bsNotifBody"></div></div></div>
 <div class="sheetwrap" id="bsSheet"><div class="sheet"><button class="sclose" id="bsSheetX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button>
@@ -808,6 +839,38 @@ async function openNotifs(){
   renderNotifs();
 }
 
+
+var SERVICES=[['إضافة منشأتك للميز',20],['إعلان في الرئيسية',5],['إضافة عرض جديد',15],['إضافة منتج جديد',0]];
+var PACKAGES=[['الباقة الأساسية',5,0],['باقة 8 إعلانات',8,null],['باقة 15 إعلان',15,null],['باقة 30 إعلان',30,null]];
+var state_wallet={points:0,allowance:5,tx:[]};
+function renderWallet(){
+  $('bsWalPoints').textContent=String(state_wallet.points);
+  var box=$('bsWalServices');
+  box.innerHTML=SERVICES.map(function(x){
+    return '<div class="wrow"><span class="wn">'+esc(x[0])+'</span><span class="wp'+(x[1]?'':' free')+'">'+(x[1]?x[1]+' نقطة':'مجاني')+'</span><button class="wgo" data-svc="'+esc(x[0])+'">ابدأ</button></div>';
+  }).join('')+
+  '<div class="wrow"><span class="wn">إعلاناتك المسموحة</span><span class="wp">'+state_wallet.allowance+' إعلان</span><button class="wgo" id="bsWalUpgrade">ترقية</button></div>';
+  var tx=state_wallet.tx||[];
+  $('bsWalTx').innerHTML=tx.length?tx.map(function(t){
+    var up=(t.delta_points||0)>0;
+    return '<div class="txrow"><div style="flex:1"><div class="txn">'+esc(t.note||t.kind||'')+'</div><div class="txd">'+esc(whenText(t.created_at))+'</div></div>'+
+      '<div class="txv '+(up?'up':'down')+'">'+(up?'+':'')+(t.delta_points||0)+'</div></div>';
+  }).join(''):'<div class="empty" style="padding:30px 8px">مفيش معاملات لسه</div>';
+}
+async function openWallet(){
+  show('bsWallet');
+  state_wallet={points:0,allowance:5,tx:[]};
+  renderWallet();
+  if(!state.signed)return;
+  try{
+    var w=await sb.from('wallets').select('points,ad_allowance').eq('user_id',state.user.id).limit(1);
+    var row=(w.data||[])[0];
+    if(row){state_wallet.points=row.points||0;state_wallet.allowance=row.ad_allowance||5;}
+    var t=await sb.from('wallet_tx').select('delta_points,kind,note,created_at').eq('user_id',state.user.id).order('created_at',{ascending:false}).limit(30);
+    state_wallet.tx=t.data||[];
+  }catch(e){}
+  renderWallet();
+}
 function statusChip(st){
   if(st==='published')return '<span class="mstat pub">منشور</span>';
   if(st==='pending')return '<span class="mstat pend">بانتظار الموافقة</span>';
@@ -932,7 +995,11 @@ function wireProfile(){
   $('bsNavMine').onclick=function(){openMine();};
   $('bsNavAdd').onclick=function(){openAdd(null);};
   $('bsNavMe').onclick=function(){openProfile();};
-  $('bsNavWallet').onclick=function(){show('bsWallet');};
+  $('bsNavWallet').onclick=function(){openWallet();};
+  $('bsBack7').onclick=function(){show('bsHome');};
+  $('bsWalTop').onclick=function(){$('bsPay').classList.add('on');};
+  $('bsPayX').onclick=function(){$('bsPay').classList.remove('on');};
+  $('bsPay').onclick=function(e){if(e.target===$('bsPay'))$('bsPay').classList.remove('on');};
   $('bsProfSaved').onclick=function(){openSaved();};
   $('bsBack6').onclick=function(){show('bsHome');};
   $('bsGeoBtn').onclick=function(){useGeo();};
