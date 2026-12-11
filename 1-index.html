@@ -630,7 +630,7 @@ async function openSeller(uid){
   rows.forEach(function(x){state.byId[x.id]=x;});
   var av=p.photo_url?'<div class="pav"><img src="'+esc(p.photo_url)+'" alt=""></div>':'<div class="pav">'+esc((p.name||'?').trim().charAt(0))+'</div>';
   var cov='<div class="cover">'+(p.cover_url?'<img src="'+esc(p.cover_url)+'" alt="">':'')+'</div>';
-  body.innerHTML=cov+'<div class="shead2"><div class="pavwrap">'+av+'</div><div class="sname">'+esc(p.name||'مستخدم')+'</div>'+(p.bio?'<div class="sbio">'+esc(p.bio)+'</div>':'')+'<div class="scount">'+(rows.length?rows.length+' إعلان منشور':'مفيش إعلانات منشورة')+'</div></div>'+
+  body.innerHTML=cov+'<div class="shead2"><div class="pavwrap">'+av+'</div><div class="sname">'+esc(p.name||'مستخدم')+'</div>'+(p.phone?'<div class="sp">'+esc(p.phone)+'</div>':'')+(p.bio?'<div class="sbio">'+esc(p.bio)+'</div>':'')+'<div class="scount">'+(rows.length?rows.length+' إعلان منشور':'مفيش إعلانات منشورة')+'</div></div>'+
     '<div class="seclbl">إعلاناته</div>'+
     (rows.length?'<div class="slist" id="bsSellerList">'+rows.map(card).join('')+'</div>':'<div class="empty"><span class="ei">'+svg('box',34)+'</span><div>مفيش إعلانات منشورة لسه</div></div>');
   var l=$('bsSellerList');if(l)l.onclick=function(e){var row=e.target.closest('.lrow');if(row)openProduct(row.getAttribute('data-id'));};
