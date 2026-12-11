@@ -97,6 +97,8 @@
 #spBS .shead2 .sname{font-size:19px;font-weight:800}
 #spBS .shead2 .scount{font-size:13px;color:var(--muted)}
 
+#spBS .savemsg{display:none;color:#c62828;font-size:12px;font-weight:800;padding:0 var(--pad) 8px}
+#spBS #bsSaveBtn.on{color:#e0245e}
 #spBS .i{display:inline-flex;align-items:center;justify-content:center;line-height:0}
 #spBS .i svg{display:block}
 #spBS .sheet .sclose{position:absolute;top:12px;inset-inline-start:12px;width:34px;height:34px;border:0;background:#f4f5f8;color:#5b6669;border-radius:50%;cursor:pointer;display:grid;place-items:center;z-index:2}
@@ -237,7 +239,7 @@
 
 <div class="scr on" id="bsHome">
   <div class="top">
-    <div class="tbar"><button class="ico" id="bsBackHome" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2 id="bsTopTitle">بيع واشتري</h2><button class="avbtn" id="bsMe" aria-label="حسابي"></button><button class="ico" id="bsBell" aria-label="الإشعارات"><span class="i" data-ic="bell" data-sz="22"></span></button></div>
+    <div class="tbar"><button class="ico" id="bsBackHome" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2 id="bsTopTitle">بيع واشتري</h2><button class="ico" id="bsSavedBtn" aria-label="المحفوظات"><span class="i" data-ic="heart" data-sz="22"></span></button><button class="avbtn" id="bsMe" aria-label="حسابي"></button><button class="ico" id="bsBell" aria-label="الإشعارات"><span class="i" data-ic="bell" data-sz="22"></span></button></div>
     <div class="segwrap" id="bsSegWrap"><div class="seg" id="bsSeg"><button class="segb on" data-deal="buy">شراء</button><button class="segb" data-deal="rent">إيجار</button></div></div>
     <div class="srow"><button class="fbtn" id="bsFilter" aria-label="تصفية"><span class="i" data-ic="filter" data-sz="20"></span></button><div class="sfield"><span class="si"><span class="i" data-ic="search" data-sz="18"></span></span><input id="bsQ" placeholder="ابحث عما تريد ..."></div></div>
     <button class="addtop" id="bsAddTop">+ إضافة إعلان</button>
@@ -247,7 +249,8 @@
   <div class="bar"><button class="add" id="bsAddBtn">+ إضافة إعلان</button></div>
 </div>
 <div class="scr" id="bsProduct">
-  <div class="top"><div class="tbar"><button class="ico" id="bsBack1" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>تفاصيل المنتج</h2><button class="ico" id="bsShare" aria-label="مشاركة"><span class="i" data-ic="share" data-sz="22"></span></button></div></div>
+  <div class="top"><div class="tbar"><button class="ico" id="bsBack1" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>تفاصيل المنتج</h2><button class="ico" id="bsSaveBtn" aria-label="حفظ"><span class="i" data-ic="heart" data-sz="22"></span></button><button class="ico" id="bsShare" aria-label="مشاركة"><span class="i" data-ic="share" data-sz="22"></span></button></div></div>
+  <div class="savemsg" id="bsSaveMsg"></div>
   <div id="bsProductBody"></div>
   <div class="bar"><button class="add" id="bsOrderBtn">أطلب الآن</button></div>
 </div>
@@ -312,6 +315,10 @@
   <div class="top"><div class="tbar"><button class="ico" id="bsBack4" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>صفحة البائع</h2><span class="ico ghost"></span></div></div>
   <div id="bsSellerBody"></div>
 </div>
+<div class="scr" id="bsSaved">
+  <div class="top"><div class="tbar"><button class="ico" id="bsBack5" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>المحفوظات</h2><span class="ico ghost"></span></div></div>
+  <div id="bsSavedBody"></div>
+</div>
 <div class="sheetwrap" id="bsNotif"><div class="sheet"><button class="sclose" id="bsNotifX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button><h3>الإشعارات</h3><div class="empty" style="padding:34px 8px"><span class="ei"><span class="i" data-ic="bell" data-sz="34"></span></span>مفيش إشعارات جديدة دلوقتي</div></div></div>
 <div class="sheetwrap" id="bsSheet"><div class="sheet"><button class="sclose" id="bsSheetX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button>
   <h3>اختر القسم</h3>
@@ -328,7 +335,7 @@ var KEY='sb_publishable_HUvjLfNR85wiiUXorz1zDg_S3bOUZVp';
 var sb=supabase.createClient(URL_,KEY);
 var CATS=['عقارات','سيارات','موبايلات وأجهزة','أثاث المنزل والمكتب','أكل بيتي','ملابس وأحذية','مستلزمات أطفال','حيوانات','رياضة','كتب وقرطاسية','أجهزة كهربائية','أدوات منزلية','هدايا ومناسبات'];
 var $=function(id){return document.getElementById(id);};
-var state={cat:'',q:'',items:[],byId:{},cur:null,images:[],main:null,signed:false,user:null,me:null,profPic:''};
+var state={cat:'',q:'',items:[],byId:{},cur:null,images:[],main:null,signed:false,user:null,me:null,profPic:'',savedIds:{}};
 var sheetMode='form';
 
 var SVI={
@@ -345,15 +352,17 @@ var SVI={
  plus:'M12 5v14M5 12h14',
  chev:'M15 6l-6 6 6 6',
  box:'M3 8l9-5 9 5v8l-9 5-9-5zM3 8l9 5 9-5M12 13v8',
- person:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6 8-6s8 2 8 6'
+ person:'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21c0-4 3.6-6 8-6s8 2 8 6',
+ heart:'M12 20.5l-7.3-7.2a4.6 4.6 0 1 1 6.5-6.5l.8.8.8-.8a4.6 4.6 0 1 1 6.5 6.5z'
 };
 var WAPATH='M17.5 14.4c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.1-.2.3-.8 1-.9 1.2-.2.2-.4.2-.6.1-.3-.2-1.2-.5-2.3-1.5-.8-.8-1.4-1.7-1.5-2-.2-.3 0-.4.1-.6.1-.1.3-.4.5-.6.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.2-.7-1.7-.9-2.3-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.4-1.2 1.2-1.2 2.8s1.2 3.3 1.4 3.5c.2.2 2.4 3.7 5.8 5 2.9 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6-.1-.1-.3-.2-.6-.3zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2z';
 function svg(n,sz){var z=sz||20;return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(SVI[n]||'')+'"/></svg>';}
+function svgFill(n,sz){var z=sz||20;return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(SVI[n]||'')+'"/></svg>';}
 function svgWa(sz){var z=sz||20;return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="'+WAPATH+'"/></svg>';}
 function paintIcons(root){Array.prototype.forEach.call((root||document).querySelectorAll('[data-ic]'),function(el){var n=el.getAttribute('data-ic'),z=Number(el.getAttribute('data-sz'))||20;el.innerHTML=(n==='wa')?svgWa(z):svg(n,z);});}
 function openSheet(mode){sheetMode=mode;renderCats();$('bsSheet').classList.add('on');}
 
-function show(id){['bsHome','bsProduct','bsAdd','bsProfile','bsSeller'].forEach(function(k){$(k).classList.toggle('on',k===id);});window.scrollTo(0,0);}
+function show(id){['bsHome','bsProduct','bsAdd','bsProfile','bsSeller','bsSaved'].forEach(function(k){$(k).classList.toggle('on',k===id);});window.scrollTo(0,0);}
 function msg(el,txt,ok){el.textContent=txt;el.className='msg '+(ok?'ok':'err');setTimeout(function(){el.className='msg';},6000);}
 
 function renderChips(){
@@ -462,7 +471,7 @@ function openProduct(id){
     var i=Math.round(sl.scrollLeft/Math.max(sl.clientWidth,1))+1;$('bsCnt').textContent=i+'/'+Math.max(imgs.length,1);
   });
   applyPhone(it,it.contact_phone);
-  show('bsProduct');fillSeller(it);
+  show('bsProduct');saveMsg('');fillSeller(it);markSaveBtn(it.id);
 }
 async function loadComments(pid){
   var box=$('bsComments');box.innerHTML='<div class="load">...</div>';
@@ -619,8 +628,62 @@ async function openSeller(uid){
     (rows.length?'<div class="slist" id="bsSellerList">'+rows.map(card).join('')+'</div>':'<div class="empty"><span class="ei">'+svg('box',34)+'</span><div>مفيش إعلانات منشورة لسه</div></div>');
   var l=$('bsSellerList');if(l)l.onclick=function(e){var row=e.target.closest('.lrow');if(row)openProduct(row.getAttribute('data-id'));};
 }
+
+async function loadSaved(){
+  if(!state.signed)return;
+  try{
+    var r=await sb.from('saves').select('listing_id').eq('user_id',state.user.id);
+    state.savedIds={};(r.data||[]).forEach(function(x){state.savedIds[x.listing_id]=1;});
+  }catch(e){}
+}
+function markSaveBtn(id){
+  var b=$('bsSaveBtn');if(!b)return;
+  b.innerHTML=state.savedIds[id]?svgFill('heart',22):svg('heart',22);
+  b.classList.toggle('on',!!state.savedIds[id]);
+}
+function saveMsg(t){
+  var m=$('bsSaveMsg');if(!m)return;
+  if(t){m.textContent=t;m.style.display='block';}else{m.textContent='';m.style.display='none';}
+}
+async function toggleSave(id){
+  if(!state.signed){saveMsg('سجل دخولك عشان تحفظ الإعلان');setTimeout(function(){openProfile();},600);return;}
+  var on=!!state.savedIds[id];
+  if(on){
+    delete state.savedIds[id];markSaveBtn(id);saveMsg('');
+    var r=await sb.from('saves').delete().eq('user_id',state.user.id).eq('listing_id',id);
+    if(r.error){state.savedIds[id]=1;markSaveBtn(id);saveMsg('مقدرناش نشيله من المحفوظات: '+r.error.message);}
+  }else{
+    state.savedIds[id]=1;markSaveBtn(id);saveMsg('');
+    var r2=await sb.from('saves').insert({user_id:state.user.id,listing_id:id});
+    if(r2.error){delete state.savedIds[id];markSaveBtn(id);saveMsg('مقدرناش نحفظ الإعلان: '+r2.error.message);}
+  }
+}
+async function openSaved(){
+  show('bsSaved');
+  var box=$('bsSavedBody');
+  saveMsg('');
+  if(!state.signed){
+    box.innerHTML='<div class="gate"><p>سجل دخولك عشان تشوف اللي حفظته</p><button id="bsSavedSignIn">تسجيل الدخول بجوجل</button></div>';
+    $('bsSavedSignIn').onclick=function(){sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});};
+    return;
+  }
+  box.innerHTML='<div class="load">...</div>';
+  var r=await sb.from('saves').select('listing_id').eq('user_id',state.user.id).order('created_at',{ascending:false});
+  if(r.error){box.innerHTML='<div class="empty">'+r.error.message+'</div>';return;}
+  var ids=(r.data||[]).map(function(x){return x.listing_id;});
+  if(!ids.length){box.innerHTML='<div class="empty"><span class="ei">'+svg('heart',34)+'</span><div>مفيش حاجات محفوظة لسه</div></div>';return;}
+  var lr=await sb.from('listings').select('*').in('id',ids).eq('status','published');
+  var byId={};(lr.data||[]).forEach(function(x){byId[x.id]=x;state.byId[x.id]=x;});
+  var rows=ids.map(function(i){return byId[i];}).filter(Boolean);
+  box.innerHTML=rows.length?'<div class="slist" id="bsSavedList">'+rows.map(card).join('')+'</div>'
+    :'<div class="empty"><span class="ei">'+svg('heart',34)+'</span><div>الإعلانات اللي حفظتها مش متاحة دلوقتي</div></div>';
+  var l=$('bsSavedList');if(l)l.onclick=function(e){var row=e.target.closest('.lrow');if(row)openProduct(row.getAttribute('data-id'));};
+}
 function wireProfile(){
   $('bsMe').onclick=function(){openProfile();};
+  $('bsSavedBtn').onclick=function(){openSaved();};
+  $('bsBack5').onclick=function(){show('bsHome');};
+  $('bsSaveBtn').onclick=function(){if(state.cur)toggleSave(state.cur.id);};
   $('bsBack3').onclick=function(){show('bsHome');};
   $('bsBack4').onclick=function(){show('bsHome');};
   $('bsProfSignIn').onclick=function(){sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});};
@@ -738,7 +801,7 @@ function wireForm(){
   $('bsBack2').onclick=function(){show('bsHome');};
   $('bsQ').oninput=(function(){var t;return function(){clearTimeout(t);t=setTimeout(function(){state.q=$('bsQ').value.trim();load();},350);};})();
 }
-paintIcons();wireForm();wireProfile();renderChips();renderTiles();load();loadMe();
+paintIcons();wireForm();wireProfile();renderChips();renderTiles();load();loadMe().then(loadSaved);
 (function(){var b=$('bsBackHome');if(b)b.onclick=function(){if(state.cat||state.sub){state.cat='';state.sub='';state.q='';var q=$('bsQ');if(q)q.value='';renderTiles();load();window.scrollTo(0,0);}else{location.href='/';}};})();
 document.querySelectorAll('#bsSeg .segb').forEach(function(b){b.onclick=function(){state.deal=b.getAttribute('data-deal');document.querySelectorAll('#bsSeg .segb').forEach(function(x){x.classList.toggle('on',x===b);});load();};});
 (function(){var f=$('bsFilter');if(f)f.onclick=function(){openSheet('filter');};})();
