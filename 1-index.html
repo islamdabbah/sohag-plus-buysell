@@ -67,6 +67,23 @@
 #spBS .chip.on{color:var(--brand);font-weight:800}
 #spBS .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:18px var(--pad) 22px;align-items:start}
 @media(min-width:620px){#spBS .grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}}
+
+#spBS .avbtn{width:36px;height:36px;flex:0 0 36px;border-radius:50%;border:1px solid #e7e9ea;background:var(--brand-soft);color:var(--brand);font-weight:800;font-size:14px;padding:0;overflow:hidden;display:grid;place-items:center;cursor:pointer}
+#spBS .avbtn img{width:100%;height:100%;object-fit:cover;display:block}
+#spBS .profhead{display:flex;flex-direction:column;align-items:center;gap:12px;padding:8px 0 4px}
+#spBS .pav{width:104px;height:104px;border-radius:50%;overflow:hidden;background:var(--brand-soft);color:var(--brand);font-size:34px;font-weight:800;display:grid;place-items:center}
+#spBS .pav img{width:100%;height:100%;object-fit:cover;display:block}
+#spBS .chg{border:1px solid #dfe6e4;background:#fff;color:var(--brand);border-radius:999px;padding:9px 20px;font-size:14px;font-weight:800;cursor:pointer}
+#spBS .chg:disabled{opacity:.6}
+#spBS .seller{cursor:pointer}
+#spBS .sbio{font-size:13.5px;color:#6b7579;line-height:1.7;margin-top:3px}
+#spBS .chev{color:#c3ccd0;font-size:22px;flex:0 0 auto;margin-inline-start:4px}
+#spBS .shead{background:#fff;border-bottom:1px solid #f1f3f4;padding:22px var(--pad) 18px;display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+#spBS .shead .pav{width:88px;height:88px;font-size:30px}
+#spBS .shead .sname{font-size:19px;font-weight:800}
+#spBS .shead .scount{font-size:13px;color:var(--muted)}
+#spBS .seclbl{font-size:15px;font-weight:800;padding:18px var(--pad) 4px}
+#spBS .slist{display:flex;flex-direction:column;gap:10px;padding:8px var(--pad) 20px}
 @media(min-width:1000px){#spBS .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:24px var(--pad) 40px}}
 #spBS .list{display:flex;flex-direction:column;gap:12px;padding:14px var(--pad) 24px}
 #spBS .lrow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #eceef0;border-radius:14px;padding:10px;cursor:pointer;transition:box-shadow .18s,border-color .18s}
@@ -186,6 +203,8 @@
 #spBS .pb{padding:13px 15px 17px}
 #spBS .bar{display:none}
 #spBS #bsAddBar{display:block}
+#spBS #bsProfBar{display:block}
+#spBS #bsProfBar .add{max-width:520px;margin:0 auto}
 #spBS #bsProduct .bar{display:block}
 #spBS #bsProduct .bar .add{max-width:520px;margin:0 auto}
 #spBS{padding-bottom:40px}
@@ -201,7 +220,7 @@
 
 <div class="scr on" id="bsHome">
   <div class="top">
-    <div class="tbar"><button class="ico" id="bsBackHome">→</button><h2 id="bsTopTitle">بيع واشتري</h2><button class="ico" id="bsBell" aria-label="الإشعارات">🔔</button></div>
+    <div class="tbar"><button class="ico" id="bsBackHome">→</button><h2 id="bsTopTitle">بيع واشتري</h2><button class="avbtn" id="bsMe" aria-label="حسابي"></button><button class="ico" id="bsBell" aria-label="الإشعارات">🔔</button></div>
     <div class="segwrap" id="bsSegWrap"><div class="seg" id="bsSeg"><button class="segb on" data-deal="buy">شراء</button><button class="segb" data-deal="rent">إيجار</button></div></div>
     <div class="srow"><button class="fbtn" id="bsFilter" aria-label="تصفية"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7.5 8.5V20l-3 1.5v-8z"/></svg></button><div class="sfield"><span class="si">🔍</span><input id="bsQ" placeholder="ابحث عما تريد ..."></div></div>
     <button class="addtop" id="bsAddTop">+ إضافة إعلان</button>
@@ -250,6 +269,32 @@
   <div class="bar" id="bsAddBar"><button class="add" id="bsPublish">+ نشر الإعلان</button></div>
 </div>
 
+
+<div class="scr" id="bsProfile">
+  <div class="top"><div class="tbar"><button class="ico" id="bsBack3">→</button><h2>حسابي</h2><span class="ico ghost"></span></div></div>
+  <div id="bsProfGate" class="gate" style="display:none"><p>سجل دخولك عشان تعدل بياناتك</p><button id="bsProfSignIn">تسجيل الدخول بجوجل</button></div>
+  <div class="form" id="bsProfForm" style="display:none">
+    <div class="profhead">
+      <div class="pav" id="bsProfAv"></div>
+      <button class="chg" id="bsProfPhotoBtn">تغيير الصورة</button>
+      <input type="file" id="bsProfFile" accept="image/*" style="display:none">
+    </div>
+    <label class="lbl" for="bsProfName">الاسم <span class="r">*</span></label>
+    <input class="inp" id="bsProfName" placeholder="اسمك اللي هيظهر للناس">
+    <div class="ferr" id="errProfName"></div>
+    <label class="lbl" for="bsProfPhone">رقم الموبايل</label>
+    <input class="inp" id="bsProfPhone" type="tel" inputmode="tel" placeholder="رقم الموبايل اللي هيظهر في إعلاناتك">
+    <label class="lbl" for="bsProfBio">نبذة عنك</label>
+    <textarea class="inp" id="bsProfBio" rows="3" placeholder="سطرين عنك أو عن شغلك"></textarea>
+    <div class="okbox" id="bsProfOk"></div>
+    <div class="erbox" id="bsProfErr"></div>
+  </div>
+  <div class="bar" id="bsProfBar" style="display:none"><button class="add" id="bsProfSave">حفظ</button></div>
+</div>
+<div class="scr" id="bsSeller">
+  <div class="top"><div class="tbar"><button class="ico" id="bsBack4">→</button><h2>صفحة البائع</h2><span class="ico ghost"></span></div></div>
+  <div id="bsSellerBody"></div>
+</div>
 <div class="sheetwrap" id="bsNotif"><div class="sheet"><h3>الإشعارات</h3><div class="empty" style="padding:34px 8px"><span class="ei">🔔</span>مفيش إشعارات جديدة دلوقتي</div></div></div>
 <div class="sheetwrap" id="bsSheet"><div class="sheet">
   <h3>اختر القسم</h3>
@@ -266,11 +311,11 @@ var KEY='sb_publishable_HUvjLfNR85wiiUXorz1zDg_S3bOUZVp';
 var sb=supabase.createClient(URL_,KEY);
 var CATS=['عقارات','سيارات','موبايلات وأجهزة','أثاث المنزل والمكتب','أكل بيتي','ملابس وأحذية','مستلزمات أطفال','حيوانات','رياضة','كتب وقرطاسية','أجهزة كهربائية','أدوات منزلية','هدايا ومناسبات'];
 var $=function(id){return document.getElementById(id);};
-var state={cat:'',q:'',items:[],cur:null,images:[],main:null,signed:false,user:null};
+var state={cat:'',q:'',items:[],byId:{},cur:null,images:[],main:null,signed:false,user:null,me:null,profPic:''};
 var sheetMode='form';
 function openSheet(mode){sheetMode=mode;renderCats();$('bsSheet').classList.add('on');}
 
-function show(id){['bsHome','bsProduct','bsAdd'].forEach(function(k){$(k).classList.toggle('on',k===id);});window.scrollTo(0,0);}
+function show(id){['bsHome','bsProduct','bsAdd','bsProfile','bsSeller'].forEach(function(k){$(k).classList.toggle('on',k===id);});window.scrollTo(0,0);}
 function msg(el,txt,ok){el.textContent=txt;el.className='msg '+(ok?'ok':'err');setTimeout(function(){el.className='msg';},6000);}
 
 function renderChips(){
@@ -338,17 +383,17 @@ async function load(){
   if(r.error){g.innerHTML='<div class="empty">'+r.error.message+'</div>';return;}
   var rows=r.data||[];if(state.deal==='rent')rows=rows.filter(function(x){return x.deal==='rent';});
   if(state.sub)rows=rows.filter(function(x){return x.section===state.sub||((x.title||'').indexOf(state.sub)>-1);});
-  state.items=rows;
+  state.items=rows;rows.forEach(function(x){state.byId[x.id]=x;});
   var cnt=$('bsCount');if(cnt)cnt.textContent=state.items.length?(state.items.length+' إعلان'):'';
   if(state.items.length){g.innerHTML=state.items.map(card).join('');}
   else{g.innerHTML='<div class="empty"><span class="ei">\u{1F5C2}</span><div>مفيش إعلانات في القسم ده لسه</div><button class="emptycta" id="bsEmptyAdd">+ أضف إعلانك</button></div>';
     var eb=$('bsEmptyAdd');if(eb)eb.onclick=function(){$('bsAddBtn').click();};}
-  Array.prototype.forEach.call(g.querySelectorAll('.pcard'),function(el){
+  Array.prototype.forEach.call(g.querySelectorAll('.lrow'),function(el){
     el.onclick=function(){openProduct(el.getAttribute('data-id'));};
   });
 }
 function openProduct(id){
-  var it=state.items.filter(function(x){return x.id===id;})[0];if(!it)return;
+  var it=state.byId[id]||state.items.filter(function(x){return x.id===id;})[0];if(!it)return;
   state.cur=it;
   var raw=(it.contact_phone||it.whatsapp||'').replace(/[^\d]/g,'');
   var wa=raw?(raw.indexOf('00')===0?raw.slice(2):(raw.charAt(0)==='0'?'20'+raw.slice(1):(raw.length===10&&raw.charAt(0)==='1'?'20'+raw:raw))):'';
@@ -363,7 +408,7 @@ function openProduct(id){
    '<div class="tabs"><button class="on" id="bsTabD">التفاصيل</button><button id="bsTabC">التعليقات</button></div>'+
    '<div id="bsTabBody">'+
    '<div class="desc">'+(it.description||'لا يوجد وصف')+'</div>'+
-   '<div class="seller">'+(it.owner_photo?'<img src="'+it.owner_photo+'" alt="">':'<div class="sav">'+((it.shop_name||'إعلان').trim().charAt(0))+'</div>')+'<div class="sinfo"><div class="sn">'+(it.shop_name||'إعلان')+'</div><div class="sp">'+(it.contact_phone||'')+'</div></div></div>'+
+   '<div class="seller" id="bsSellerBox">'+(it.owner_photo?'<img src="'+it.owner_photo+'" alt="">':'<div class="sav">'+((it.shop_name||'إعلان').trim().charAt(0))+'</div>')+'<div class="sinfo"><div class="sn">'+(it.shop_name||'إعلان')+'</div><div class="sbio" id="bsSellerBio"></div><div class="sp">'+(it.contact_phone||'')+'</div></div><span class="chev">\u2039</span></div>'+
    '<div class="inforow">'+
    '<div class="infobox"><span class="ic">\u25C9</span><div><div class="l">عدد المشاهدات</div><div class="v">'+(it.views||0)+'</div></div></div>'+
    '<div class="infobox" id="bsCallBox"><span class="ic">\u260E</span><div><div class="l">رقم الموبايل</div><div class="v">'+(it.contact_phone||'-')+'</div></div></div>'+
@@ -383,7 +428,7 @@ function openProduct(id){
   function openWa(){if(!wa)return;var t='السلام عليكم\u060C شفت إعلانك على سوهاج بلس: '+(it.title||'')+' - '+(it.price!=null?money(it.price)+' ج':'')+' '+location.href;window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(t),'_blank');}
   $('bsOrderBtn').onclick=function(){if(wa){openWa();}else if(raw){location.href='tel:'+raw;}};
   var wb=$('bsWaBtn');if(wb)wb.onclick=function(){if(!wa)return;var t='السلام عليكم\u060C شفت إعلانك على سوهاج بلس: '+(it.title||'')+' - '+(it.price!=null?money(it.price)+' ج':'')+' '+location.href;window.open('https://wa.me/'+wa+'?text='+encodeURIComponent(t),'_blank');};
-  show('bsProduct');
+  show('bsProduct');fillSeller(it);
 }
 async function loadComments(pid){
   var box=$('bsComments');box.innerHTML='<div class="load">...</div>';
@@ -444,6 +489,105 @@ async function upload(file){
   var r=await sb.storage.from('ad-images').upload(path,small,{cacheControl:'3600',upsert:false,contentType:'image/jpeg'});
   if(r.error)throw r.error;
   return sb.storage.from('ad-images').getPublicUrl(path).data.publicUrl;
+}
+
+function esc(s){return String(s==null?'':s).replace(/[\u0026<>"']/g,function(c){return '\u0026#'+c.charCodeAt(0)+';';});}
+function setProfAv(pic,name){var b=$('bsProfAv');if(!b)return;b.innerHTML=pic?'<img src="'+esc(pic)+'" alt="">':esc((name||'?').trim().charAt(0));}
+async function loadMe(){
+  try{
+    var s=await sb.auth.getSession();
+    state.signed=!!(s.data&&s.data.session);state.user=state.signed?s.data.session.user:null;
+    var b=$('bsMe');if(!b)return;
+    if(!state.signed){b.innerHTML='\u{1F464}';return;}
+    var r=await sb.from('profiles').select('name,photo_url').eq('id',state.user.id).limit(1);
+    var p=(r.data||[])[0]||{};
+    var md=state.user.user_metadata||{};
+    var pic=p.photo_url||md.picture||md.avatar_url||'';
+    b.innerHTML=pic?'<img src="'+esc(pic)+'" alt="">':esc((p.name||md.full_name||state.user.email||'?').trim().charAt(0));
+  }catch(e){}
+}
+async function openProfile(){
+  show('bsProfile');
+  var s=await sb.auth.getSession();
+  state.signed=!!(s.data&&s.data.session);state.user=state.signed?s.data.session.user:null;
+  var gate=$('bsProfGate'),form=$('bsProfForm'),bar=$('bsProfBar');
+  $('bsProfOk').style.display='none';$('bsProfErr').style.display='none';setErr('errProfName','');
+  if(!state.signed){gate.style.display='block';form.style.display='none';bar.style.display='none';return;}
+  gate.style.display='none';form.style.display='block';bar.style.display='block';
+  form.style.opacity='.5';
+  var r=await sb.from('profiles').select('*').eq('id',state.user.id).limit(1);
+  var p=(r.data||[])[0]||{};state.me=p;
+  var md=state.user.user_metadata||{};
+  var pic=p.photo_url||md.picture||md.avatar_url||'';
+  state.profPic=pic;
+  $('bsProfName').value=p.name||md.full_name||md.name||'';
+  $('bsProfPhone').value=p.phone||'';
+  $('bsProfBio').value=p.bio||'';
+  setProfAv(pic,$('bsProfName').value);
+  form.style.opacity='1';
+}
+async function fillSeller(it){
+  var box=$('bsSellerBox');if(!box||!it.owner_id)return;
+  var r=await sb.from('public_sellers').select('*').eq('id',it.owner_id).limit(1);
+  var p=(r.data||[])[0];
+  if(!p)return;
+  var av=p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="">':'<div class="sav">'+esc((p.name||'?').trim().charAt(0))+'</div>';
+  box.innerHTML=av+'<div class="sinfo"><div class="sn">'+esc(p.name||'مستخدم')+'</div>'+(p.bio?'<div class="sbio">'+esc(p.bio)+'</div>':'')+'<div class="sp">'+(it.contact_phone||'')+'</div></div><span class="chev">\u2039</span>';
+  box.onclick=function(){openSeller(it.owner_id);};
+}
+async function openSeller(uid){
+  show('bsSeller');
+  var body=$('bsSellerBody');
+  body.innerHTML='<div class="load">...</div>';
+  var pr=await sb.from('public_sellers').select('*').eq('id',uid).limit(1);
+  var p=(pr.data||[])[0]||{};
+  var lr=await sb.from('listings').select('*').eq('kind','sell').eq('status','published').eq('owner_id',uid).order('created_at',{ascending:false}).limit(60);
+  var rows=lr.data||[];
+  rows.forEach(function(x){state.byId[x.id]=x;});
+  var av=p.photo_url?'<div class="pav"><img src="'+esc(p.photo_url)+'" alt=""></div>':'<div class="pav">'+esc((p.name||'?').trim().charAt(0))+'</div>';
+  body.innerHTML='<div class="shead">'+av+'<div class="sname">'+esc(p.name||'مستخدم')+'</div>'+(p.bio?'<div class="sbio">'+esc(p.bio)+'</div>':'')+'<div class="scount">'+(rows.length?rows.length+' إعلان منشور':'مفيش إعلانات منشورة')+'</div></div>'+
+    '<div class="seclbl">إعلاناته</div>'+
+    (rows.length?'<div class="slist" id="bsSellerList">'+rows.map(card).join('')+'</div>':'<div class="empty"><span class="ei">\u{1F5C2}</span><div>مفيش إعلانات منشورة لسه</div></div>');
+  var l=$('bsSellerList');if(l)l.onclick=function(e){var row=e.target.closest('.lrow');if(row)openProduct(row.getAttribute('data-id'));};
+}
+function wireProfile(){
+  $('bsMe').onclick=function(){openProfile();};
+  $('bsBack3').onclick=function(){show('bsHome');};
+  $('bsBack4').onclick=function(){show('bsHome');};
+  $('bsProfSignIn').onclick=function(){sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});};
+  $('bsProfPhotoBtn').onclick=function(){$('bsProfFile').click();};
+  $('bsProfFile').onchange=async function(){
+    var f=this.files&&this.files[0];if(!f)return;
+    var btn=$('bsProfPhotoBtn'),old=btn.textContent;
+    $('bsProfErr').style.display='none';$('bsProfOk').style.display='none';
+    btn.disabled=true;btn.textContent='جاري رفع الصورة...';
+    try{
+      var url=await upload(f);
+      state.profPic=url;setProfAv(url,$('bsProfName').value);
+      $('bsProfOk').textContent='الصورة اترفعت. اضغط حفظ عشان تثبت.';$('bsProfOk').style.display='block';
+    }catch(err){
+      $('bsProfErr').textContent='الصورة مرفعتش: '+(err&&err.message||err);$('bsProfErr').style.display='block';
+    }finally{btn.disabled=false;btn.textContent=old;this.value='';}
+  };
+  $('bsProfSave').onclick=async function(){
+    var btn=this,name=$('bsProfName').value.trim();
+    $('bsProfOk').style.display='none';$('bsProfErr').style.display='none';setErr('errProfName','');
+    if(!state.signed){$('bsProfErr').textContent='لازم تسجل دخول الأول';$('bsProfErr').style.display='block';return;}
+    if(!name){setErr('errProfName','اكتب اسمك');return;}
+    var old=btn.textContent;btn.disabled=true;btn.textContent='جاري الحفظ...';
+    var row={name:name,phone:($('bsProfPhone').value.trim()||null),bio:($('bsProfBio').value.trim()||null),photo_url:(state.profPic||null)};
+    try{
+      var has=await sb.from('profiles').select('id').eq('id',state.user.id).limit(1);
+      var r;
+      if((has.data||[]).length){r=await sb.from('profiles').update(row).eq('id',state.user.id);}
+      else{row.id=state.user.id;row.email=state.user.email||null;r=await sb.from('profiles').insert(row);}
+      if(r.error)throw r.error;
+      $('bsProfOk').textContent='تم حفظ بياناتك';$('bsProfOk').style.display='block';
+      loadMe();
+    }catch(err){
+      $('bsProfErr').textContent='مقدرناش نحفظ: '+(err&&err.message||err);$('bsProfErr').style.display='block';
+    }finally{btn.disabled=false;btn.textContent=old;}
+  };
 }
 function wireForm(){
   $('bsMainUp').onclick=function(){$('bsMainFile').click();};
@@ -509,7 +653,7 @@ function wireForm(){
   $('bsBack2').onclick=function(){show('bsHome');};
   $('bsQ').oninput=(function(){var t;return function(){clearTimeout(t);t=setTimeout(function(){state.q=$('bsQ').value.trim();load();},350);};})();
 }
-wireForm();renderChips();renderTiles();load();
+wireForm();wireProfile();renderChips();renderTiles();load();loadMe();
 (function(){var b=$('bsBackHome');if(b)b.onclick=function(){if(state.cat||state.sub){state.cat='';state.sub='';state.q='';var q=$('bsQ');if(q)q.value='';renderTiles();load();window.scrollTo(0,0);}else{location.href='/';}};})();
 document.querySelectorAll('#bsSeg .segb').forEach(function(b){b.onclick=function(){state.deal=b.getAttribute('data-deal');document.querySelectorAll('#bsSeg .segb').forEach(function(x){x.classList.toggle('on',x===b);});load();};});
 (function(){var f=$('bsFilter');if(f)f.onclick=function(){openSheet('filter');};})();
