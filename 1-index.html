@@ -690,6 +690,13 @@ function bannerNode(b){
   else if((lt==='category'||lt==='section')&&lv)attrs=' data-cat="'+esc(lv)+'"';
   return '<div class="bnr'+(attrs?' tap':'')+'"'+attrs+'>'+inner+'</div>';
 }
+function unhide(el){
+  try{
+    if(!el||!el.style)return;
+    if(el.style.display==='none'||el.getAttribute('style')==='display: none !important;')el.style.removeProperty('display');
+    setTimeout(function(){try{if(el.style&&el.style.display==='none')el.style.removeProperty('display');}catch(e){}},1200);
+  }catch(e){}
+}
 function houseBanner(){
   return '<div class="bnr house tap" data-advert="1">'+
     '<span class="haccent"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></span>'+
@@ -719,6 +726,7 @@ function bannerTap(n){
 }
 function paintSlot(id,name,allow,house){
   var el=$(id);if(!el)return;
+  unhide(el);
   if(!allow){el.innerHTML='';return;}
   var b=slotFor(name);
   el.innerHTML=b?bannerNode(b):(house?houseBanner():'');
@@ -740,6 +748,7 @@ async function loadBanners(){
 }
 function renderPromoStrip(){
   var el=$('bsPromo');if(!el)return;
+  unhide(el);
   var g=(state.promoted||[]).filter(function(x){return x.promo_level==='global';});
   if(state.cat||state.q||!g.length){el.innerHTML='';return;}
   el.innerHTML='<div class="promostrip">'+g.map(function(x){
@@ -1149,6 +1158,7 @@ async function sendReceipt(){
 }
 async function loadPendingTopups(){
   var box=$('bsWalPending');if(!box)return;
+  unhide(box);
   box.innerHTML='';
   if(!state.signed)return;
   try{
@@ -1212,6 +1222,7 @@ async function renderWalletPayment(){
   state_pay=p;
   var list=document.getElementById('payNumbers');
   if(list){
+    unhide(list);
     var cards='',hasIp=false;
     (p.numbers||[]).forEach(function(n){
       var lab=String((n&&n.label)||''),num=String((n&&n.number)||'');
@@ -1223,7 +1234,7 @@ async function renderWalletPayment(){
     Array.prototype.forEach.call(list.querySelectorAll('[data-copy]'),function(b){b.onclick=function(){payCopy(b);};});
   }
   var note=document.getElementById('payCashNote');
-  if(note){note.textContent=p.cashNote||'';note.style.display=p.cashNote?'block':'none';}
+  if(note){unhide(note);note.textContent=p.cashNote||'';note.style.display=p.cashNote?'block':'none';}
 }
 var state_pay={qrUrl:'',numbers:[],cashNote:''};
 async function openWallet(){
