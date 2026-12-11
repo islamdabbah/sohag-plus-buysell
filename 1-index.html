@@ -27,7 +27,7 @@
 #spBS .seg{display:flex;gap:8px;margin-top:12px;background:#f4f5f8;border-radius:12px;padding:4px}
 #spBS .segb{flex:1;border:0;background:transparent;border-radius:9px;padding:11px 0;font-family:inherit;font-size:15px;font-weight:800;color:#5b6669;cursor:pointer}
 #spBS .segb.on{background:#fff;color:var(--brand);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-#spBS .cats{display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);gap:10px;overflow-x:auto;padding:14px var(--pad) 8px;scrollbar-width:none}
+#spBS .cats{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent 100%);display:grid;grid-auto-flow:column;grid-template-rows:repeat(2,auto);gap:10px;overflow-x:auto;padding:14px var(--pad) 8px;scrollbar-width:none}
 #spBS .cats::-webkit-scrollbar{display:none}
 #spBS .tile{width:98px;border:1px solid #eceef0;background:#fff;border-radius:16px;padding:12px 6px;display:flex;flex-direction:column;align-items:center;gap:8px;cursor:pointer;font-family:inherit}
 #spBS .tile .tic{font-size:26px;line-height:1}
@@ -43,7 +43,7 @@
 #spBS .sfield:focus-within{border-color:#c9d2d3;box-shadow:0 0 0 3px rgba(0,87,85,.06)}
 #spBS .addtop{display:none;border:0;border-radius:12px;background:var(--brand);color:#fff;font-family:inherit;font-size:15px;font-weight:800;padding:14px 20px;cursor:pointer;white-space:nowrap}
 #spBS .addtop:hover{background:var(--brand-d)}
-#spBS .chips{display:flex;gap:24px;overflow-x:auto;padding:14px var(--pad);background:#f4f5f8;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#spBS .chips{display:flex;gap:24px;overflow-x:auto;padding:14px var(--pad);background:#f4f5f8;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent 100%);scroll-snap-type:x proximity}
 #spBS .chips::-webkit-scrollbar{display:none}
 #spBS .chip{flex:0 0 auto;border:0;background:transparent;padding:0;font-family:inherit;font-size:15px;font-weight:700;color:#1b2225;cursor:pointer;white-space:nowrap}
 #spBS .chip.on{color:var(--brand);font-weight:800}
