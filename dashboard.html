@@ -375,9 +375,18 @@ function renderComments(){
 function renderNotifs(){
   var box=$('#notifsList');
   if(!S.notifs.length){box.innerHTML='<div class="empty">لم يُرسل أي إشعار بعد</div>';return;}
-  box.innerHTML=S.notifs.map(function(n){
-    return '<div class="row"><div class="grow"><div class="name">'+esc(nz(n.title,'بلا عنوان'))+'</div>'+
-      '<div class="meta">'+esc(nz(n.body,'بلا نص'))+'</div><div class="meta">'+esc(fmtDate(n.created_at))+'</div></div></div>';
+  var groups={};
+  S.notifs.forEach(function(n){
+    var k=(n.title||'')+'|'+(n.body||'')+'|'+(n.created_at||'');
+    if(!groups[k])groups[k]={title:n.title,body:n.body,at:n.created_at,count:0};
+    groups[k].count++;
+  });
+  var list=Object.keys(groups).map(function(k){return groups[k];}).sort(function(a,b){return new Date(b.at)-new Date(a.at);});
+  box.innerHTML=list.map(function(g){
+    return '<div class="row"><div class="grow"><div class="name">'+esc(nz(g.title,'بلا عنوان'))+
+      '<span class="pill kind">وصل إلى '+esc(fmtNum(g.count))+' مستخدم</span></div>'+
+      '<div class="meta">'+esc(nz(g.body,'بلا نص'))+'</div>'+
+      '<div class="meta">أُرسل: '+esc(fmtDate(g.at))+'</div></div></div>';
   }).join('');
 }
 
@@ -520,12 +529,17 @@ $('#mSave').addEventListener('click',async function(){
 $('#nSend').addEventListener('click',async function(){
   var title=$('#nTitle').value.trim(), body=$('#nBody').value.trim();
   if(!title||!body){$('#nInfo').textContent='العنوان والنص مطلوبان';return;}
-  this.disabled=true;
-  var r=await sb.from('notifications').insert({title:title,body:body});
+  var ids=S.profiles.map(function(u){return u.id;});
+  if(!ids.length){$('#nInfo').textContent='لا يوجد مستخدمون مسجلون بعد';return;}
+  this.disabled=true;$('#nInfo').textContent='جارٍ الإرسال…';
+  var at=new Date().toISOString();
+  var rows=ids.map(function(id){return {user_id:id,title:title,body:body,created_at:at};});
+  var r=await sb.from('notifications').insert(rows);
   this.disabled=false;
-  if(r.error){showErr('تعذر إرسال الإشعار: '+r.error.message);return;}
-  $('#nTitle').value='';$('#nBody').value='';$('#nInfo').textContent='تم الإرسال';
-  showOk('تم إرسال الإشعار لكل المستخدمين');
+  if(r.error){$('#nInfo').textContent='';showErr('تعذر إرسال الإشعار: '+r.error.message);return;}
+  $('#nTitle').value='';$('#nBody').value='';
+  $('#nInfo').textContent='تم الإرسال إلى '+fmtNum(rows.length)+' مستخدم';
+  showOk('تم إرسال الإشعار إلى '+fmtNum(rows.length)+' مستخدم');
   await loadAll();
 });
 
