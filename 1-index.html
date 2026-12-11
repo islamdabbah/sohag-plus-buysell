@@ -167,9 +167,21 @@
 #spBS .txrow .txv.down{color:#a12622}
 #spBS .payrow{display:flex;align-items:center;gap:12px;padding:15px 2px;border-bottom:1px solid #f1f3f4;font-size:15px;font-weight:700}
 #spBS .payrow .payic{width:38px;height:38px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:13px;font-weight:800}
-#spBS #payQr{display:none;width:190px;height:190px;object-fit:contain;margin:4px auto 14px;border-radius:14px;background:#fff;padding:8px;border:1px solid var(--line)}
-#spBS .pay-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 2px;border-bottom:1px solid #f1f3f4;font-size:15px;font-weight:700}
-#spBS .pay-row b{font-size:15.5px;font-weight:800;color:var(--brand);letter-spacing:.5px}
+#spBS .pcard{border-radius:18px;padding:16px;margin:0 0 14px;border:1px solid #eceef0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+#spBS .pcard.vf{background:linear-gradient(180deg,#fff4f4,#fff 62%);border-color:#f6d7d7}
+#spBS .pcard.ip{background:linear-gradient(180deg,#f5f0ff,#fff 62%);border-color:#e2d6f8}
+#spBS .pchead{display:flex;align-items:center;gap:12px}
+#spBS .pmark{flex:0 0 44px;width:44px;height:44px;display:block}
+#spBS .pmark svg{width:44px;height:44px;display:block}
+#spBS .pcinfo{flex:1;min-width:0}
+#spBS .pclab{font-size:15px;font-weight:800;color:var(--ink)}
+#spBS .pcnum{display:flex;align-items:center;gap:10px;margin-top:7px}
+#spBS .pcnum b{font-size:19px;font-weight:800;letter-spacing:1.2px;color:#0b0f10;font-variant-numeric:tabular-nums}
+#spBS .pcopy{border:1px solid var(--line);background:#fff;color:var(--brand);font-family:inherit;font-size:12.5px;font-weight:800;border-radius:10px;padding:7px 12px;cursor:pointer}
+#spBS .pcopy.ok{background:var(--brand);color:#fff;border-color:var(--brand)}
+#spBS .pqr{margin-top:14px;background:#fff;border-radius:16px;border:1px solid #eceef0;padding:14px;display:flex;flex-direction:column;align-items:center;gap:10px}
+#spBS .pqr img{width:170px;height:170px;object-fit:contain;display:block}
+#spBS .pqr span{font-size:12.5px;font-weight:700;color:var(--muted)}
 #spBS .pay-empty{padding:16px 2px;font-size:13.5px;font-weight:700;color:var(--muted)}
 #spBS .paynote{margin:14px 0 0;background:#fdf3e2;color:#8a5b00;border-radius:12px;padding:14px;font-size:13.5px;font-weight:700;line-height:1.7}
 
@@ -457,7 +469,6 @@
   <button class="nitem" id="bsNavMe"><span class="i" data-ic="person" data-sz="22"></span><span>حسابي</span></button>
 </div>
 <div class="sheetwrap" id="bsPay"><div class="sheet"><button class="sclose" id="bsPayX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button><h3>إضافة رصيد</h3>
-  <img id="payQr" alt="إنستا باي">
   <div id="payNumbers"></div>
   <div id="payCashNote" class="paynote" style="display:none"></div>
 </div></div>
@@ -971,17 +982,37 @@ async function loadPaymentSettings(){
     return {qrUrl:x.instapay_qr_url||'',numbers:(x.pay_numbers instanceof Array)?x.pay_numbers:[],cashNote:x.cash_note||'',priceMonthly:x.price_monthly,priceYearly:x.price_yearly,freeAds:x.free_ads,services:(x.services instanceof Array)?x.services:[]};
   }catch(e){return {qrUrl:'',numbers:[],cashNote:'',services:[]};}
 }
+function payMark(kind){
+  if(kind==='ip')return '<span class="pmark"><svg viewBox="0 0 44 44" aria-hidden="true"><rect width="44" height="44" rx="12" fill="#5a2ca0"/><path d="M14 25l5-5 4 4 6-6" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 31l5-5 4 4 6-6" stroke="#fff" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" opacity=".5"/></svg></span>';
+  return '<span class="pmark"><svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="22" fill="#e60000"/><path d="M19.2 11.6c-5 0-8.8 3.6-8.8 8.4 0 4.7 3.5 8 8.4 8 1 0 1.9-.1 2.7-.4-1 2.3-3.2 3.9-6.1 4.5v3.6c7-.7 12-5.8 12-13.2 0-6.6-3.5-10.9-8.2-10.9z" fill="#fff"/></svg></span>';
+}
+function payCard(kind,label,number,qr){
+  var h='<div class="pcard '+kind+'"><div class="pchead">'+payMark(kind)+'<div class="pcinfo"><div class="pclab">'+esc(label)+'</div>';
+  if(number)h+='<div class="pcnum"><b dir="ltr">'+esc(number)+'</b><button class="pcopy" data-copy="'+esc(number)+'">نسخ</button></div>';
+  h+='</div></div>';
+  if(qr)h+='<div class="pqr"><img id="payQr" src="'+esc(qr)+'" alt="كيو آر إنستا باي"><span>امسح الكيو آر للتحويل</span></div>';
+  return h+'</div>';
+}
+function payCopy(btn){
+  var v=btn.getAttribute('data-copy')||'';
+  var done=function(){var o=btn.textContent;btn.textContent='تم النسخ';btn.classList.add('ok');setTimeout(function(){btn.textContent=o;btn.classList.remove('ok');},1500);};
+  var fallback=function(){var t=document.createElement('textarea');t.value=v;t.style.position='fixed';t.style.top='-1000px';document.body.appendChild(t);t.select();try{document.execCommand('copy');done();}catch(e){}document.body.removeChild(t);};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,fallback);}else fallback();}catch(e){fallback();}
+}
 async function renderWalletPayment(){
   var p=await loadPaymentSettings();
   state_pay=p;
-  var qr=document.getElementById('payQr');
-  if(qr){if(p.qrUrl){qr.src=p.qrUrl;qr.style.display='block';}else{qr.removeAttribute('src');qr.style.display='none';}}
   var list=document.getElementById('payNumbers');
   if(list){
-    list.innerHTML=p.numbers.length?p.numbers.map(function(n){
-      var label=esc(String((n&&n.label)||'')),num=esc(String((n&&n.number)||''));
-      return '<div class="pay-row"><span>'+label+'</span><b dir="ltr">'+num+'</b></div>';
-    }).join(''):'<div class="pay-empty">لا أرقام دفع متاحة حاليًا</div>';
+    var cards='',hasIp=false;
+    (p.numbers||[]).forEach(function(n){
+      var lab=String((n&&n.label)||''),num=String((n&&n.number)||'');
+      if(/إنستا|انستا|instapay/i.test(lab)){hasIp=true;cards+=payCard('ip',lab||'إنستا باي',num,p.qrUrl||'');}
+      else cards+=payCard('vf',lab,num,'');
+    });
+    if(!hasIp&&p.qrUrl)cards+=payCard('ip','إنستا باي','',p.qrUrl);
+    list.innerHTML=cards||'<div class="pay-empty">لا أرقام دفع متاحة حاليًا</div>';
+    Array.prototype.forEach.call(list.querySelectorAll('[data-copy]'),function(b){b.onclick=function(){payCopy(b);};});
   }
   var note=document.getElementById('payCashNote');
   if(note){note.textContent=p.cashNote||'';note.style.display=p.cashNote?'block':'none';}
