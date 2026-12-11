@@ -676,8 +676,19 @@ async function upload(file){
 }
 
 function esc(s){return String(s==null?'':s).replace(/[\u0026<>"']/g,function(c){return '\u0026#'+c.charCodeAt(0)+';';});}
+function avImg(url,letter){return '<img src="'+esc(url)+'" alt="" data-av="'+esc(letter||'?')+'">';}
+function wireAv(root){
+  Array.prototype.forEach.call((root||document).querySelectorAll('img[data-av]'),function(im){
+    if(im.__av)return;im.__av=1;
+    im.onerror=function(){
+      var d=document.createElement('div');d.className='sav';d.textContent=im.getAttribute('data-av')||'?';
+      if(im.parentNode)im.parentNode.replaceChild(d,im);
+    };
+    if(im.complete&&im.naturalWidth===0&&im.onerror)im.onerror();
+  });
+}
 function setCover(id,url){var el=$(id);if(!el)return;el.innerHTML=url?'<img src="'+esc(url)+'" alt="">':'';}
-function setProfAv(pic,name){var b=$('bsProfAv');if(!b)return;b.innerHTML=pic?'<img src="'+esc(pic)+'" alt="">':esc((name||'?').trim().charAt(0));}
+function setProfAv(pic,name){var b=$('bsProfAv');if(!b)return;b.innerHTML=pic?avImg(pic,(name||'?').trim().charAt(0)):esc((name||'?').trim().charAt(0));wireAv(b);}
 async function loadMe(){
   try{
     var s=await sb.auth.getSession();
@@ -690,13 +701,16 @@ async function loadMe(){
     var gp=md.picture||md.avatar_url||'';
     var pic=p.photo_url||gp;
     if(!p.photo_url&&gp){try{await sb.from('profiles').update({photo_url:gp}).eq('id',state.user.id);}catch(e){}}
-    b.innerHTML=pic?'<img src="'+esc(pic)+'" alt="">':esc((p.name||md.full_name||state.user.email||'?').trim().charAt(0));
+    b.innerHTML=pic?avImg(pic,(p.name||md.full_name||state.user.email||'?').trim().charAt(0)):esc((p.name||md.full_name||state.user.email||'?').trim().charAt(0));
+    wireAv(b);
   }catch(e){}
 }
 async function openProfile(){
   show('bsProfile');
   var s=await sb.auth.getSession();
-  state.signed=!!(s.data&&s.data.session);state.user=state.signed?s.data.session.user:null;
+  var sess=(s.data&&s.data.session)||null;
+  if(!sess&&state.signed){await new Promise(function(r){setTimeout(r,500);});s=await sb.auth.getSession();sess=(s.data&&s.data.session)||null;}
+  state.signed=!!sess;state.user=sess?sess.user:null;
   var gate=$('bsProfGate'),form=$('bsProfForm'),bar=$('bsProfBar');
   $('bsProfOk').style.display='none';$('bsProfErr').style.display='none';setErr('errProfName','');
   if(!state.signed){gate.style.display='block';form.style.display='none';bar.style.display='none';return;}
@@ -747,10 +761,11 @@ async function fillSeller(it){
   var r=await sb.from('public_sellers').select('*').eq('id',it.owner_id).limit(1);
   var p=(r.data||[])[0];
   if(!p)return;
-  var av=p.photo_url?'<img src="'+esc(p.photo_url)+'" alt="">':'<div class="sav">'+esc((p.name||'?').trim().charAt(0))+'</div>';
+  var av=p.photo_url?avImg(p.photo_url,(p.name||'?').trim().charAt(0)):'<div class="sav">'+esc((p.name||'?').trim().charAt(0))+'</div>';
   var ph=phoneParts(it.contact_phone)||phoneParts(p.phone);
   box.innerHTML=av+'<div class="sinfo"><div class="sn">'+esc(p.name||'مستخدم')+'</div>'+(p.bio?'<div class="sbio">'+esc(p.bio)+'</div>':'')+'<div class="sp">'+(ph?ph.local:'')+'</div></div><span class="chev">'+svg('chev',20)+'</span>';
   box.onclick=function(){openSeller(it.owner_id);};
+  wireAv(box);
   applyPhone(it,it.contact_phone||p.phone);
 }
 async function openSeller(uid){
@@ -762,11 +777,12 @@ async function openSeller(uid){
   var lr=await sb.from('listings').select('*').eq('kind','sell').eq('status','published').eq('owner_id',uid).order('created_at',{ascending:false}).limit(60);
   var rows=lr.data||[];
   rows.forEach(function(x){state.byId[x.id]=x;});
-  var av=p.photo_url?'<div class="pav"><img src="'+esc(p.photo_url)+'" alt=""></div>':'<div class="pav">'+esc((p.name||'?').trim().charAt(0))+'</div>';
+  var av=p.photo_url?'<div class="pav">'+avImg(p.photo_url,(p.name||'?').trim().charAt(0))+'</div>':'<div class="pav">'+esc((p.name||'?').trim().charAt(0))+'</div>';
   var cov='<div class="cover">'+(p.cover_url?'<img src="'+esc(p.cover_url)+'" alt="">':'')+'</div>';
   body.innerHTML=cov+'<div class="shead2"><div class="pavwrap">'+av+'</div><div class="sname">'+esc(p.name||'مستخدم')+'</div>'+(p.phone?'<div class="sp">'+esc(p.phone)+'</div>':'')+(p.bio?'<div class="sbio">'+esc(p.bio)+'</div>':'')+'<div class="scount">'+(rows.length?rows.length+' إعلان منشور':'مفيش إعلانات منشورة')+'</div></div>'+
     '<div class="seclbl">إعلاناته</div>'+
     (rows.length?'<div class="slist" id="bsSellerList">'+rows.map(card).join('')+'</div>':'<div class="empty"><span class="ei">'+svg('box',34)+'</span><div>مفيش إعلانات منشورة لسه</div></div>');
+  wireAv(body);
   var l=$('bsSellerList');if(l)l.onclick=function(e){var row=e.target.closest('.lrow');if(row)openProduct(row.getAttribute('data-id'));};
 }
 
