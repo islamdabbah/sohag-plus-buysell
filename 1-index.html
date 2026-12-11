@@ -187,7 +187,7 @@
 
 <div class="scr on" id="bsHome">
   <div class="top">
-    <div class="tbar"><button class="ico" onclick="location.href='/'">→</button><h2>بيع واشتري</h2><button class="ico" id="bsBell" aria-label="الإشعارات">🔔</button></div>
+    <div class="tbar"><button class="ico" id="bsBackHome">→</button><h2>بيع واشتري</h2><button class="ico" id="bsBell" aria-label="الإشعارات">🔔</button></div>
     <div class="segwrap" id="bsSegWrap"><div class="seg" id="bsSeg"><button class="segb on" data-deal="buy">شراء</button><button class="segb" data-deal="rent">إيجار</button></div></div>
     <div class="srow"><button class="fbtn" id="bsFilter" aria-label="تصفية"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18l-7.5 8.5V20l-3 1.5v-8z"/></svg></button><div class="sfield"><span class="si">🔍</span><input id="bsQ" placeholder="ابحث عما تريد ..."></div></div>
     <button class="addtop" id="bsAddTop">+ إضافة إعلان</button>
@@ -443,6 +443,7 @@ function wireForm(){
   $('bsQ').oninput=(function(){var t;return function(){clearTimeout(t);t=setTimeout(function(){state.q=$('bsQ').value.trim();load();},350);};})();
 }
 wireForm();renderChips();renderTiles();load();
+(function(){var b=$('bsBackHome');if(b)b.onclick=function(){if(state.cat||state.sub){state.cat='';state.sub='';state.q='';var q=$('bsQ');if(q)q.value='';renderTiles();load();window.scrollTo(0,0);}else{location.href='/';}};})();
 document.querySelectorAll('#bsSeg .segb').forEach(function(b){b.onclick=function(){state.deal=b.getAttribute('data-deal');document.querySelectorAll('#bsSeg .segb').forEach(function(x){x.classList.toggle('on',x===b);});load();};});
 (function(){var f=$('bsFilter');if(f)f.onclick=function(){openSheet('filter');};})();
 window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid');if(g){g.innerHTML=a.map(card).join('');g.onclick=function(e){var r=e.target.closest('.lrow');if(r)openProduct(r.getAttribute('data-id'));};}}};
