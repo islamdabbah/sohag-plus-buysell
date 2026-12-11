@@ -6,7 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <div id="spBS" dir="rtl">
 <style>
-#spBS{--brand:#005755;--brand-d:#004441;--brand-soft:#e4eeec;--ink:#0b0f10;--ink2:#2c3336;--muted:#8d979b;--line:#eceef0;--sh:0 1px 2px rgba(0,0,0,.04);--pad:max(16px,calc((100% - 1240px)/2));font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:15px;line-height:1.5;color:var(--ink);background:#fff;min-height:100vh;padding-bottom:118px;-webkit-font-smoothing:antialiased}
+#spBS{--brand:#005755;--brand-d:#004441;--brand-soft:#e4eeec;--ink:#0b0f10;--ink2:#2c3336;--muted:#8d979b;--line:#eceef0;--sh:0 1px 2px rgba(0,0,0,.04);--pad:max(16px,calc((100% - 1240px)/2));font-family:'Cairo',system-ui,-apple-system,'Segoe UI',Tahoma,sans-serif;font-size:15px;line-height:1.5;color:var(--ink);background:#fff;min-height:100vh;padding-bottom:calc(118px + env(safe-area-inset-bottom));-webkit-font-smoothing:antialiased}
 #spBS *{box-sizing:border-box}
 #spBS button{font-family:inherit}
 #spBS .scr{display:none}
@@ -222,6 +222,10 @@
 #spBS .bar{position:fixed;bottom:0;right:0;left:0;background:#fff;border-top:1px solid #f1f3f4;padding:12px var(--pad) calc(12px + env(safe-area-inset-bottom));z-index:30}
 #spBS .bar button{width:100%;border:0;border-radius:12px;background:var(--brand);color:#fff;font-family:inherit;font-size:17px;font-weight:800;padding:18px 10px;cursor:pointer}
 #spBS .bar button:active{background:var(--brand-d)}
+#spBS .bar.psave{position:static;background:transparent;border:0;z-index:auto;max-width:720px;margin:0 auto;padding:2px 16px 6px}
+#spBS .bar.psave button{font-size:16.5px;padding:16px 10px}
+#spBS input,#spBS textarea,#spBS select{scroll-margin-bottom:96px}
+#spBS .nav.kbd{display:none}
 #spBS .carousel{position:relative;background:#f4f5f8}
 #spBS .carousel .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 #spBS .carousel .slides::-webkit-scrollbar{display:none}
@@ -316,7 +320,7 @@
 #spBS #bsProfBar .add{max-width:520px;margin:0 auto}
 #spBS #bsProduct .bar{display:block}
 #spBS #bsProduct .bar .add{max-width:520px;margin:0 auto}
-#spBS{padding-bottom:40px}
+#spBS{padding-bottom:calc(118px + env(safe-area-inset-bottom))}
 #spBS #bsProductBody{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:start;padding:24px var(--pad) 40px}
 #spBS .carousel{border-radius:18px;overflow:hidden}
 #spBS .carousel img{aspect-ratio:4/3}
@@ -409,7 +413,7 @@
     <div class="okbox" id="bsProfOk"></div>
     <div class="erbox" id="bsProfErr"></div>
   </div>
-  <div class="bar" id="bsProfBar" style="display:none"><button class="add" id="bsProfSave">حفظ</button></div>
+  <div class="bar psave" id="bsProfBar" style="display:none"><button class="add" id="bsProfSave">حفظ البيانات</button></div>
 </div>
 <div class="scr" id="bsSeller">
   <div class="top"><div class="tbar"><button class="ico" id="bsBack4" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>صفحة البائع</h2><span class="ico ghost"></span></div></div>
@@ -1208,6 +1212,7 @@ paintIcons();wireForm();wireProfile();renderChips();renderTiles();load();loadMe(
 (function(){var b=$('bsBackHome');if(b)b.onclick=function(){if(state.cat||state.sub){state.cat='';state.sub='';state.q='';var q=$('bsQ');if(q)q.value='';renderTiles();load();window.scrollTo(0,0);}else{location.href='/';}};})();
 document.querySelectorAll('#bsSeg .segb').forEach(function(b){b.onclick=function(){state.deal=b.getAttribute('data-deal');document.querySelectorAll('#bsSeg .segb').forEach(function(x){x.classList.toggle('on',x===b);});load();};});
 (function(){var f=$('bsFilter');if(f)f.onclick=function(){openSheet('filter');};})();
+(function(){var n=$('bsNav');if(!n)return;document.addEventListener('focusin',function(e){var t=e.target;if(t&&t.closest&&t.closest('#spBS input,#spBS textarea,#spBS select'))n.classList.add('kbd');});document.addEventListener('focusout',function(){setTimeout(function(){var a=document.activeElement;if(!a||!a.closest||!a.closest('#spBS input,#spBS textarea,#spBS select'))n.classList.remove('kbd');},80);});})();
 window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid');if(g){g.innerHTML=a.map(card).join('');g.onclick=function(e){var r=e.target.closest('.lrow');if(r)openProduct(r.getAttribute('data-id'));};}}};
 })();
 </script>
