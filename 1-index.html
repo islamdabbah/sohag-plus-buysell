@@ -167,6 +167,10 @@
 #spBS .txrow .txv.down{color:#a12622}
 #spBS .payrow{display:flex;align-items:center;gap:12px;padding:15px 2px;border-bottom:1px solid #f1f3f4;font-size:15px;font-weight:700}
 #spBS .payrow .payic{width:38px;height:38px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:13px;font-weight:800}
+#spBS #payQr{display:none;width:190px;height:190px;object-fit:contain;margin:4px auto 14px;border-radius:14px;background:#fff;padding:8px;border:1px solid var(--line)}
+#spBS .pay-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:15px 2px;border-bottom:1px solid #f1f3f4;font-size:15px;font-weight:700}
+#spBS .pay-row b{font-size:15.5px;font-weight:800;color:var(--brand);letter-spacing:.5px}
+#spBS .pay-empty{padding:16px 2px;font-size:13.5px;font-weight:700;color:var(--muted)}
 #spBS .paynote{margin:14px 0 0;background:#fdf3e2;color:#8a5b00;border-radius:12px;padding:14px;font-size:13.5px;font-weight:700;line-height:1.7}
 
 #spBS .exbadge{display:inline-flex;align-items:center;gap:5px;background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:4px 10px;font-size:11px;font-weight:800;line-height:1}
@@ -448,10 +452,9 @@
   <button class="nitem" id="bsNavMe"><span class="i" data-ic="person" data-sz="22"></span><span>حسابي</span></button>
 </div>
 <div class="sheetwrap" id="bsPay"><div class="sheet"><button class="sclose" id="bsPayX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button><h3>إضافة رصيد</h3>
-  <div class="payrow"><span class="payic">IP</span><span>إنستا باي</span></div>
-  <div class="payrow"><span class="payic">VF</span><span>فودافون كاش</span></div>
-  <div class="payrow"><span class="payic">C</span><span>كاش</span></div>
-  <p class="paynote">الشحن مش مفعّل لسه. لما يشتغل هتلاقي هنا بيانات التحويل، والرصيد بيتضاف بعد تأكيد التحويل. مفيش دفع تلقائي.</p>
+  <img id="payQr" alt="إنستا باي">
+  <div id="payNumbers"></div>
+  <div id="payCashNote" class="paynote" style="display:none"></div>
 </div></div>
 <div class="confirmwrap" id="bsConfirm"><div class="confirmbox"><h4 id="bsConfirmTitle">تأكيد</h4><p id="bsConfirmText"></p><div class="confirmacts"><button class="no" id="bsConfirmNo">إلغاء</button><button class="yes" id="bsConfirmYes">احذف</button></div></div></div>
 <div class="sheetwrap" id="bsNotif"><div class="sheet"><button class="sclose" id="bsNotifX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button><h3>الإشعارات</h3><div id="bsNotifBody"></div></div></div>
@@ -919,6 +922,29 @@ function renderWallet(){
       '<div class="txv '+(up?'up':'down')+'">'+(up?'+':'')+(t.delta_points||0)+'</div></div>';
   }).join(''):'<div class="empty" style="padding:30px 8px">مفيش معاملات لسه</div>';
 }
+async function loadPaymentSettings(){
+  try{
+    var r=await sb.from('site_settings').select('*').eq('id',1).maybeSingle();
+    var x=(r&&r.data)||{};
+    return {qrUrl:x.instapay_qr_url||'',numbers:(x.pay_numbers instanceof Array)?x.pay_numbers:[],cashNote:x.cash_note||'',priceMonthly:x.price_monthly,priceYearly:x.price_yearly,freeAds:x.free_ads,services:(x.services instanceof Array)?x.services:[]};
+  }catch(e){return {qrUrl:'',numbers:[],cashNote:'',services:[]};}
+}
+async function renderWalletPayment(){
+  var p=await loadPaymentSettings();
+  state_pay=p;
+  var qr=document.getElementById('payQr');
+  if(qr){if(p.qrUrl){qr.src=p.qrUrl;qr.style.display='block';}else{qr.removeAttribute('src');qr.style.display='none';}}
+  var list=document.getElementById('payNumbers');
+  if(list){
+    list.innerHTML=p.numbers.length?p.numbers.map(function(n){
+      var label=esc(String((n&&n.label)||'')),num=esc(String((n&&n.number)||''));
+      return '<div class="pay-row"><span>'+label+'</span><b dir="ltr">'+num+'</b></div>';
+    }).join(''):'<div class="pay-empty">لا أرقام دفع متاحة حاليًا</div>';
+  }
+  var note=document.getElementById('payCashNote');
+  if(note){note.textContent=p.cashNote||'';note.style.display=p.cashNote?'block':'none';}
+}
+var state_pay={qrUrl:'',numbers:[],cashNote:''};
 async function openWallet(){
   show('bsWallet');
   state_wallet={points:0,allowance:6,tx:[],plan:'none'};
@@ -932,6 +958,7 @@ async function openWallet(){
     state_wallet.tx=t.data||[];
   }catch(e){}
   renderWallet();
+  renderWalletPayment();
 }
 function statusChip(st){
   if(st==='published')return '<span class="mstat pub">منشور</span>';
@@ -968,6 +995,7 @@ async function openMine(){
 }
 function askDelete(id){
   var it=state.byId[id]||{};
+  $('bsConfirmYes').textContent='احذف';$('bsConfirmYes').disabled=false;$('bsConfirmNo').textContent='إلغاء';
   $('bsConfirmTitle').textContent='تحذف الإعلان\u061F';
   $('bsConfirmText').textContent=(it.title||'')+' - الحذف نهائي ومش هينفع ترجعه.';
   var w=$('bsConfirm');w.classList.add('on');
@@ -1067,7 +1095,7 @@ function wireProfile(){
   $('bsNavMe').onclick=function(){openProfile();};
   $('bsNavWallet').onclick=function(){openWallet();};
   $('bsBack7').onclick=function(){show('bsHome');};
-  $('bsWalTop').onclick=function(){$('bsPay').classList.add('on');};
+  $('bsWalTop').onclick=function(){renderWalletPayment();$('bsPay').classList.add('on');};
   document.addEventListener('click',function(e){var u=e.target.closest&&e.target.closest('#bsWalUpgrade');if(u)$('bsPay').classList.add('on');});
   $('bsPayX').onclick=function(){$('bsPay').classList.remove('on');};
   $('bsPay').onclick=function(e){if(e.target===$('bsPay'))$('bsPay').classList.remove('on');};
@@ -1175,15 +1203,29 @@ function wireForm(){
       var editing=state.editing;
       if(EX_LIVE){row.exchange_ok=!!state.exOk;row.exchange_for=(state.exOk&&state.exMode==='for')?(state.exFor||null):null;}
       if(!editing){
+        var lim=6,priceM=null;
+        try{
+          var st=await sb.from('site_settings').select('free_ads,price_monthly').eq('id',1).maybeSingle();
+          if(st&&st.data){if(st.data.free_ads)lim=Number(st.data.free_ads);if(st.data.price_monthly!=null)priceM=Number(st.data.price_monthly);}
+        }catch(e){}
         try{
           var wl=await sb.from('wallets').select('ad_allowance,plan,expires_at').eq('user_id',state.user.id).limit(1);
-          var wrow=(wl.data||[])[0]||{ad_allowance:6,plan:'none'};
+          var wrow=(wl.data||[])[0]||{ad_allowance:lim,plan:'none'};
+          if(wrow.ad_allowance)lim=Number(wrow.ad_allowance);
           var subOn=wrow.plan&&wrow.plan!=='none'&&wrow.expires_at&&(new Date(wrow.expires_at)>new Date());
           if(!subOn){
-            var lim=wrow.ad_allowance||6;
             var cnt=await sb.from('listings').select('id',{count:'exact',head:true}).eq('owner_id',state.user.id).eq('status','published').is('archived_at',null);
-            if((cnt.count||0)>=lim){
-              showErr('وصلت للحد المسموح من الإعلانات ('+lim+'). تقدر ترق\u0651ي باقتك من المحفظة وتنشر براحتك.');
+            var used=cnt.count||0;
+            if(used>=lim){
+              var msg='استخدمت '+used+' من '+lim+' إعلان في الباقة المجانية.';
+              msg+=(priceM!=null)?(' الاشتراك الشهري ب'+money(priceM)+' ج وبيدي بلا حد للإعلانات.'):' تقدر تشوف الباقات من المحفظة.';
+              showErr(msg);
+              var cw=$('bsConfirm');cw.classList.add('on');
+              $('bsConfirmTitle').textContent='وصلت للحد المسموح';
+              $('bsConfirmText').textContent=msg;
+              $('bsConfirmNo').textContent='تمام';$('bsConfirmNo').onclick=function(){cw.classList.remove('on');};
+              $('bsConfirmYes').textContent='شوف الباقات';$('bsConfirmYes').disabled=false;
+              $('bsConfirmYes').onclick=function(){cw.classList.remove('on');openWallet();$('bsPay').classList.add('on');};
               return;
             }
           }
