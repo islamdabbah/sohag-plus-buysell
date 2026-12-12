@@ -1268,7 +1268,7 @@ function renderLost(){
     if(String(x.section||'')!=='مفقودات')return false;
     if(st&&x.status!==st)return false;
     if(q){
-      var t=((x.title||'')+' '+(x.description||'')+' '+(x.contact_phone||'')+' '+(x.sub||'')).toLowerCase();
+      var t=((x.title||'')+' '+(x.description||'')+' '+(x.contact_phone||'')+' '+(x.subtype||'')).toLowerCase();
       if(t.indexOf(q)<0)return false;
     }
     return true;
@@ -1298,7 +1298,7 @@ function renderLost(){
     return '<div class="dtr">'+
       dtc('الإعلان','<div class="pcell">'+img+'<span><b>'+esc(nz(x.title,'بلا عنوان'))+'</b><small>'+esc(fmtDate(x.created_at))+' · '+esc(fmtNum(x.views))+' مشاهدة</small></span></div><div style="margin-top:7px">'+pill(x.status)+'</div>','dfirst')+
       dtc('الناشر',prof)+
-      dtc('النوع',esc(nz(x.sub,'مفقودات')))+
+      dtc('النوع',esc(nz(x.subtype,'مفقودات')))+
       dtc('السعر',esc(x.price==null||x.price===''?'غير محدد':fmtNum(x.price)+' ج'))+
       dtc('إجراءات',actsIc(ai),'acts-cell')+
     '</div>';
