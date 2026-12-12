@@ -2202,10 +2202,7 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
     });
     g3.appendChild(grid);
     var sh=document.getElementById('bsMenuShare');
-    var share=null;
-    if(sh){share=el('button','mp-share'); var sv=sh.querySelector('.i'); if(sv)share.appendChild(sv); share.appendChild(el('span',null,'مشاركة التطبيق')); share.onclick=function(){sh.click();};}
     body.appendChild(g1); body.appendChild(g2); body.appendChild(g3);
-    if(share) body.appendChild(share);
     if(sh&&sh.parentNode) sh.parentNode.removeChild(sh);
     body.appendChild(el('div','mp-foot','سوهاج بلس · نسخة الويب'));
     panel.innerHTML=''; if(head) panel.appendChild(head); panel.appendChild(body);
