@@ -388,6 +388,24 @@
 #spBS .ptitle{font-size:24px}
 #spBS .form{padding:10px 16px 30px}
 }
+/* ===== responsive fix: ads grid + desktop bottom bars ===== */
+#spBS #bsGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:18px var(--pad) 22px;align-items:stretch}
+@media(min-width:620px){#spBS #bsGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(min-width:1000px){#spBS #bsGrid{grid-template-columns:repeat(auto-fill,minmax(212px,1fr));gap:18px;padding:24px var(--pad) 40px}}
+#spBS #bsGrid .lrow{flex-direction:column;align-items:stretch;gap:0;padding:0 0 10px;position:relative;overflow:hidden}
+#spBS #bsGrid .lthumb{width:100%;height:auto;flex:0 0 auto;aspect-ratio:1/1;border-radius:0}
+#spBS #bsGrid .lbody{padding:9px 11px 0;gap:4px}
+#spBS #bsGrid .lt{font-size:13.5px;line-height:1.35}
+#spBS #bsGrid .lloc{font-size:11.5px}
+#spBS #bsGrid .lprice{font-size:14.5px;margin-top:2px}
+#spBS #bsGrid .lviews{position:absolute;top:8px;inset-inline-start:8px;background:rgba(255,255,255,.94);border-radius:999px;padding:2px 7px;font-size:11.5px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+@media(min-width:1000px){
+ #spBS #bsCats{grid-auto-flow:row;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto;overflow:visible;gap:14px;padding:14px var(--pad) 6px;-webkit-mask-image:none;mask-image:none}
+ #spBS #bsCats .tile{width:auto;min-width:0}
+ #spBS #bsAddBar .add{max-width:520px;margin:0 auto}
+ #spBS #bsNav{justify-content:center}
+ #spBS #bsNav .nitem{flex:0 1 112px}
+}
 </style>
 
 <div class="scr on" id="bsHome">
