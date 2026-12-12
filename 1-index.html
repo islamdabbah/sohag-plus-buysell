@@ -2402,4 +2402,16 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
   }
   setInterval(wire,400);
 })();</script>
+<script id="spHashDest">(function(){
+  function tap(id){var el=document.getElementById(id);if(el&&typeof el.onclick==='function'){el.onclick({type:'click',target:el});return true;}return false;}
+  function onHash(){
+    var h=(location.hash||'').toLowerCase();
+    if(h==='#mine') tap('bsMenuMine');
+    else if(h==='#wallet') tap('bsMenuWallet');
+    else if(h==='#saved') tap('bsMenuSaved');
+    else if(h==='#profile') tap('bsMenuMe');
+  }
+  window.addEventListener('hashchange',onHash);
+  if(location.hash) setTimeout(onHash,1500);
+})();</script>
 
