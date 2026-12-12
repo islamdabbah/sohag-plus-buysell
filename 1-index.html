@@ -584,7 +584,7 @@
 var URL_='https://ndymidwgdlhpttwmeyxx.supabase.co';
 var KEY='sb_publishable_HUvjLfNR85wiiUXorz1zDg_S3bOUZVp';
 var sb=supabase.createClient(URL_,KEY);window.__sb=sb;
-var CATS=['عقارات','سيارات','موبايلات وأجهزة','أثاث المنزل والمكتب','أكل بيتي','ملابس وأحذية','مستلزمات أطفال','حيوانات','رياضة','كتب وقرطاسية','أجهزة كهربائية','أدوات منزلية','هدايا ومناسبات'];
+var CATS=['عقارات','سيارات','موبايلات وأجهزة','أثاث المنزل والمكتب','أكل بيتي','ملابس وأحذية','مستلزمات أطفال','حيوانات','رياضة','كتب وقرطاسية','أجهزة كهربائية','أدوات منزلية','هدايا ومناسبات','مستقلين'];
 var $=function(id){return document.getElementById(id);};
 var state={cat:'',q:'',items:[],byId:{},cur:null,promoted:[],promoById:{},banners:[],images:[],main:null,signed:false,user:null,me:null,profPic:'',savedIds:{},editing:null,coords:null,exOk:false,exMode:'any',exFor:''};
 var sheetMode='form';
@@ -651,6 +651,7 @@ function route(){
   if(m){openProduct(decodeURIComponent(m[1]));return;}
   if(sl){openSeller(decodeURIComponent(sl[1]));return;}
   if(h==='wallet'){openWallet();return;}
+  if(h==='add'){openAdd(null);return;}
   if(h==='saved'){openSaved();return;}
   show('bsHome');
 }
