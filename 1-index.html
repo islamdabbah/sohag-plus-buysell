@@ -553,7 +553,7 @@
   <div id="payNumbers"></div>
   <div id="payCashNote" class="paynote" style="display:none"></div>
 </div></div>
-<div class="sheetwrap" id="bsPromo"><div class="sheet"><button class="sclose" id="bsPromoX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button>
+<div class="sheetwrap" id="bsPromoSheet"><div class="sheet"><button class="sclose" id="bsPromoX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button>
   <h3>هل تود الترويج؟</h3>
   <p class="promosub">إعلانك اتبعت وهيظهر بعد مراجعة الإدارة. لو عايزه يبقى في المقدمة اختار باقة، والطلب بيتبعت للإدارة للموافقة.</p>
   <div id="bsPromoOpts"></div>
@@ -1634,8 +1634,8 @@ function wireForm(){
       '</button>';
     }).join('');
     $('bsPromoGo').disabled=true;
-    paintIcons($('bsPromo'));
-    $('bsPromo').classList.add('on');
+    paintIcons($('bsPromoSheet'));
+    $('bsPromoSheet').classList.add('on');
   }
   $('bsPromoOpts').addEventListener('click',function(e){
     var b=e.target.closest('.popt');if(!b)return;
@@ -1651,12 +1651,12 @@ function wireForm(){
     var up=await sb.from('listings').update({promotion_status:'pending',promo_level:PROMO.level,promotion_price:PROMO.price,promotion_requested_at:new Date().toISOString()}).eq('id',PROMO.id);
     btn.disabled=false;btn.textContent=old;
     if(up.error){showErr('طلب الترويج مابعتش: '+up.error.message);return;}
-    $('bsPromo').classList.remove('on');
+    $('bsPromoSheet').classList.remove('on');
     showOk('تم إرسال طلب الترويج، وهيتراجع من إدارة سوهاج بلس.');
   };
-  $('bsPromoNo').onclick=function(){$('bsPromo').classList.remove('on');};
-  $('bsPromoX').onclick=function(){$('bsPromo').classList.remove('on');};
-  $('bsPromo').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on');});
+  $('bsPromoNo').onclick=function(){$('bsPromoSheet').classList.remove('on');};
+  $('bsPromoX').onclick=function(){$('bsPromoSheet').classList.remove('on');};
+  $('bsPromoSheet').addEventListener('click',function(e){if(e.target===this)this.classList.remove('on');});
 $('bsSignIn').onclick=async function(){
     await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});
   };
