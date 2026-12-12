@@ -2367,35 +2367,30 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
 </style>
 <script id="spNavDestJs">(function(){
   var WALLET='<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="#0a8b74" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18"/><circle cx="17" cy="14.5" r="1.4" fill="#0a8b74" stroke="none"/></svg>';
+  var MAP={mine:'bsMenuMine',wallet:'bsMenuWallet',saved:'bsMenuSaved',me:'bsMenuMe'};
+  function tap(id){
+    var el=document.getElementById(id);
+    if(el&&typeof el.onclick==='function'){ el.onclick({type:'click',target:el}); return true; }
+    return false;
+  }
   function D(k){
-    try{
-      if(k==='home'){ var h=document.getElementById('bsNavHome'); if(h&&h.__o){h.__o();} return; }
-      if(k==='mine'&&window.openMine){window.openMine();return;}
-      if(k==='wallet'&&window.openWallet){window.openWallet();return;}
-      if(k==='saved'&&window.openSaved){window.openSaved();return;}
-      if(k==='me'&&window.openProfile){window.openProfile();return;}
-    }catch(e){}
+    if(k==='home'){ var h=document.getElementById('bsNavHome'); if(h&&h.__o){h.__o();} return; }
+    tap(MAP[k]);
   }
   window.spGo=D;
-  function bind(el,fn,keepOrig){
+  function bind(el,fn){
     if(!el) return;
-    if(keepOrig&&!el.__o){el.__o=el.onclick;}
-    if(!el.__h){el.__h=fn;}
+    if(!el.__h) el.__h=fn;
     el.onclick=el.__h;
   }
   function wire(){
     var home=document.getElementById('bsNavHome'),mine=document.getElementById('bsNavMine'),
-        fav=document.getElementById('bsNavFav'),
-        mm=document.getElementById('bsMenuMine'),mw=document.getElementById('bsMenuWallet'),
-        ms=document.getElementById('bsMenuSaved'),me=document.getElementById('bsMenuMe');
+        fav=document.getElementById('bsNavFav');
     if(!home||!mine||!fav) return;
-    bind(home,function(){D('home');},true);
+    if(!home.__o) home.__o=home.onclick;
+    bind(home,function(){D('home');});
     bind(mine,function(){D('mine');});
     bind(fav,function(){D('saved');});
-    bind(mm,function(){if(window.closeMenu)closeMenu();D('mine');});
-    bind(mw,function(){if(window.closeMenu)closeMenu();D('wallet');});
-    bind(ms,function(){if(window.closeMenu)closeMenu();D('saved');});
-    bind(me,function(){if(window.closeMenu)closeMenu();D('me');});
     var lbl=mine.querySelector('.plbl'); if(lbl&&lbl.textContent!=='إعلاناتي') lbl.textContent='إعلاناتي';
     var w=document.getElementById('bsNavWallet');
     if(!w){
