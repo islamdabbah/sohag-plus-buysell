@@ -647,11 +647,14 @@ function showMissing(){
 var routing=false;
 function openLost(){
   openAdd(null);
-  state.catSel='مفقودات';
-  var cb=$('bsCatBtn'); if(cb)cb.textContent='مفقودات';
-  state.lostType=state.lostType||'مفقود';
-  var box=$('bsLostType'); if(box)box.style.display='block';
-  Array.prototype.forEach.call(document.querySelectorAll('[data-lost]'),function(x){x.classList.toggle('on',x.getAttribute('data-lost')===state.lostType);});
+  var n=0,t=setInterval(function(){
+    state.catSel='مفقودات';
+    var cb=$('bsCatBtn'); if(cb)cb.textContent='مفقودات';
+    state.lostType=state.lostType||'مفقود';
+    var box=$('bsLostType'); if(box)box.style.display='block';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lost]'),function(x){x.classList.toggle('on',x.getAttribute('data-lost')===state.lostType);});
+    if(++n>20)clearInterval(t);
+  },150);
 }
 document.addEventListener('click',function(e){
   var b=e.target.closest?e.target.closest('[data-lost]'):null;
