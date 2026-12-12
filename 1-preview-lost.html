@@ -252,6 +252,16 @@
 #spBS .upbox .i{color:var(--brand)}
 @media(min-width:1000px){#spBS .grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;padding:24px var(--pad) 40px}}
 #spBS .list{display:flex;flex-direction:column;gap:12px;padding:14px var(--pad) 24px}
+#spBS .lostgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+#spBS .lcard{background:#fff;border:1px solid #eceef0;border-radius:14px;overflow:hidden;cursor:pointer;display:flex;flex-direction:column;padding:0;gap:0;align-items:stretch}
+#spBS .lcard .lcimg{position:relative;aspect-ratio:4/3;background:#f4f5f8}
+#spBS .lcard .lcimg img{width:100%;height:100%;object-fit:cover;display:block}
+#spBS .lcard .lcbadge{position:absolute;top:8px;inset-inline-start:8px;background:#e0245e;color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;line-height:1.4}
+#spBS .lcard .lcbody{padding:10px}
+#spBS .lcard .lct{font-size:14px;font-weight:800;color:#17313a;line-height:1.45;margin-bottom:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#spBS .lcard .lctags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
+#spBS .lcard .lctag{background:#f2f5f6;color:#5b6b70;font-size:10px;font-weight:700;border-radius:999px;padding:3px 8px}
+#spBS .lcard .lcloc{display:flex;align-items:center;gap:4px;color:#8a969b;font-size:11px}
 #spBS .lrow{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #eceef0;border-radius:14px;padding:12px;cursor:pointer;transition:box-shadow .18s,border-color .18s}
 #spBS .lrow:hover{box-shadow:0 6px 16px rgba(11,15,16,.06);border-color:#e1e6e7}
 #spBS .lthumb{width:104px;height:104px;flex:0 0 104px;border-radius:10px;overflow:hidden;background:#f4f5f8;position:relative}
@@ -625,6 +635,7 @@ function route(){
   var sl=/^seller=(.+)$/.exec(h);
   if(m){openProduct(decodeURIComponent(m[1]));return;}
   if(sl){openSeller(decodeURIComponent(sl[1]));return;}
+  if(h==='add'||h==='add=1'){openAddLost();return;}
   var ctm=/^cat=(.+)$/.exec(h);
   if(ctm){var cc=decodeURIComponent(ctm[1]);state.cat=cc;state.sub='';renderChips();load();show('bsHome');return;}
   if(h==='wallet'){openWallet();return;}
@@ -679,7 +690,24 @@ function renderTiles(){
 function money(v){return v==null?'':(Number(v)||0).toLocaleString('en-US');}
 function money(v){return v==null?'':(Number(v)||0).toLocaleString('en-US');}
 function price1(v){return v==null?'':(Number(v)||0).toFixed(1);}
+function openAddLost(){try{state.catSel='مفقودات';var b=$('bsCatBtn');if(b)b.textContent='مفقودات';}catch(e){}
+  show('bsAdd');
+  ensureAuth().then(function(){var g=$('bsGate'),f=$('bsForm');if(g&&f){g.style.display=state.signed?'none':'block';f.style.display=state.signed?'block':'none';}}).catch(function(){});
+}
+function lostCard(it){
+  var img=(it.images&&it.images[0])||'https://islamdabbah.github.io/sohag-plus-buysell/img/placeholder.png';
+  var loc=it.city||it.address||'';
+  var sub=it.subtype||'مفقود';
+  var rwm=String(((it.title||'')+' '+(it.description||''))).match(/مكافأة\s*([0-9٠-٩]{1,6})/);
+  var rbadge=rwm?('<span class="rwbadge"><span class="i">🎁</span> مكافأة '+rwm[1]+' جنيه</span>'):'';
+  return '<div class="lrow lcard" data-id="'+it.id+'">'+
+    '<div class="lcimg"><img loading="lazy" src="'+img+'" alt=""><span class="lcbadge">'+sub+'</span></div>'+
+    '<div class="lcbody"><div class="lct">'+(it.title||'')+'</div>'+
+    '<div class="lctags"><span class="lctag">أشخاص</span><span class="lctag">مفقودات</span></div>'+rbadge+
+    '<div class="lcloc"><span class="i" style="color:#a9b2b5">'+svg('pin',13)+'</span><span>'+loc+'</span></div></div></div>';
+}
 function card(it){
+  if(it.section==='مفقودات')return lostCard(it);
   var img=(it.images&&it.images[0])||'';
   var loc=it.city||it.address||'';
   var plv=(state.promoById&&state.promoById[it.id])||'';
@@ -810,6 +838,7 @@ async function load(){
   if(state.sub)rows=rows.filter(function(x){return x.section===state.sub||((x.title||'').indexOf(state.sub)>-1);});
   state.items=rows;rows.forEach(function(x){state.byId[x.id]=x;});
   var cnt=$('bsCount');if(cnt)cnt.textContent=state.items.length?(state.items.length+' إعلان'):'';
+  g.classList.toggle('lostgrid',state.cat==='مفقودات');
   if(state.items.length){g.innerHTML=state.items.map(card).join('');}
   else{g.innerHTML='<div class="empty"><span class="ei">'+svg('box',34)+'</span><div>مفيش إعلانات في القسم ده لسه</div><button class="emptycta" id="bsEmptyAdd">+ أضف إعلانك</button></div>';
     var eb=$('bsEmptyAdd');if(eb)eb.onclick=function(){$('bsAddBtn').click();};}
@@ -1613,7 +1642,7 @@ function wireForm(){
   $('bsBack2').onclick=function(){show('bsHome');};
   $('bsQ').oninput=(function(){var t;return function(){clearTimeout(t);t=setTimeout(function(){state.q=$('bsQ').value.trim();load();},350);};})();
 }
-(function(){try{var qs=new URLSearchParams(location.search);var c=qs.get('cat');if(c){state.cat=c;state.sub='';}}catch(e){}})();
+(function(){try{var qs=new URLSearchParams(location.search);var c=qs.get('cat');if(c){state.cat=c;state.sub='';}if(qs.get('add')==='1'){setTimeout(openAddLost,300);}}catch(e){}})();
 paintIcons();wireForm();wireProfile();renderChips();renderTiles();(async function(){await loadPromo();await loadBanners();load();})();loadMe().then(function(){loadSaved();loadNotifs();setGeoText();});
 window.addEventListener('hashchange',route);window.addEventListener('popstate',route);route();
 (function(){var b=$('bsBackHome');if(b)b.onclick=function(){if(state.cat||state.sub){state.cat='';state.sub='';state.q='';var q=$('bsQ');if(q)q.value='';renderTiles();load();window.scrollTo(0,0);}else{location.href='/';}};})();
