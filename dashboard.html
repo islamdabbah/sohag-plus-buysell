@@ -163,6 +163,8 @@ header button:hover{background:rgba(255,255,255,.20);border-color:rgba(255,255,2
  align-items:flex-start;justify-content:center;padding:24px 16px;overflow:auto;
 }
 .overlay.on{display:flex}
+/* dialogs opened from the seller profile must paint above it */
+#sellerOverlay{z-index:40}
 .modal{
  background:#fff;border-radius:18px;box-shadow:var(--sh-3);width:min(760px,100%);
  max-height:calc(100vh - 48px);overflow:auto;overscroll-behavior:contain;
@@ -1267,7 +1269,7 @@ function renderPromo(){
     return '<div class="dtr">'+
       dtc('الإعلان','<b style="color:var(--ink)">'+esc(nz(x.title,'بلا عنوان'))+'</b><span class="dsub">'+esc(nz(x.section,'قسم غير محدد'))+' · '+esc(nz(x.contact_phone||x.whatsapp,'بلا رقم'))+'</span>','dfirst')+
       dtc('الحالة','<span class="pill '+(x.promotion_status==='approved'?'published':'promo')+'">'+(x.promotion_status==='approved'?'مروَّج':'طلب جديد')+'</span>')+
-      dtc('السعر المطلوب',esc(x.promotion_price==null?'غير محدد':fmtNum(x.promotion_price)+' ج'))+
+      dtc('السعر المطلوب',(function(){var p=x.promotion_price;if(p==null){var pr=(S.settings&&S.settings.promo_prices)||{};var lv=x.promo_level||'featured';if(pr[lv]&&pr[lv].price!=null)p=pr[lv].price;}return esc(p==null?'غير محدد':fmtNum(p)+' ج');})())+
       dtc('الانتهاء',(x.promo_level&&x.promo_level!=='none')?esc(fmtDate(x.promo_expires_at)):'<span class="dsub">طُلب '+esc(fmtDate(x.promotion_requested_at))+'</span>')+
       dtc('إجراءات',acts,'acts-cell')+
     '</div>';
