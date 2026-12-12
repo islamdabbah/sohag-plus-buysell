@@ -419,6 +419,11 @@
 #spBS .promoacts .btn.primary{background:var(--brand);color:#fff}
 #spBS .promoacts .btn.ghost{background:#f4f5f8;color:#33415c}
 #spBS .promoacts .btn[disabled]{opacity:.5}
+/* ===== الأقسام: تملأ عرض الشاشة بدون قطع ===== */
+#spBS .cats{grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto;overflow:visible;gap:8px 6px;padding:10px var(--pad) 6px;-webkit-mask-image:none;mask-image:none}
+#spBS .cats .tile{width:auto;min-width:0}
+@media(min-width:620px){#spBS .cats{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}}
+@media(min-width:1000px){#spBS .cats{gap:14px;padding:14px var(--pad) 6px}}
 </style>
 
 <div class="scr on" id="bsHome">
