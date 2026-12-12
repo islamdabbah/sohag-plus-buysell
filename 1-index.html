@@ -2425,4 +2425,30 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
 #spBS #bsAdd{padding-bottom:calc(104px + env(safe-area-inset-bottom)) !important}
 #spBS .scr.ep .ep-scroll{padding-bottom:calc(260px + env(safe-area-inset-bottom)) !important}
 </style>
+<style id="spNoAuth">
+#spBS .gate,#spBS #bsGate,#spBS #bsProfGate{display:none !important}
+#spBS .epf{display:none !important}
+#spBS #bsSignIn,#spBS #bsProfSignIn,#spBS #bsMineSignIn,#spBS #bsSavedSignIn,#spBS #bsNotifSignIn{display:none !important}
+#spBS #bsAddBtn,#spBS #bsAddTop,#spBS #bsAccEdit{display:none !important}
+#spBS .spEmpty{padding:44px 14px;text-align:center;color:#8d979b;font-size:13px;font-weight:700}
+#spBS.dark .spEmpty{color:#93a6b6}
+</style>
+<script id="spNoAuthJs">(function(){
+  var EMPTY={bsMineBody:'مفيش إعلانات ليك لسه',bsSavedBody:'مفيش حاجة محفوظة لسه',bsNotifBody:'مفيش إشعارات لسه'};
+  function tick(){
+    Object.keys(EMPTY).forEach(function(id){
+      var box=document.getElementById(id); if(!box) return;
+      if(box.querySelector('.gate')&&!box.querySelector('.spEmpty')){
+        var d=document.createElement('div'); d.className='spEmpty'; d.textContent=EMPTY[id]; box.appendChild(d);
+      }
+    });
+    var n=document.getElementById('bsAccName'),m=document.getElementById('bsAccMail');
+    if(n&&(!n.textContent.trim()||n.textContent.trim()==='—')) n.textContent='زائر كريم';
+    if(m&&(!m.textContent.trim()||m.textContent.trim()==='—'||/دخول/.test(m.textContent))) m.textContent='بتصفح كزائر';
+    var mn=document.getElementById('bsMenuName'),mm=document.getElementById('bsMenuMail');
+    if(mn&&(!mn.textContent.trim()||mn.textContent.trim()==='—')) mn.textContent='زائر كريم';
+    if(mm&&(/دخول/.test(mm.textContent)||!mm.textContent.trim()||mm.textContent.trim()==='—')) mm.textContent='بتصفح كزائر';
+  }
+  setInterval(tick,400);
+})();</script>
 
