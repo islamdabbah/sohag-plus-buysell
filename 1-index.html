@@ -2438,7 +2438,9 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
   function signedNow(){
     var m=document.getElementById('bsAccMail'),n=document.getElementById('bsMenuMail');
     var a=(m?m.textContent:'')+' '+(n?n.textContent:'');
-    return /@/.test(a);
+    if(/@/.test(a)) return true;
+    try{ for(var i=0;i<localStorage.length;i++){ var k=localStorage.key(i); if(/^sb-.*-auth-token$/.test(k)) return true; } }catch(e){}
+    return false;
   }
   function tick(){
     var root=document.getElementById('spBS');
