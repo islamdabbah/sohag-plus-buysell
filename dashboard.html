@@ -566,6 +566,7 @@ header #signOut.hout:hover{background:#f8fafd;border-color:#c9d3e2}
       <div class="tab" data-tab="notifs" id="tabBtnNotifs">إشعارات</div>
       <div class="tab" data-tab="banners">البانرات</div>
       <div class="tab" data-tab="settings" id="tabBtnSettings">إعدادات الدفع</div>
+      <div class="tab" data-tab="menu" id="tabBtnMenu">روابط القائمة</div>
       <div class="tab" data-tab="admins" id="tabBtnAdmins">المشرفين</div>
     </div>
     <div id="homeBlock">
@@ -704,6 +705,28 @@ header #signOut.hout:hover{background:#f8fafd;border-color:#c9d3e2}
         <button class="btn ghost" id="svcAdd">إضافة خدمة</button>
         <button class="btn primary" id="setSave">حفظ الإعدادات</button>
         <span id="setInfo" class="meta" style="font-size:12.5px;color:var(--muted)"></span>
+      </div>
+    </div>
+
+    <div class="card panel" id="tab-menu" style="display:none">
+      <div class="sechead"><div><h2>روابط القائمة</h2><div class="sub">اللينكات اللي بتظهر في القائمة الجانبية داخل التطبيق</div></div><span class="cnt" id="menuCnt">0/7</span></div>
+      <div class="sec-title">حسابات التواصل</div>
+      <div class="fgrid">
+        <div class="field"><label for="mlFb">فيسبوك</label><input type="url" id="mlFb" dir="ltr" placeholder="https://facebook.com/..."></div>
+        <div class="field"><label for="mlYt">يوتيوب</label><input type="url" id="mlYt" dir="ltr" placeholder="https://youtube.com/@..."></div>
+        <div class="field"><label for="mlIg">إنستجرام</label><input type="url" id="mlIg" dir="ltr" placeholder="https://instagram.com/..."></div>
+      </div>
+      <div class="sec-title">صفحات التطبيق</div>
+      <div class="fgrid">
+        <div class="field"><label for="mlPrivacy">سياسة الخصوصية</label><input type="url" id="mlPrivacy" dir="ltr" placeholder="https://..."></div>
+        <div class="field"><label for="mlTerms">اتفاقية الاستخدام</label><input type="url" id="mlTerms" dir="ltr" placeholder="https://..."></div>
+        <div class="field"><label for="mlAbout">من نحن</label><input type="url" id="mlAbout" dir="ltr" placeholder="https://..."></div>
+        <div class="field"><label for="mlFaq">أسئلة تهمك</label><input type="url" id="mlFaq" dir="ltr" placeholder="https://..."></div>
+      </div>
+      <div class="toolbar">
+        <button class="btn primary" id="mlSave">حفظ الروابط</button>
+        <button class="btn ghost" id="mlClear">تفريغ الحقول</button>
+        <span id="mlInfo" class="meta" style="font-size:12.5px;color:var(--muted)"></span>
       </div>
     </div>
 
@@ -913,7 +936,7 @@ function buildNav(){
 function setTab(v){
   S.tab=v;
   document.querySelectorAll('.tab').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-tab')===v);});
-  ['publishers','ads','lost','topups','promo','users','comments','notifs','banners','settings','admins'].forEach(function(k){
+  ['publishers','ads','lost','topups','promo','users','comments','notifs','banners','settings','menu','admins'].forEach(function(k){
     var el=$('#tab-'+k); if(el)el.style.display=(k===v)?'block':'none';
   });
   document.querySelectorAll('[data-rail]').forEach(function(x){x.classList.toggle('on',x.getAttribute('data-rail')===v);});
@@ -1007,7 +1030,7 @@ function applyAdminMode(){
   OWNER_TABS.forEach(function(k){
     document.querySelectorAll('[data-rail="'+k+'"]').forEach(function(b){b.style.display=IS_OWNER?'':'none';});
   });
-  if(!IS_OWNER&&['admins','settings','notifs','topups'].indexOf(S.tab)>=0){ setTab('home'); }
+  if(!IS_OWNER&&['admins','settings','menu','notifs','topups'].indexOf(S.tab)>=0){ setTab('home'); }
 }
 
 function adminPill(st){
@@ -2221,6 +2244,38 @@ document.addEventListener('click',async function(e){
 });
 
 init();
+</script>
+<script id="menuLinksAdmin">
+(function(){
+  var PAIRS=[['mlFb','fb'],['mlYt','yt'],['mlIg','ig'],['mlPrivacy','privacy'],['mlTerms','terms'],['mlAbout','about'],['mlFaq','faq']];
+  function g(id){return document.getElementById(id);}
+  function row(){try{var l=(window.S&&S.banners)?S.banners:[];for(var i=0;i<l.length;i++){if(l[i].slot==='menu_links')return l[i];}}catch(e){}return null;}
+  function paint(){
+    var b=row(),o={};
+    if(b&&b.link_value){try{o=JSON.parse(b.link_value)||{};}catch(e){o={};}}
+    var n=0;
+    PAIRS.forEach(function(p){var e=g(p[0]);if(!e)return;e.value=o[p[1]]||'';if(o[p[1]])n++;});
+    var c=g('menuCnt');if(c)c.textContent=n+'/7';
+    var i=g('mlInfo');if(i)i.textContent=b?'محفوظ — آخر تعديل '+(b.updated_at?new Date(b.updated_at).toLocaleString('ar-EG'):''):'لسه ما اتحفظش';
+  }
+  window.renderMenuLinks=paint;
+  var tries=0;
+  var iv=setInterval(function(){paint();if(++tries>20||row())clearInterval(iv);},400);
+  document.addEventListener('click',async function(ev){
+    var t=ev.target;
+    if(t&&t.id==='mlClear'){PAIRS.forEach(function(p){var e=g(p[0]);if(e)e.value='';});return;}
+    if(!t||t.id!=='mlSave')return;
+    var o={};
+    PAIRS.forEach(function(p){var e=g(p[0]);o[p[1]]=e?e.value.trim():'';});
+    var b=row();
+    var r=b?await sb.from('banners').update({link_value:JSON.stringify(o),active:true}).eq('id',b.id)
+           :await sb.from('banners').insert({slot:'menu_links',media_url:'',media_type:'image',link_type:'url',link_value:JSON.stringify(o),active:true,ends_at:null});
+    if(r.error){if(window.showErr)showErr('تعذر حفظ الروابط: '+r.error.message);return;}
+    if(window.showOk)showOk('تم حفظ روابط القائمة');
+    if(window.loadAll)await loadAll();
+    setTimeout(paint,600);
+  });
+})();
 </script>
 </body>
 </html>
