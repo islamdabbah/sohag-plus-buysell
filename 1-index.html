@@ -1586,7 +1586,7 @@ function wireForm(){
     clearErrs();
     var t=$('bsTitle').value.trim(),p=$('bsPrice').value.trim(),bad=false;
     if(!t){setErr('errTitle','اكتب اسم المنتج');bad=true;}
-    if(!p){setErr('errPrice','اكتب سعر المنتج');bad=true;}
+    if(!p&&state.catSel!=='مفقودات'){setErr('errPrice','اكتب سعر المنتج');bad=true;}
     else if(state.catSel!=='مفقودات'&&!(Number(p)>0)){setErr('errPrice','السعر لازم يكون رقم أكبر من صفر');bad=true;}
     if(!state.catSel){setErr('errCat','اختار القسم');bad=true;}
     if(!state.main){setErr('errPhoto','لازم صورة رئيسية للمنتج');bad=true;}
