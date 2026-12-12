@@ -428,11 +428,132 @@
 #spBS .cats .tile{width:auto;min-width:0}
 @media(min-width:620px){#spBS .cats{grid-template-columns:repeat(7,minmax(0,1fr));gap:12px}}
 @media(min-width:1000px){#spBS .cats{gap:14px;padding:14px var(--pad) 6px}}
+
+/* ===== new floating pill bar + account + edit profile ===== */
+#spBS .pbar{position:fixed;left:14px;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));height:92px;border-radius:999px;
+  background:rgba(255,255,255,.86);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  border:1px solid rgba(255,255,255,.9);box-shadow:0 14px 34px rgba(20,40,70,.16),0 2px 6px rgba(20,40,70,.06);
+  display:flex;align-items:center;justify-content:space-around;padding:0 6px;z-index:50}
+#spBS .pbar.hide{display:none}
+#spBS .pitem{border:0;background:transparent;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-bottom:2px;
+  font-family:inherit;width:74px;padding:0;line-height:1;cursor:pointer}
+#spBS .pcir{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+#spBS .pcir.g{background:radial-gradient(circle at 50% 30%,#eafaf1,#aee8c9);box-shadow:0 6px 16px rgba(47,158,107,.30),inset 0 0 0 1px rgba(47,158,107,.16)}
+#spBS .pcir.b{background:radial-gradient(circle at 50% 30%,#eaf5fd,#bfe0f9);box-shadow:0 6px 16px rgba(58,155,216,.30),inset 0 0 0 1px rgba(58,155,216,.16)}
+#spBS .pcir.a{background:radial-gradient(circle at 50% 30%,#fdf4d8,#f3dc9b);box-shadow:0 6px 16px rgba(192,138,18,.30),inset 0 0 0 1px rgba(192,138,18,.16)}
+#spBS .pcir.bl{background:linear-gradient(180deg,#5aabec,#1f6fc0);box-shadow:0 8px 20px rgba(31,111,192,.45),inset 0 1px 0 rgba(255,255,255,.35)}
+#spBS .plbl{font-size:11px;font-weight:700;color:#6b7787;display:block;line-height:16px;height:16px}
+#spBS .pitem.on .plbl{color:#1f6fc0;font-weight:900}
+
+#spBS .acc{background:#f5f7fb}
+#spBS .accwrap{padding-bottom:150px}
+#spBS .acc-cover{position:relative;height:180px;background:linear-gradient(135deg,#dfe6f0,#cfd9e6);background-size:cover;background-position:center}
+#spBS .acc-covbtn{position:absolute;top:14px;inset-inline-start:14px;display:flex;align-items:center;gap:6px;height:34px;padding:0 13px;
+  border:0;border-radius:999px;background:rgba(255,255,255,.88);color:#2c3e50;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;
+  box-shadow:0 4px 12px rgba(20,40,70,.14)}
+#spBS .acc-avwrap{position:relative;display:flex;justify-content:center;margin-top:-52px}
+#spBS .acc-ava{position:relative;width:104px;height:104px;border-radius:50%;background:linear-gradient(180deg,#0d5f5c,#083f3d);border:5px solid #f5f7fb;
+  display:grid;place-items:center;font-size:30px;font-weight:900;color:#ffd479;overflow:visible;box-shadow:0 8px 20px rgba(13,95,92,.22)}
+#spBS .acc-ava-in{width:100%;height:100%;border-radius:50%;overflow:hidden;display:grid;place-items:center}
+#spBS .acc-ava-in img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#spBS .acc-cam{position:absolute;bottom:0;inset-inline-start:0;width:34px;height:34px;border-radius:50%;border:3px solid #f5f7fb;background:#f5a623;
+  color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 4px 10px rgba(245,166,35,.35)}
+#spBS .acc-name{margin-top:12px;text-align:center;font-size:22px;font-weight:900;color:#16232f}
+#spBS .acc-mail{margin-top:4px;text-align:center;font-size:14px;color:#8794a3;direction:ltr}
+#spBS .acc-edit{margin:18px 18px 0;width:calc(100% - 36px);height:54px;border-radius:16px;border:0;background:#e9eef6;color:#22313f;
+  font-family:inherit;font-size:16px;font-weight:800;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+#spBS .acc-sec{margin:26px 22px 12px;text-align:right;font-size:17px;font-weight:900;color:#16232f}
+#spBS .acc-card{margin:0 18px;background:#fff;border-radius:18px;box-shadow:0 6px 18px rgba(20,40,70,.06);overflow:hidden}
+#spBS .acc-row{display:flex;align-items:center;gap:12px;padding:16px;width:100%;border:0;background:none;font-family:inherit;cursor:pointer}
+#spBS .acc-rt{flex:1;text-align:right;font-size:15px;font-weight:700;color:#22313f}
+#spBS .acc-chev{color:#a9b4c1;font-size:20px;line-height:1}
+#spBS .acc-ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center}
+#spBS .acc-ic.blue{background:#e3efff;color:#2b7fd4}
+#spBS .acc-ic.amber{background:#fff2d9;color:#f5a623}
+#spBS .acc-div{height:1px;background:#eef2f7;margin:0 16px}
+
+#spBS .ep{background:#f5f7fb;display:flex;flex-direction:column;min-height:100vh}
+#spBS .ep-head{position:sticky;top:0;z-index:5;height:60px;display:flex;align-items:center;justify-content:space-between;padding:0 14px;background:#fff;border-bottom:1px solid #edf1f7}
+#spBS .ep-title{position:absolute;left:0;right:0;text-align:center;font-size:17px;font-weight:900;color:#16232f;pointer-events:none}
+#spBS .ep-back{width:40px;height:40px;border-radius:50%;border:0;background:#f2f5fa;display:grid;place-items:center;cursor:pointer;z-index:2;color:#16232f}
+#spBS .ep-scroll{flex:1;padding:16px 16px 0}
+#spBS .ep-card{background:#fff;border-radius:22px;box-shadow:0 10px 26px rgba(20,40,70,.08);overflow:hidden}
+#spBS .ep-cover{position:relative;height:132px;background:linear-gradient(135deg,#dfe7f2 0%,#cbd7e8 55%,#b9c8dd 100%);background-size:cover;background-position:center}
+#spBS .ep-covbtn{position:absolute;top:12px;inset-inline-start:12px;display:flex;align-items:center;gap:6px;height:34px;padding:0 13px;border:0;border-radius:999px;
+  background:rgba(255,255,255,.92);color:#2c3e50;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;box-shadow:0 4px 12px rgba(20,40,70,.14)}
+#spBS .ep-avawrap{display:flex;justify-content:center;margin-top:-46px}
+#spBS .ep-ava{position:relative;width:96px;height:96px;border-radius:50%;background:linear-gradient(180deg,#0d5f5c,#083f3d);border:4px solid #fff;
+  display:grid;place-items:center;font-size:28px;font-weight:900;color:#ffd479;box-shadow:0 8px 20px rgba(13,95,92,.22)}
+#spBS .ep-avain{width:100%;height:100%;border-radius:50%;overflow:hidden;display:grid;place-items:center}
+#spBS .ep-avain img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+#spBS .ep-cam{position:absolute;bottom:-2px;inset-inline-start:-4px;width:32px;height:32px;border-radius:50%;background:#f5a623;border:3px solid #fff;
+  display:grid;place-items:center;color:#fff;cursor:pointer;box-shadow:0 4px 10px rgba(245,166,35,.35)}
+#spBS .ep-avaname{margin-top:10px;text-align:center;font-size:17px;font-weight:900;color:#16232f}
+#spBS .ep-avamail{margin-top:2px;padding-bottom:18px;text-align:center;font-size:12.5px;color:#8b98a8;direction:ltr}
+#spBS .ep-sec{margin:20px 4px 9px;text-align:right;font-size:13px;font-weight:800;color:#7b8899}
+#spBS .ep-group{background:#fff;border-radius:18px;box-shadow:0 8px 22px rgba(20,40,70,.06);overflow:hidden}
+#spBS .ep-row{display:flex;align-items:center;gap:12px;padding:12px 14px;min-height:66px}
+#spBS .ep-ic{width:38px;height:38px;border-radius:12px;background:#eaf2fb;display:grid;place-items:center;flex:0 0 auto;color:#4b7fb5}
+#spBS .ep-field{flex:1;min-width:0;text-align:right;display:flex;flex-direction:column;gap:2px}
+#spBS .ep-lbl{font-size:11px;color:#93a0b0;font-weight:700}
+#spBS .ep-lbl2{font-size:14.5px;color:#22313f;font-weight:800}
+#spBS .ep-field input{border:0;background:transparent;padding:0;height:26px;font-family:inherit;font-size:15px;font-weight:700;color:#16232f;outline:none;width:100%;text-align:right}
+#spBS .ep-field textarea{border:0;background:transparent;padding:0;font-family:inherit;font-size:14px;font-weight:600;color:#16232f;outline:none;width:100%;text-align:right;resize:none;height:52px}
+#spBS .ep-div{height:1px;background:#eef2f8;margin:0 14px}
+#spBS .ep-thumb{width:44px;height:44px;border-radius:12px;flex:0 0 auto;background:linear-gradient(135deg,#dfe7f2,#b9c8dd);background-size:cover;background-position:center}
+#spBS .ep-thumb.ava{border-radius:50%;background:linear-gradient(180deg,#0d5f5c,#083f3d);color:#ffd479;display:grid;place-items:center;font-size:15px;font-weight:900}
+#spBS .ep-change{height:34px;padding:0 15px;border-radius:999px;border:1px solid #dbe5f1;background:#f7fafd;color:#3b5a7a;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+#spBS .ep-savebar{position:fixed;left:0;right:0;bottom:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));background:#fff;border-top:1px solid #edf1f7;z-index:40}
+#spBS .ep-save{width:100%;height:56px;border:0;border-radius:16px;background:#16273a;color:#fff;font-family:inherit;font-size:16px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 10px 22px rgba(22,39,58,.22);transition:background .18s ease;cursor:pointer}
+#spBS .ep-save.saved{background:#128a5a;box-shadow:0 10px 22px rgba(18,138,90,.24)}
+#spBS .menuov{position:fixed;inset:0;background:rgba(6,16,28,.45);z-index:70;display:none}
+#spBS .menuov.on{display:block}
+
+/* ===== dark mode ===== */
+#spBS.dark{--brand:#12726d;--brand-d:#0c5a56;--brand-soft:#12302e;--ink:#eaf1f7;--ink2:#c4d0dc;--muted:#8fa0b2;--line:#22303f;--sh:0 1px 2px rgba(0,0,0,.5);background:#0d1620;color:#eaf1f7}
+#spBS.dark .top,#spBS.dark .shead,#spBS.dark .shead2,#spBS.dark .tbar{background:#111c27;border-color:#1e2b3a}
+#spBS.dark .tbar h2,#spBS.dark .h1,#spBS.dark .h2,#spBS.dark .h3,#spBS.dark .lt,#spBS.dark .sn,#spBS.dark .desc,#spBS.dark .ptitle{color:#eaf1f7}
+#spBS.dark .ico,#spBS.dark .fbtn,#spBS.dark .avbtn{background:#16232f;color:#cfdae6;border-color:#22303f}
+#spBS.dark .sfield,#spBS.dark .inp,#spBS.dark input,#spBS.dark textarea,#spBS.dark select{background:#16232f;border-color:#22303f;color:#eaf1f7}
+#spBS.dark .sfield input{background:transparent}
+#spBS.dark input::placeholder,#spBS.dark textarea::placeholder{color:#7d8ea1}
+#spBS.dark .tile,#spBS.dark .pcard,#spBS.dark .bigcard,#spBS.dark .pendrow,#spBS.dark .wcard,#spBS.dark .acc-card,#spBS.dark .ep-card,#spBS.dark .ep-group,#spBS.dark .sheet,#spBS.dark .menupanel,#spBS.dark .confirmbox,#spBS.dark .slist,#spBS.dark .infobox,#spBS.dark .payrow,#spBS.dark .txrow,#spBS.dark .wrow,#spBS.dark .nrow,#spBS.dark .inforow,#spBS.dark .seller,#spBS.dark .warow,#spBS.dark .upbox,#spBS.dark .recsum,#spBS.dark .bigrow,#spBS.dark .pcardx,#spBS.dark .pchead,#spBS.dark .pcinfo,#spBS.dark .pqr{background:#16232f;border-color:#22303f;color:#eaf1f7}
+#spBS.dark .segb{color:#cfdae6}
+#spBS.dark .seg{background:#16232f;border-color:#22303f}
+#spBS.dark .segb.on{background:#12726d;color:#fff}
+#spBS.dark .selbtn,#spBS.dark .addtop,#spBS.dark .chg,#spBS.dark .chip,#spBS.dark .gbtn{background:#16232f;border-color:#22303f;color:#cfdae6}
+#spBS.dark .gate,#spBS.dark .empty{color:#c4d0dc}
+#spBS.dark .acc,#spBS.dark .ep,#spBS.dark .accwrap{background:#0d1620}
+#spBS.dark .acc-cover,#spBS.dark .ep-cover{background-image:linear-gradient(135deg,#1d2b3a,#101a26)}
+#spBS.dark .acc-covbtn,#spBS.dark .ep-covbtn{background:rgba(255,255,255,.14);color:#dbe6f2}
+#spBS.dark .acc-ava,#spBS.dark .ep-ava{border-color:#0d1620;background:linear-gradient(180deg,#1c8b86,#0b4f4c)}
+#spBS.dark .acc-name,#spBS.dark .ep-avaname{color:#eef4fa}
+#spBS.dark .acc-mail,#spBS.dark .ep-avamail{color:#8b9aab}
+#spBS.dark .acc-edit{background:#1a2735;color:#e7eef6}
+#spBS.dark .acc-sec,#spBS.dark .ep-sec{color:#93a3b5}
+#spBS.dark .acc-rt,#spBS.dark .ep-lbl2{color:#e7eef6}
+#spBS.dark .acc-chev{color:#5d6d7e}
+#spBS.dark .acc-div,#spBS.dark .ep-div{background:#22303f}
+#spBS.dark .acc-ic.blue{background:#16324a;color:#6fb6f5}
+#spBS.dark .acc-ic.amber{background:#3a2f14;color:#f0b95a}
+#spBS.dark .ep-head{background:#111c27;border-color:#1e2b3a}
+#spBS.dark .ep-title{color:#eaf1f7}
+#spBS.dark .ep-back{background:#1a2735;color:#e7eef6}
+#spBS.dark .ep-lbl{color:#8b9aab}
+#spBS.dark .ep-ic{background:#16324a;color:#6fb6f5}
+#spBS.dark .ep-field input,#spBS.dark .ep-field textarea{color:#eaf1f7}
+#spBS.dark .ep-change{background:#1a2735;border-color:#26374a;color:#9dc3e6}
+#spBS.dark .ep-savebar{background:#111c27;border-color:#1e2b3a}
+#spBS.dark .pbar{background:rgba(20,29,39,.88);border-color:rgba(255,255,255,.08);box-shadow:0 14px 34px rgba(0,0,0,.5)}
+#spBS.dark .plbl{color:#93a3b5}
+#spBS.dark .pitem.on .plbl{color:#6fb6f5}
+#spBS.dark .badge{border-color:#111c27}
 </style>
 
 <div class="scr on" id="bsHome">
   <div class="top">
-    <div class="tbar"><button class="ico" id="bsBackHome" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2 id="bsTopTitle">بيع واشتري</h2><button class="avbtn" id="bsMe" aria-label="حسابي"></button><button class="ico" id="bsBell" aria-label="الإشعارات"><span class="i" data-ic="bell" data-sz="22"></span><span class="badge" id="bsBellBadge" style="display:none"></span></button></div>
+    <div class="tbar"><button class="ico" id="bsBackHome" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2 id="bsTopTitle">بيع واشتري</h2><button class="avbtn" id="bsMe" aria-label="حسابي"></button><button class="ico" id="bsMenuBtn" aria-label="القائمة"><span class="i" data-ic="menu" data-sz="22"></span></button><button class="ico" id="bsBell" aria-label="الإشعارات"><span class="i" data-ic="bell" data-sz="22"></span><span class="badge" id="bsBellBadge" style="display:none"></span></button></div>
     <div class="segwrap" id="bsSegWrap"><div class="seg" id="bsSeg"><button class="segb on" data-deal="buy">شراء</button><button class="segb" data-deal="rent">إيجار</button></div></div>
     <div class="srow"><button class="fbtn" id="bsFilter" aria-label="تصفية"><span class="i" data-ic="filter" data-sz="20"></span></button><div class="sfield"><span class="si"><span class="i" data-ic="search" data-sz="18"></span></span><input id="bsQ" placeholder="ابحث عما تريد ..."></div></div>
     <button class="addtop" id="bsAddTop">+ إضافة إعلان</button>
@@ -500,28 +621,60 @@
 </div>
 
 
-<div class="scr" id="bsProfile">
-  <div class="top"><div class="tbar"><button class="ico" id="bsBack3" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>حسابي</h2><span class="ico ghost"></span></div></div>
-  <div class="coverwrap"><div class="cover" id="bsProfCover"></div><button class="chgcov" id="bsProfCoverBtn">تغيير الغلاف</button></div>
-  <input type="file" id="bsProfCoverFile" accept="image/*" style="display:none">
-  <div id="bsProfGate" class="gate" style="display:none"><p>سجل دخولك عشان تعدل بياناتك</p><button id="bsProfSignIn">تسجيل الدخول بجوجل</button></div>
-  <div class="form" id="bsProfForm" style="display:none">
-    <div class="pavwrap"><div class="pav" id="bsProfAv"></div></div>
-    <button class="mitem" id="bsProfSaved"><span class="i" data-ic="heart" data-sz="20"></span><span>المحفوظات</span></button>
-    <div style="text-align:center;margin:12px 0 0"><button class="chg" id="bsProfPhotoBtn">تغيير الصورة</button></div>
-    <input type="file" id="bsProfFile" accept="image/*" style="display:none">
-    <label class="lbl" for="bsProfName">الاسم <span class="r">*</span></label>
-    <input class="inp" id="bsProfName" placeholder="اسمك اللي هيظهر للناس">
-    <div class="ferr" id="errProfName"></div>
-    <label class="lbl" for="bsProfPhone">رقم الموبايل</label>
-    <input class="inp" id="bsProfPhone" type="tel" inputmode="tel" placeholder="رقم الموبايل اللي هيظهر في إعلاناتك">
-    <label class="lbl" for="bsProfBio">نبذة عنك</label>
-    <textarea class="inp" id="bsProfBio" rows="3" placeholder="سطرين عنك أو عن شغلك"></textarea>
+<div class="scr acc" id="bsProfile">
+  <div class="accwrap">
+    <div class="acc-cover" id="bsAccCover"><button class="acc-covbtn" id="bsAccCoverBtn"><svg viewBox='0 0 24 24' width='15' height='15' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.1-1.7h7.6L16.9 6h1.6A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-8z'/><circle cx='12' cy='12.5' r='3.4'/></svg><span>تغيير الغلاف</span></button></div>
+    <div class="acc-avwrap"><div class="acc-ava"><div class="acc-ava-in" id="bsAccAv">؟</div><button class="acc-cam" id="bsAccCam" aria-label="تغيير الصورة"><svg viewBox='0 0 24 24' width='15' height='15' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.1-1.7h7.6L16.9 6h1.6A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-8z'/><circle cx='12' cy='12.5' r='3.4'/></svg></button></div></div>
+    <div class="acc-name" id="bsAccName">—</div>
+    <div class="acc-mail" id="bsAccMail">—</div>
+    <div id="bsProfGate" class="gate" style="display:none"><p>سجل دخولك عشان تعدل بياناتك</p><button id="bsProfSignIn">تسجيل الدخول بجوجل</button></div>
+    <button class="acc-edit" id="bsAccEdit"><svg viewBox='0 0 24 24' width='17' height='17' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M4 20h4l10-10-4-4L4 16v4z'/><path d='M13.5 6.5 17.5 10.5'/></svg> تعديل الملف الشخصي</button>
+    <div class="acc-sec">الإعدادات</div>
+    <div class="acc-card">
+      <button class="acc-row" id="bsAccShare"><span class="acc-chev">&#8250;</span><span class="acc-rt">مشاركة التطبيق</span><span class="acc-ic blue"><svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='#2b7fd4' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M14 4h6v6'/><path d='M20 4 11 13'/><path d='M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5'/></svg></span></button>
+      <div class="acc-div"></div>
+      <button class="acc-row" id="bsAccRate"><span class="acc-chev">&#8250;</span><span class="acc-rt">تقييم التطبيق</span><span class="acc-ic amber"><svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='#f5a623' stroke-width='1.9' stroke-linejoin='round'><path d='m12 3.6 2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.8-5.2 2.8 1-5.8L3.6 9.7l5.8-.8L12 3.6z'/></svg></span></button>
+    </div>
+  </div>
+</div>
+
+<div class="scr ep" id="bsEditProfile">
+  <div class="ep-head">
+    <button class="ep-back" id="bsEpBack"><svg viewBox='0 0 24 24' width='20' height='20' fill='none' stroke='currentColor' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'><path d='M9 5l7 7-7 7'/></svg></button>
+    <div class="ep-title">تعديل الملف الشخصي</div>
+    <div style="width:40px;height:40px"></div>
+  </div>
+  <div class="ep-scroll">
+    <div class="ep-card">
+      <div class="ep-cover" id="bsProfCover"><button class="ep-covbtn" id="bsProfCoverBtn"><svg viewBox='0 0 24 24' width='15' height='15' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.1-1.7h7.6L16.9 6h1.6A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-8z'/><circle cx='12' cy='12.5' r='3.4'/></svg><span>تغيير الغلاف</span></button></div>
+      <div class="ep-avawrap"><div class="ep-ava"><div class="ep-avain" id="bsProfAv">؟</div><button class="ep-cam" id="bsProfPhotoBtn" aria-label="تغيير الصورة"><svg viewBox='0 0 24 24' width='15' height='15' fill='none' stroke='currentColor' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'><path d='M3 8.5A2.5 2.5 0 0 1 5.5 6h1.6l1.1-1.7h7.6L16.9 6h1.6A2.5 2.5 0 0 1 21 8.5v8A2.5 2.5 0 0 1 18.5 19h-13A2.5 2.5 0 0 1 3 16.5v-8z'/><circle cx='12' cy='12.5' r='3.4'/></svg></button></div></div>
+      <div class="ep-avaname" id="bsEpName">—</div>
+      <div class="ep-avamail" id="bsEpMail">—</div>
+    </div>
+    <div class="ep-sec">البيانات الشخصية</div>
+    <div class="ep-group">
+      <div class="ep-row"><span class="ep-ic"><svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='#4b7fb5' stroke-width='1.9' stroke-linecap='round'><circle cx='12' cy='8' r='3.6'/><path d='M4.5 20c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6'/></svg></span><div class="ep-field"><span class="ep-lbl">الاسم</span><input id="bsProfName" placeholder="اسمك اللي هيظهر للناس"></div></div>
+      <div class="ep-div"></div>
+      <div class="ep-row"><span class="ep-ic"><svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='#4b7fb5' stroke-width='1.9' stroke-linecap='round'><rect x='6.5' y='2.5' width='11' height='19' rx='2.6'/><path d='M10.6 18.4h2.8'/></svg></span><div class="ep-field"><span class="ep-lbl">رقم الموبايل</span><input class="inp" id="bsProfPhone" type="tel" inputmode="tel" dir="ltr" placeholder="رقم الموبايل اللي هيظهر في إعلاناتك"></div></div>
+      <div class="ep-div"></div>
+      <div class="ep-row"><span class="ep-ic"><svg viewBox='0 0 24 24' width='18' height='18' fill='none' stroke='#4b7fb5' stroke-width='1.9' stroke-linecap='round'><circle cx='12' cy='8' r='3.6'/><path d='M4.5 20c0-3.6 3.4-6 7.5-6s7.5 2.4 7.5 6'/></svg></span><div class="ep-field"><span class="ep-lbl">نبذة عنك</span><textarea id="bsProfBio" rows="2" placeholder="سطرين عنك أو عن شغلك"></textarea></div></div>
+    </div>
+    <div class="ep-sec">الصور</div>
+    <div class="ep-group">
+      <div class="ep-row"><div class="ep-thumb" id="bsEpCovThumb"></div><div class="ep-field"><span class="ep-lbl2">صورة الغلاف</span></div><button class="ep-change" id="bsEpCovPick">تغيير</button></div>
+      <div class="ep-div"></div>
+      <div class="ep-row"><div class="ep-thumb ava" id="bsEpAvaThumb">؟</div><div class="ep-field"><span class="ep-lbl2">الصورة الشخصية</span></div><button class="ep-change" id="bsEpAvaPick">تغيير</button></div>
+    </div>
     <div class="okbox" id="bsProfOk"></div>
     <div class="erbox" id="bsProfErr"></div>
+    <div class="ferr" id="errProfName"></div>
+    <div style="height:120px"></div>
   </div>
-  <div class="bar psave" id="bsProfBar" style="display:none"><button class="add" id="bsProfSave">حفظ البيانات</button></div>
+  <div class="ep-savebar" id="bsProfBar"><button class="ep-save" id="bsProfSave"><span>حفظ</span></button></div>
 </div>
+<input type="file" id="bsProfCoverFile" accept="image/*" style="display:none">
+<input type="file" id="bsProfFile" accept="image/*" style="display:none">
+
 <div class="scr" id="bsSeller">
   <div class="top"><div class="tbar"><button class="ico" id="bsBack4" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>صفحة البائع</h2><span class="ico ghost"></span></div></div>
   <div id="bsSellerBody"></div>
@@ -550,13 +703,20 @@
   <div id="bsMineBody"></div>
 </div>
 
-<div class="nav" id="bsNav">
-  <button class="nitem" id="bsNavHome"><span class="i" data-ic="home" data-sz="22"></span><span>الرئيسية</span></button>
-  <button class="nitem" id="bsNavMine"><span class="i" data-ic="box" data-sz="22"></span><span>إعلاناتي</span></button>
-  <div class="nplus"><button id="bsNavAdd" aria-label="إضافة إعلان"><span class="i" data-ic="plus" data-sz="26"></span></button></div>
-  <button class="nitem" id="bsNavWallet"><span class="i" data-ic="wallet" data-sz="22"></span><span>المحفظة</span></button>
-  <button class="nitem" id="bsNavMe"><span class="i" data-ic="person" data-sz="22"></span><span>حسابي</span></button>
+<div class="pbar" id="bsNav">
+  <button class="pitem" id="bsNavFav"><span class="pcir g"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2f9e6b" stroke-width="2" stroke-linejoin="round"><path d="M12 20.4S4.2 15.6 4.2 10.3A4.3 4.3 0 0 1 12 7.5a4.3 4.3 0 0 1 7.8 2.8c0 5.3-7.8 10.1-7.8 10.1z"/></svg></span><span class="plbl">المفضلة</span></button>
+  <button class="pitem" id="bsNavDark"><span class="pcir b"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#3a9bd8" stroke-width="2" stroke-linejoin="round"><path d="M20.2 14.6A8.2 8.2 0 1 1 10.4 3.8a6.6 6.6 0 0 0 9.8 10.8z"/></svg></span><span class="plbl">مظلم</span></button>
+  <button class="pitem" id="bsNavMine"><span class="pcir a"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="#c08a12" stroke-width="2" stroke-linejoin="round"><rect x="3.6" y="3.6" width="7" height="7" rx="1.6"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.6"/><rect x="3.6" y="13.4" width="7" height="7" rx="1.6"/><rect x="13.4" y="13.4" width="7" height="7" rx="1.6"/></svg></span><span class="plbl">إعلانات</span></button>
+  <button class="pitem on" id="bsNavHome"><span class="pcir bl"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"><path d="M3.8 10.6 12 3.7l8.2 6.9v9a1 1 0 0 1-1 1h-4.9v-5.9H9.7v5.9H4.8a1 1 0 0 1-1-1v-9z"/></svg></span><span class="plbl">الرئيسية</span></button>
 </div>
+<div class="menuov" id="bsMenuOv"><div class="menupanel">
+  <div class="menuhead"><div class="pav" id="bsMenuAv"></div><div><div class="mname" id="bsMenuName">—</div><div class="memail" id="bsMenuMail">—</div></div></div>
+  <button class="mitem" id="bsMenuMe"><span class="i" data-ic="person" data-sz="20"></span><span>حسابي</span></button>
+  <button class="mitem" id="bsMenuMine"><span class="i" data-ic="box" data-sz="20"></span><span>إعلاناتي</span></button>
+  <button class="mitem" id="bsMenuWallet"><span class="i" data-ic="wallet" data-sz="20"></span><span>المحفظة</span></button>
+  <button class="mitem" id="bsMenuSaved"><span class="i" data-ic="heart" data-sz="20"></span><span>المحفوظات</span></button>
+  <button class="mitem" id="bsMenuShare"><span class="i" data-ic="share" data-sz="20"></span><span>مشاركة التطبيق</span></button>
+</div></div>
 <div class="sheetwrap" id="bsPay"><div class="sheet"><button class="sclose" id="bsPayX" aria-label="إغلاق"><span class="i" data-ic="close" data-sz="18"></span></button><h3>إضافة رصيد</h3>
   <div id="payNumbers"></div>
   <div id="payCashNote" class="paynote" style="display:none"></div>
@@ -598,6 +758,7 @@ var state={cat:'',q:'',items:[],byId:{},cur:null,promoted:[],promoById:{},banner
 var sheetMode='form';
 
 var SVI={
+ menu:'M4 7h16M4 12h16M4 17h11',
  back:'M5 12h14M13 6l6 6-6 6',
  bell:'M18 8a6 6 0 1 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0',
  search:'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14zM20 20l-3.6-3.6',
@@ -632,7 +793,7 @@ function svgWa(sz){var z=sz||20;return '<svg width="'+z+'" height="'+z+'" viewBo
 function paintIcons(root){Array.prototype.forEach.call((root||document).querySelectorAll('[data-ic]'),function(el){var n=el.getAttribute('data-ic'),z=Number(el.getAttribute('data-sz'))||20;el.innerHTML=(n==='wa')?svgWa(z):svg(n,z);});}
 function openSheet(mode){sheetMode=mode;renderCats();$('bsSheet').classList.add('on');}
 
-function show(id){['bsHome','bsProduct','bsAdd','bsProfile','bsSeller','bsSaved','bsMine','bsWallet','bsMissing'].forEach(function(k){$(k).classList.toggle('on',k===id);});var n=$('bsNav');if(n)n.classList.toggle('hide',id==='bsProduct'||id==='bsAdd');var map={bsHome:'bsNavHome',bsMine:'bsNavMine',bsProfile:'bsNavMe',bsSaved:'bsNavMine'};['bsNavHome','bsNavMine','bsNavMe','bsNavWallet'].forEach(function(b){var e=$(b);if(e)e.classList.toggle('on',map[id]===b);});window.scrollTo(0,0);}
+function show(id){['bsHome','bsProduct','bsAdd','bsProfile','bsEditProfile','bsSeller','bsSaved','bsMine','bsWallet','bsMissing'].forEach(function(k){var e=$(k);if(e)e.classList.toggle('on',k===id);});var n=$('bsNav');if(n)n.classList.toggle('hide',id==='bsProduct'||id==='bsAdd'||id==='bsEditProfile');var map={bsHome:'bsNavHome',bsMine:'bsNavMine',bsProfile:'bsNavFav',bsEditProfile:'bsNavFav',bsSaved:'bsNavFav'};['bsNavHome','bsNavMine','bsNavFav'].forEach(function(b){var e=$(b);if(e)e.classList.toggle('on',map[id]===b);});window.scrollTo(0,0);}
 var suppressHash=false;
 function setHash(h){
   var want=h?('#'+h):'';
@@ -1008,28 +1169,62 @@ async function loadMe(){
     wireAv(b);
   }catch(e){}
 }
+function setCoverBg(id,url){var el=$(id);if(!el)return;el.style.backgroundImage=url?('url("'+url+'")'):'';}
+function setAvEl(id,pic,name){var b=$(id);if(!b)return;b.innerHTML=pic?avImg(pic,(name||'?').trim().charAt(0)):esc((name||'?').trim().charAt(0));}
+function shareApp(){
+  var u='https://sohag-plus.blogspot.com/';
+  try{
+    if(navigator.share){navigator.share({title:'سوهاج بلس',text:'سوق بيع واشتري في سوهاج',url:u});return;}
+  }catch(e){}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u);}
+  alert('لينك التطبيق اتنسخ: '+u);
+}
+function fillMenu(){
+  $('bsMenuName').textContent=$('bsAccName').textContent||'—';
+  $('bsMenuMail').textContent=$('bsAccMail').textContent||'';
+  var av=$('bsAccAv').innerHTML;$('bsMenuAv').innerHTML=av;
+}
+function openMenu(){fillMenu();$('bsMenuOv').classList.add('on');}
+function closeMenu(){$('bsMenuOv').classList.remove('on');}
 async function openProfile(){
   show('bsProfile');
   var s=await sb.auth.getSession();
   var sess=(s.data&&s.data.session)||null;
   if(!sess&&state.signed){await new Promise(function(r){setTimeout(r,500);});s=await sb.auth.getSession();sess=(s.data&&s.data.session)||null;}
   state.signed=!!sess;state.user=sess?sess.user:null;
-  var gate=$('bsProfGate'),form=$('bsProfForm'),bar=$('bsProfBar');
-  $('bsProfOk').style.display='none';$('bsProfErr').style.display='none';setErr('errProfName','');
-  if(!state.signed){gate.style.display='block';form.style.display='none';bar.style.display='none';return;}
-  gate.style.display='none';form.style.display='block';bar.style.display='block';
-  form.style.opacity='.5';
+  var gate=$('bsProfGate');
+  if(!state.signed){
+    if(gate)gate.style.display='block';
+    $('bsAccName').textContent='زائر';$('bsAccMail').textContent='';
+    setAvEl('bsAccAv','','ز');setCoverBg('bsAccCover','');
+    return;
+  }
+  if(gate)gate.style.display='none';
   var r=await sb.from('profiles').select('*').eq('id',state.user.id).limit(1);
   var p=(r.data||[])[0]||{};state.me=p;
   var md=state.user.user_metadata||{};
   var pic=p.photo_url||md.picture||md.avatar_url||'';
   state.profPic=pic;state.profCover=p.cover_url||'';
-  setCover('bsProfCover',p.cover_url||'');
-  $('bsProfName').value=p.name||md.full_name||md.name||'';
-  $('bsProfPhone').value=p.phone||'';
-  $('bsProfBio').value=p.bio||'';
-  setProfAv(pic,$('bsProfName').value);
-  form.style.opacity='1';
+  var nm=p.name||md.full_name||md.name||'';
+  $('bsAccName').textContent=nm||'بدون اسم';
+  $('bsAccMail').textContent=state.user.email||'';
+  setCoverBg('bsAccCover',p.cover_url||'');
+  setAvEl('bsAccAv',pic,nm);
+  fillMenu();
+}
+function openEditProfile(){
+  var nm=$('bsAccName').textContent,mail=$('bsAccMail').textContent;
+  $('bsEpName').textContent=nm;$('bsEpMail').textContent=mail;
+  $('bsProfName').value=(state.me&&state.me.name)||(nm==='بدون اسم'||nm==='زائر'?'':nm);
+  $('bsProfPhone').value=(state.me&&state.me.phone)||'';
+  $('bsProfBio').value=(state.me&&state.me.bio)||'';
+  setCoverBg('bsProfCover',state.profCover||'');
+  setCoverBg('bsEpCovThumb',state.profCover||'');
+  setProfAv(state.profPic||'',nm);
+  var th=$('bsEpAvaThumb');
+  if(th){th.innerHTML=state.profPic?('<img src="'+esc(state.profPic)+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">'):esc((nm||'؟').charAt(0));}
+  $('bsProfOk').style.display='none';$('bsProfErr').style.display='none';setErr('errProfName','');
+  show('bsEditProfile');
 }
 
 function phoneParts(raw){
@@ -1497,9 +1692,26 @@ function wireProfile(){
   $('bsMe').onclick=function(){openProfile();};
   $('bsNavHome').onclick=function(){state.cat='';state.sub='';state.q='';var q=$('bsQ');if(q)q.value='';renderTiles();load();show('bsHome');};
   $('bsNavMine').onclick=function(){openMine();};
-  $('bsNavAdd').onclick=function(){openAdd(null);};
-  $('bsNavMe').onclick=function(){openProfile();};
-  $('bsNavWallet').onclick=function(){openWallet();};
+  $('bsNavFav').onclick=function(){openSaved();};
+  $('bsNavDark').onclick=function(){
+    var root=$('spBS');root.classList.toggle('dark');
+    try{localStorage.setItem('spDark',root.classList.contains('dark')?'1':'0');}catch(e){}
+  };
+  try{if(localStorage.getItem('spDark')==='1'){$('spBS').classList.add('dark');}}catch(e){}
+  $('bsMenuMe').onclick=function(){closeMenu();openProfile();};
+  $('bsMenuMine').onclick=function(){closeMenu();openMine();};
+  $('bsMenuWallet').onclick=function(){closeMenu();openWallet();};
+  $('bsMenuSaved').onclick=function(){closeMenu();openSaved();};
+  $('bsMenuShare').onclick=function(){closeMenu();shareApp();};
+  $('bsMenuOv').onclick=function(e){if(e.target===$('bsMenuOv'))closeMenu();};
+  $('bsAccEdit').onclick=function(){openEditProfile();};
+  $('bsAccCoverBtn').onclick=function(){openEditProfile();};
+  $('bsAccCam').onclick=function(){openEditProfile();};
+  $('bsAccShare').onclick=function(){shareApp();};
+  $('bsAccRate').onclick=function(){};
+  $('bsEpBack').onclick=function(){openProfile();};
+  $('bsEpCovPick').onclick=function(){$('bsProfCoverFile').click();};
+  $('bsEpAvaPick').onclick=function(){$('bsProfFile').click();};
   $('bsBack7').onclick=function(){setHash('');show('bsHome');};
   $('bsWalTop').onclick=function(){renderWalletPayment();$('bsPay').classList.add('on');};
   document.addEventListener('click',function(e){
@@ -1516,7 +1728,6 @@ function wireProfile(){
   document.addEventListener('click',function(e){var u=e.target.closest&&e.target.closest('#bsWalUpgrade');if(u)$('bsPay').classList.add('on');});
   $('bsPayX').onclick=function(){$('bsPay').classList.remove('on');};
   $('bsPay').onclick=function(e){if(e.target===$('bsPay'))$('bsPay').classList.remove('on');};
-  $('bsProfSaved').onclick=function(){openSaved();};
   $('bsBack6').onclick=function(){show('bsHome');};
   $('bsGeoBtn').onclick=function(){useGeo();};
   $('bsExchOk').onchange=function(){state.exOk=this.checked;setExch();};
@@ -1526,7 +1737,7 @@ function wireProfile(){
   $('bsGeoClear').onclick=function(){state.coords=null;setGeoText();};
   $('bsBack5').onclick=function(){show('bsHome');};
   $('bsSaveBtn').onclick=function(){if(state.cur)toggleSave(state.cur.id);};
-  $('bsBack3').onclick=function(){show('bsHome');};
+  $('bsBack3')&&($('bsBack3').onclick=function(){show('bsHome');});
   $('bsBack4').onclick=function(){setHash('');show('bsHome');};
   $('bsProfSignIn').onclick=function(){sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});};
   $('bsProfPhotoBtn').onclick=function(){$('bsProfFile').click();};
@@ -1538,7 +1749,7 @@ function wireProfile(){
     btn.disabled=true;btn.textContent='جاري الرفع...';
     try{
       var url=await upload(f);
-      state.profCover=url;setCover('bsProfCover',url);
+      state.profCover=url;setCoverBg('bsProfCover',url);setCoverBg('bsEpCovThumb',url);
       $('bsProfOk').textContent='الغلاف اترفع. اضغط حفظ عشان تثبت.';$('bsProfOk').style.display='block';
     }catch(err){
       $('bsProfErr').textContent='الغلاف مرفعتش: '+(err&&err.message||err);$('bsProfErr').style.display='block';
@@ -1551,7 +1762,7 @@ function wireProfile(){
     btn.disabled=true;btn.textContent='جاري رفع الصورة...';
     try{
       var url=await upload(f);
-      state.profPic=url;setProfAv(url,$('bsProfName').value);
+      state.profPic=url;setProfAv(url,$('bsProfName').value);var _th=$('bsEpAvaThumb');if(_th){_th.innerHTML='<img src="'+esc(url)+'" style="width:100%;height:100%;object-fit:cover;border-radius:50%">';}
       $('bsProfOk').textContent='الصورة اترفعت. اضغط حفظ عشان تثبت.';$('bsProfOk').style.display='block';
     }catch(err){
       $('bsProfErr').textContent='الصورة مرفعتش: '+(err&&err.message||err);$('bsProfErr').style.display='block';
@@ -1571,6 +1782,8 @@ function wireProfile(){
       else{row.id=state.user.id;row.email=state.user.email||null;r=await sb.from('profiles').insert(row);}
       if(r.error)throw r.error;
       $('bsProfOk').textContent='تم حفظ بياناتك';$('bsProfOk').style.display='block';
+      var _b=$('bsProfSave');if(_b){_b.classList.add('saved');_b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.5l5 5 10-11"/></svg><span>تم الحفظ</span>';setTimeout(function(){_b.classList.remove('saved');_b.innerHTML='<span>حفظ</span>';},2600);}
+      $('bsAccName').textContent=name;
       loadMe();
     }catch(err){
       $('bsProfErr').textContent='مقدرناش نحفظ: '+(err&&err.message||err);$('bsProfErr').style.display='block';
@@ -1704,6 +1917,7 @@ $('bsSignIn').onclick=async function(){
   $('bsNotifX').onclick=function(){$('bsNotif').classList.remove('on');};
   $('bsSheetX').onclick=function(){$('bsSheet').classList.remove('on');};
   $('bsBell').onclick=function(){openNotifs();};
+  $('bsMenuBtn').onclick=function(){openMenu();};
   $('bsNotif').onclick=function(e){if(e.target===$('bsNotif'))$('bsNotif').classList.remove('on');};
   $('bsShare').onclick=async function(){var u=(state.cur&&state.cur.id)?deepLink(state.cur.id):location.href;var d={title:'بيع واشتري - سوهاج بلس',url:u};if(navigator.share){try{await navigator.share(d);}catch(e){}}else if(navigator.clipboard){try{await navigator.clipboard.writeText(u);}catch(e){}}};
   $('bsBack1').onclick=function(){setHash('');show('bsHome');};
@@ -1791,4 +2005,4 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
   mount(document.getElementById('bsGate'));
   mount(document.getElementById('bsProfGate'));
 })();
-</script>
+ </script>
