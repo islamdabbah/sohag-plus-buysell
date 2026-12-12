@@ -761,7 +761,7 @@ function paintSlot(id,name,allow,house){
   if(n&&n.className&&n.className.indexOf('tap')>-1)n.onclick=function(){bannerTap(n);};
 }
 function renderBanners(){
-  paintSlot('bsSlotTop','home_top',true,true);
+  paintSlot('bsSlotTop','home_top',!state.cat,true);
   paintSlot('bsSlotMid','home_middle',!state.cat,false);
   paintSlot('bsSlotCat','category',!!state.cat,true);
   paintSlot('bsSlotProduct','product',!!state.cur,true);
