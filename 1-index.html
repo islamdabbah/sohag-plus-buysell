@@ -1480,6 +1480,11 @@ async function openAdd(id){
   $('bsDesc').value=it.description||'';
   state.catSel=it.section||'';
   $('bsCatBtn').textContent=it.section||'برجاء تحديد القسم';
+  if(it.section==='مفقودات'){
+    state.lostType=it.subtype||'مفقود';
+    var lbox=$('bsLostType'); if(lbox)lbox.style.display='block';
+    Array.prototype.forEach.call(document.querySelectorAll('[data-lost]'),function(x){x.classList.toggle('on',x.getAttribute('data-lost')===state.lostType);});
+  }
   var imgs=(it.images||[]).filter(Boolean);
   state.main=imgs[0]||null;state.images=imgs.slice(1);
   renderPhotos();
