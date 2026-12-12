@@ -1587,7 +1587,7 @@ function wireForm(){
     var t=$('bsTitle').value.trim(),p=$('bsPrice').value.trim(),bad=false;
     if(!t){setErr('errTitle','اكتب اسم المنتج');bad=true;}
     if(!p){setErr('errPrice','اكتب سعر المنتج');bad=true;}
-    else if(!(Number(p)>0)){setErr('errPrice','السعر لازم يكون رقم أكبر من صفر');bad=true;}
+    else if(state.catSel!=='مفقودات'&&!(Number(p)>0)){setErr('errPrice','السعر لازم يكون رقم أكبر من صفر');bad=true;}
     if(!state.catSel){setErr('errCat','اختار القسم');bad=true;}
     if(!state.main){setErr('errPhoto','لازم صورة رئيسية للمنتج');bad=true;}
     if(!state.user){showErr('لازم تسجل دخول الأول عشان تنشر إعلان');return;}
@@ -1595,7 +1595,7 @@ function wireForm(){
     var btn=$('bsPublish');
     btn.disabled=true;btn.textContent='جاري النشر...';
     try{
-      var row={kind:'sell',section:state.catSel,subtype:(state.catSel==='مفقودات'?(state.lostType||'مفقود'):null),title:t,price:Number(p),
+      var row={kind:'sell',section:state.catSel,subtype:(state.catSel==='مفقودات'?(state.lostType||'مفقود'):null),title:t,price:Number(p)||null,
         contact_phone:$('bsPhone').value.trim(),address:$('bsAddr').value.trim(),description:$('bsDesc').value.trim(),
         images:[state.main].concat(state.images),
         lat:(state.coords?state.coords.lat:null),lng:(state.coords?state.coords.lng:null)};
