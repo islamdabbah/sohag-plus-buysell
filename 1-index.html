@@ -2414,4 +2414,9 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
   window.addEventListener('hashchange',onHash);
   if(location.hash) setTimeout(onHash,1500);
 })();</script>
+<style id="spScrFix">
+#spBS .scr:not(.on){display:none !important}
+#spBS .scr.on{display:block !important}
+#spBS .scr.ep.on{display:flex !important}
+</style>
 
