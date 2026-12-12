@@ -476,6 +476,10 @@
     <label class="lbl">القسم <span class="r">*</span></label>
     <button class="selbtn" id="bsCatBtn">برجاء تحديد القسم</button>
     <div class="ferr" id="errCat"></div>
+    <div id="bsLostType" style="display:none">
+      <label class="lbl">نوع الإعلان <span class="r">*</span></label>
+      <div class="exseg"><button type="button" class="on" data-lost="مفقود">مفقود</button><button type="button" data-lost="معثور عليه">معثور عليه</button></div>
+    </div>
     <label class="lbl">رقم الموبايل</label>
     <input class="inp" id="bsPhone" type="tel" inputmode="tel" placeholder="برجاء إدخال رقم الموبايل للاعلان">
     <label class="lbl">العنوان</label>
@@ -641,6 +645,20 @@ function showMissing(){
   if(b)b.onclick=function(){setHash('');show('bsHome');};
 }
 var routing=false;
+function openLost(){
+  openAdd(null);
+  state.catSel='مفقودات';
+  var cb=$('bsCatBtn'); if(cb)cb.textContent='مفقودات';
+  state.lostType=state.lostType||'مفقود';
+  var box=$('bsLostType'); if(box)box.style.display='block';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lost]'),function(x){x.classList.toggle('on',x.getAttribute('data-lost')===state.lostType);});
+}
+document.addEventListener('click',function(e){
+  var b=e.target.closest?e.target.closest('[data-lost]'):null;
+  if(!b)return;
+  state.lostType=b.getAttribute('data-lost');
+  Array.prototype.forEach.call(document.querySelectorAll('[data-lost]'),function(x){x.classList.toggle('on',x===b);});
+});
 function route(){
   if(suppressHash||routing)return;
   routing=true;
@@ -652,6 +670,7 @@ function route(){
   if(sl){openSeller(decodeURIComponent(sl[1]));return;}
   if(h==='wallet'){openWallet();return;}
   if(h==='add'){openAdd(null);return;}
+  if(h==='lost'){openLost();return;}
   if(h==='saved'){openSaved();return;}
   show('bsHome');
 }
@@ -1418,7 +1437,7 @@ function renderPhotos(){
   });
 }
 function resetAddForm(){
-  state.editing=null;state.coords=null;state.main=null;state.images=[];state.catSel='';state.exOk=false;state.exMode='any';state.exFor='';setExch();
+  state.editing=null;state.coords=null;state.main=null;state.images=[];state.catSel='';state.lostType='';var lb=$('bsLostType');if(lb)lb.style.display='none';state.exOk=false;state.exMode='any';state.exFor='';setExch();
   $('bsTitle').value='';$('bsPrice').value='';$('bsDesc').value='';$('bsPhone').value='';$('bsAddr').value='';
   $('bsCatBtn').textContent='برجاء تحديد القسم';
   renderPhotos();
@@ -1573,7 +1592,7 @@ function wireForm(){
     var btn=$('bsPublish');
     btn.disabled=true;btn.textContent='جاري النشر...';
     try{
-      var row={kind:'sell',section:state.catSel,title:t,price:Number(p),
+      var row={kind:'sell',section:state.catSel,subtype:(state.catSel==='مفقودات'?(state.lostType||'مفقود'):null),title:t,price:Number(p),
         contact_phone:$('bsPhone').value.trim(),address:$('bsAddr').value.trim(),description:$('bsDesc').value.trim(),
         images:[state.main].concat(state.images),
         lat:(state.coords?state.coords.lat:null),lng:(state.coords?state.coords.lng:null)};
