@@ -2245,8 +2245,14 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
       cov.appendChild(b3);
     }
   }
+  function hashRoute(){
+    var h=(location.hash||'').replace(/^#/,'');
+    if(h==='mine'){var a=document.getElementById('bsNavMine');if(a)a.click();}
+    else if(h==='profile'){var b=document.getElementById('bsMe');if(b)b.click();}
+  }
   function start(){
-    buildMenu(); scan();
+    buildMenu(); scan(); hashRoute();
+    window.addEventListener('hashchange',function(){setTimeout(hashRoute,200);});
     var bs=document.getElementById('spBS'); if(!bs||bs.dataset.obs) return; bs.dataset.obs='1';
     var t=0;
     new MutationObserver(function(){ if(t) return; t=setTimeout(function(){t=0;scan();},180); })
@@ -2255,7 +2261,6 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start); else start();
 })();
 </script>
-
 <style id="spFixAll">
 #spBS .top{position:sticky !important;top:0 !important;z-index:60 !important}
 #spBS .ep-head{position:sticky !important;top:0 !important;z-index:60 !important}
