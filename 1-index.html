@@ -334,6 +334,10 @@
 #spBS .selbtn{width:100%;border:1px solid #e7e9ea;border-radius:12px;padding:16px;font-family:inherit;font-size:15px;background:#fff;text-align:right;color:#9aa3a7;cursor:pointer}
 #spBS .publish{width:100%;border:0;border-radius:12px;background:var(--brand);color:#fff;font-family:inherit;font-size:17px;font-weight:800;padding:18px;margin-top:24px;cursor:pointer}
 #spBS .publish:disabled{opacity:.65}
+#spBS .ownacts{display:flex;gap:10px;margin:14px 0 6px}
+#spBS .ownacts .btn{flex:1;border:0;border-radius:14px;padding:14px 10px;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer}
+#spBS .ownacts .btn.primary{background:var(--brand);color:#fff}
+#spBS .ownacts .btn.ghost{background:#f4f5f8;color:#33415c}
 #spBS .sheetwrap{position:fixed;inset:0;background:rgba(0,0,0,.42);display:none;z-index:60}
 #spBS .sheetwrap.on{display:block}
 #spBS .sheet{position:absolute;bottom:0;right:0;left:0;background:#fff;border-radius:22px 22px 0 0;max-height:80vh;overflow:auto;padding:14px 16px 26px}
@@ -871,6 +875,8 @@ async function openProduct(id){
   }
   if(!it){showMissing();return;}
   state.cur=it;
+  var isMine=!!(state.user&&it.owner_id&&it.owner_id===state.user.id);
+  var ownerActs=isMine?('<div class="ownacts"><button class="btn primary" id="bsOwnEdit">تعديل الإعلان</button><button class="btn ghost" id="bsOwnDel">حذف</button></div>'):'';
   var raw=(it.contact_phone||it.whatsapp||'').replace(/[^\d]/g,'');
   var wa=raw?(raw.indexOf('00')===0?raw.slice(2):(raw.charAt(0)==='0'?'20'+raw.slice(1):(raw.length===10&&raw.charAt(0)==='1'?'20'+raw:raw))):'';
   var imgs=(it.images&&it.images.length)?it.images:[];
@@ -890,10 +896,15 @@ async function openProduct(id){
    '<div class="infobox"><span class="ic">'+svg('pin',18)+'</span><div><div class="l">عدد المشاهدات</div><div class="v">'+(it.views||0)+'</div></div></div>'+
    '<div class="infobox" id="bsCallBox" style="display:none"><span class="ic">'+svg('phone',18)+'</span><div><div class="l">رقم الموبايل</div><div class="v" id="bsCallNum"></div></div></div>'+
    '</div>'+
+   ownerActs+
    '<div class="warow" id="bsWaBtn" style="display:none"><span class="ic">'+svgWa(18)+'</span><span class="t">واتساب</span></div>'+
    map+
    '</div>'+
    '<div id="bsComments" style="display:none"></div></div>';
+  if(isMine){
+    if($('bsOwnEdit'))$('bsOwnEdit').onclick=function(){openAdd(it.id);};
+    if($('bsOwnDel'))$('bsOwnDel').onclick=function(){askDelete(it.id);};
+  }
   $('bsTabD').onclick=function(){$('bsTabD').classList.add('on');$('bsTabC').classList.remove('on');$('bsTabBody').style.display='block';$('bsComments').style.display='none';};
   $('bsTabC').onclick=function(){$('bsTabC').classList.add('on');$('bsTabD').classList.remove('on');$('bsTabBody').style.display='none';$('bsComments').style.display='block';loadComments(it.id);};
   var sl=$('bsSlides');
