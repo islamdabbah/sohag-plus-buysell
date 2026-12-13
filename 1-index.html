@@ -1124,8 +1124,10 @@ function renderCats(){
   });
 }
 async function ensureAuth(){
-  var s=await sb.auth.getSession();
-  state.signed=!!(s.data&&s.data.session);state.user=state.signed?s.data.session.user:null;
+  try{
+    var s=await sb.auth.getSession();
+    state.signed=!!(s.data&&s.data.session);state.user=state.signed?s.data.session.user:null;
+  }catch(e){ state.signed=false; state.user=null; }
   $('bsGate').style.display=state.signed?'none':'block';
   $('bsForm').style.display=state.signed?'block':'none';
 }
