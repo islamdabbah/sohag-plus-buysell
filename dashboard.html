@@ -1248,7 +1248,7 @@ function listingRow(x){
     '<div class="name"><input type="checkbox" class="chk" data-sel="'+x.id+'"'+checked+'>'+esc(nz(x.title,'بلا عنوان'))+pill(x.status)+
     '<span class="pill kind">'+esc(kindLabel(x))+'</span>'+promoBadge+'</div>'+
     '<div class="meta">البائع: <a class="seller" data-seller="'+esc(x.owner_id||'')+'">'+esc(sellerName(x.owner_id))+'</a> · '+esc(nz(x.section,'قسم غير محدد'))+(x.subtype?' / '+esc(x.subtype):'')+' · '+esc(nz(x.address,'عنوان غير محدد'))+' · '+esc(nz(x.contact_phone||x.whatsapp,'بلا رقم'))+'</div>'+
-    '<div class="meta">'+esc((x.description||'').slice(0,160)||'لا يوجد وصف')+'</div>'+
+    '<div class="meta">'+esc((x.description||'').slice(0,160)||'لا يوجد وصف')+'</div>'+((x.facebook_url||x.tiktok_url||x.instagram_url||x.video_url)?'<div class="meta">'+[['facebook_url','فيسبوك'],['tiktok_url','تيك توك'],['instagram_url','إنستجرام'],['video_url','فيديو']].map(function(p){return x[p[0]]?'<a href="'+esc(x[p[0]])+'" target="_blank" rel="noopener">'+p[1]+'</a>':'';}).filter(Boolean).join(' · ')+'</div>':'')+
     '<div class="meta">السعر: '+esc(x.price==null||x.price===''?'غير محدد':fmtNum(x.price)+' ج')+' · أُضيف: '+esc(fmtDate(x.created_at))+' · مشاهدات: '+esc(fmtNum(x.views))+'</div>'+
     '<div class="acts">'+acts+'</div></div></div>';
 }
