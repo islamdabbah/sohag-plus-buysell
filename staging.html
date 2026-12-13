@@ -2636,6 +2636,7 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
   }
   function openAt(step){ st.step=step; paint(); }
   window.spAuthOpen=openAt;
+  if(/[?&]spasim=1/.test(location.search)){ setTimeout(function(){ try{ window.spaSim('','',''); }catch(e){} }, 1500); }
   window.spaSim=function(n,p,pic){ st.name=n||''; st.phone=p||''; st.pic=pic||''; st.step='profile'; paint(); };
   async function gate(){
     var s=await sb.auth.getSession();
