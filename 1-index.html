@@ -632,6 +632,11 @@
     <label class="lbl">العنوان على الخريطة</label>
     <div class="geo" id="bsGeo"><button class="gbtn" id="bsGeoBtn"><span class="i" data-ic="gps" data-sz="16"></span><span id="bsGeoLabel">استخدم موقعي</span></button><span class="gtext" id="bsGeoText"></span><button class="gbtn" id="bsGeoClear" style="display:none">امسح</button></div>
     <div class="mapbox" id="bsMapBox"><div class="maddr" id="bsMapAddr">اكتب العنوان الأول عشان يظهر هنا</div><a class="mbtn" id="bsMapLink" href="#" target="_blank" rel="noopener" style="display:none">افتح في خرائط جوجل</a></div>
+    <label class="lbl">روابط التواصل (اختياري)</label>
+    <input class="inp" id="bsFb" placeholder="رابط صفحة فيسبوك">
+    <input class="inp" id="bsTikTok" placeholder="رابط تيك توك">
+    <input class="inp" id="bsInsta" placeholder="رابط إنستجرام">
+    <input class="inp" id="bsVideo" placeholder="رابط فيديو (يوتيوب أو غيره)">
     <div class="okbox" id="bsOk"></div>
     <div class="erbox" id="bsErr"></div>
   </div>
@@ -1735,7 +1740,7 @@ function renderPhotos(){
 }
 function resetAddForm(){
   state.editing=null;state.coords=null;state.main=null;state.images=[];state.catSel='';state.lostType='';var lb=$('bsLostType');if(lb)lb.style.display='none';state.exOk=false;state.exMode='any';state.exFor='';setExch();
-  $('bsTitle').value='';$('bsPrice').value='';$('bsDesc').value='';$('bsPhone').value='';$('bsAddr').value='';
+  $('bsTitle').value='';$('bsPrice').value='';$('bsDesc').value='';$('bsPhone').value='';$('bsAddr').value='';['bsFb','bsTikTok','bsInsta','bsVideo'].forEach(function(k){var e=$(k);if(e)e.value='';});
   $('bsCatBtn').textContent='برجاء تحديد القسم';
   renderPhotos();
   $('bsPublish').textContent='+ نشر الإعلان';
@@ -1759,7 +1764,7 @@ async function openAdd(id){
   $('bsTitle').value=it.title||'';
   $('bsPrice').value=it.price!=null?String(it.price):'';
   $('bsPhone').value=it.contact_phone||'';
-  $('bsAddr').value=it.address||'';
+  $('bsAddr').value=it.address||'';['bsFb','bsTikTok','bsInsta','bsVideo'].forEach(function(k,i){var e=$(k);if(e)e.value=it[['facebook_url','tiktok_url','instagram_url','video_url'][i]]||'';});
   $('bsDesc').value=it.description||'';
   state.catSel=it.section||'';
   $('bsCatBtn').textContent=it.section||'برجاء تحديد القسم';
@@ -1913,7 +1918,7 @@ function wireForm(){
     btn.disabled=true;btn.textContent='جاري النشر...';
     try{
       var row={kind:'sell',section:state.catSel,subtype:(state.catSel==='مفقودات'?(state.lostType||'مفقود'):null),title:t,price:Number(p)||null,
-        contact_phone:$('bsPhone').value.trim(),address:$('bsAddr').value.trim(),description:$('bsDesc').value.trim(),
+        contact_phone:$('bsPhone').value.trim(),address:$('bsAddr').value.trim(),description:$('bsDesc').value.trim(),facebook_url:($('bsFb')?($('bsFb').value.trim()||null):null),tiktok_url:($('bsTikTok')?($('bsTikTok').value.trim()||null):null),instagram_url:($('bsInsta')?($('bsInsta').value.trim()||null):null),video_url:($('bsVideo')?($('bsVideo').value.trim()||null):null),
         images:[state.main].concat(state.images),
         lat:(state.coords?state.coords.lat:null),lng:(state.coords?state.coords.lng:null)};
       var editing=state.editing;
