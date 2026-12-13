@@ -2553,19 +2553,20 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
       body.querySelector('#spaNext').onclick=function(){google();};
     }
     if(s==='profile'){
-      body.innerHTML='<div class="spa-wrap"><h1>\u0643\u0645\u0651\u0644 \u0628\u064a\u0627\u0646\u0627\u062a\u0643</h1><p class="sub">\u0645\u062d\u062a\u0627\u062c\u064a\u0646 \u0635\u0648\u0631\u062a\u0643 \u0648\u0627\u0633\u0645\u0643 \u0648\u0631\u0642\u0645 \u062a\u0644\u064a\u0641\u0648\u0646\u0643 \u0642\u0628\u0644 \u0645\u0627 \u062a\u0643\u0645\u0651\u0644.</p>'
-      +'<div class="spa-pic" id="spaPic">+</div><button class="spa-picb" id="spaPick">\u0627\u062e\u062a\u0627\u0631 \u0635\u0648\u0631\u062a\u0643</button>'
-      +'<input type="file" id="spaFile" accept="image/*" style="display:none">'
-      +'<label for="spaName">\u0627\u0644\u0627\u0633\u0645</label><input class="spa-in" id="spaName" type="text" placeholder="\u0627\u0633\u0645\u0643 \u0632\u064a \u0645\u0627 \u062a\u062d\u0628 \u064a\u0638\u0647\u0631">'
-      +'<label for="spaPhone">\u0631\u0642\u0645 \u0627\u0644\u062a\u0644\u064a\u0641\u0648\u0646</label><input class="spa-in" id="spaPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" style="direction:ltr;text-align:right">'
-      +'<div class="spa-msg" id="spaMsg"></div><button class="spa-pill" id="spaSave" style="max-width:400px">\u062d\u0641\u0638 \u0648\u0645\u062a\u0627\u0628\u0639\u0629</button></div>';
+      var needPic=!st.pic, needName=!st.name, needPhone=!st.phone;
+      var h='<div class="spa-wrap"><h1>\u0643\u0645\u0651\u0644 \u0628\u064a\u0627\u0646\u0627\u062a\u0643</h1><p class="spa-sub">\u0641\u0627\u0636\u0644 \u062d\u0627\u062c\u0629 \u0648\u0627\u062d\u062f\u0629 \u0628\u0633 \u0648\u062a\u062e\u0634 \u0639\u0644\u0649 \u0627\u0644\u062a\u0637\u0628\u064a\u0642</p>';
+      if(needPic){
+        h+='<div class="spa-pic" id="spaPic">+</div><button class="spa-picb" id="spaPick">\u0627\u062e\u062a\u0627\u0631 \u0635\u0648\u0631\u062a\u0643</button><input type="file" id="spaFile" accept="image/*" style="display:none">';
+      }
+      if(needName){ h+='<label for="spaName">\u0627\u0644\u0627\u0633\u0645</label><input class="spa-in" id="spaName" type="text" placeholder="\u0627\u0633\u0645\u0643 \u0632\u064a \u0645\u0627 \u062a\u062d\u0628 \u064a\u0638\u0647\u0631" style="max-width:400px">'; }
+      if(needPhone){ h+='<label for="spaPhone">\u0631\u0642\u0645 \u0627\u0644\u062a\u0644\u064a\u0641\u0648\u0646</label><input class="spa-in" id="spaPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx" style="direction:ltr;text-align:right;max-width:400px">'; }
+      h+='<div class="spa-msg" id="spaMsg"></div><button class="spa-pill" id="spaSave" style="max-width:400px">\u062d\u0641\u0638 \u0648\u0645\u062a\u0627\u0628\u0639\u0629</button></div>';
+      body.innerHTML=h;
       msg=body.querySelector('#spaMsg');
-      body.querySelector('#spaPick').onclick=function(){body.querySelector('#spaFile').click();};
-      body.querySelector('#spaFile').onchange=onFile;
+      var pick=body.querySelector('#spaPick'); if(pick){ pick.onclick=function(){body.querySelector('#spaFile').click();}; body.querySelector('#spaFile').onchange=onFile; }
+      var nm=body.querySelector('#spaName'); if(nm&&st.name) nm.value=st.name;
+      var ph=body.querySelector('#spaPhone'); if(ph&&st.phone) ph.value=st.phone;
       body.querySelector('#spaSave').onclick=saveProfile;
-      if(st.name) body.querySelector('#spaName').value=st.name;
-      if(st.phone) body.querySelector('#spaPhone').value=st.phone;
-      if(st.pic) body.querySelector('#spaPic').style.backgroundImage='url("'+st.pic+'")';
     }
     ov.classList.add('on'); try{document.documentElement.classList.add('spa-on');}catch(e){}
   }
@@ -2587,8 +2588,9 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
     rd.readAsDataURL(f);
   }
   async function saveProfile(){
-    var name=(body.querySelector('#spaName').value||'').trim();
-    var ph=(body.querySelector('#spaPhone').value||'').replace(/[^0-9]/g,'');
+    var nameEl=body.querySelector('#spaName'), phEl=body.querySelector('#spaPhone');
+    var name=(nameEl?(nameEl.value||'').trim():(st.name||''));
+    var ph=(phEl?(phEl.value||'').replace(/[^0-9]/g,''):(st.phone||'').replace(/[^0-9]/g,''));
     if(name.length<2){ say('\u0627\u0643\u062a\u0628 \u0627\u0633\u0645\u0643'); return; }
     if(!/^01[0125][0-9]{8}$/.test(ph)){ say('\u0631\u0642\u0645 \u0627\u0644\u062a\u0644\u064a\u0641\u0648\u0646 \u0644\u0627\u0632\u0645 \u064a\u0628\u062f\u0623 \u0628\u0640 010 \u0623\u0648 011 \u0623\u0648 012 \u0623\u0648 015 \u0648\u064a\u0643\u0648\u0646 11 \u0631\u0642\u0645'); return; }
     if(!st.pic){ say('\u0644\u0627\u0632\u0645 \u062a\u062d\u0637 \u0635\u0648\u0631\u062a\u0643'); return; }
@@ -2615,6 +2617,7 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
   }
   function openAt(step){ st.step=step; paint(); }
   window.spAuthOpen=openAt;
+  window.spaSim=function(n,p,pic){ st.name=n||''; st.phone=p||''; st.pic=pic||''; st.step='profile'; paint(); };
   async function gate(){
     var s=await sb.auth.getSession();
     var sess=s.data&&s.data.session;
