@@ -1227,6 +1227,11 @@ function filtered(){
   });
 }
 
+function kindLabel(x){
+  var sec=(x.section||'').trim();
+  if(sec==='مفقودات') return (x.subtype||'مفقود');
+  return sec||KIND[x.kind]||x.kind||'';
+}
 function listingRow(x){
   var img=(x.images&&x.images.length)?'<img class="thumb" src="'+esc(x.images[0])+'" alt="">':'<div class="thumb"></div>';
   var promoBadge=x.promotion_status==='pending'?'<span class="pill promo">طلب ترويج</span>':(x.promotion_status==='approved'?'<span class="pill published">مروَّج</span>':'');
@@ -1241,7 +1246,7 @@ function listingRow(x){
   var acts=actsIc(ai);
   return '<div class="row">'+img+'<div class="grow">'+
     '<div class="name"><input type="checkbox" class="chk" data-sel="'+x.id+'"'+checked+'>'+esc(nz(x.title,'بلا عنوان'))+pill(x.status)+
-    '<span class="pill kind">'+esc(KIND[x.kind]||x.kind||'')+'</span>'+promoBadge+'</div>'+
+    '<span class="pill kind">'+esc(kindLabel(x))+'</span>'+promoBadge+'</div>'+
     '<div class="meta">البائع: <a class="seller" data-seller="'+esc(x.owner_id||'')+'">'+esc(sellerName(x.owner_id))+'</a> · '+esc(nz(x.section,'قسم غير محدد'))+(x.subtype?' / '+esc(x.subtype):'')+' · '+esc(nz(x.address,'عنوان غير محدد'))+' · '+esc(nz(x.contact_phone||x.whatsapp,'بلا رقم'))+'</div>'+
     '<div class="meta">'+esc((x.description||'').slice(0,160)||'لا يوجد وصف')+'</div>'+
     '<div class="meta">السعر: '+esc(x.price==null||x.price===''?'غير محدد':fmtNum(x.price)+' ج')+' · أُضيف: '+esc(fmtDate(x.created_at))+' · مشاهدات: '+esc(fmtNum(x.views))+'</div>'+

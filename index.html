@@ -121,6 +121,14 @@
 #spBS .mrow{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid #eceef0;border-radius:14px;background:#fff}
 #spBS .mrow .lthumb{width:72px;height:72px;flex:0 0 72px}
 #spBS .mrow .mt{font-size:15px;font-weight:800;line-height:1.4}
+#spBS .pickgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-bottom:4px}
+#spBS .pickbtn{padding:16px 10px;border:1px solid #eceef0;border-radius:14px;background:#fff;font-family:inherit;font-size:15px;font-weight:800;color:#22323f;cursor:pointer;text-align:center}
+#spBS .pickbtn:active{background:#f2f6f5}
+#spBS.dark .pickbtn{background:#16232f;border-color:#22303f;color:#eaf1f7}
+#spBS .msechead{display:flex;align-items:center;gap:8px;padding:16px var(--pad) 2px;font-size:13.5px;font-weight:800;color:#3b5566}
+#spBS .msechead .mseccnt{background:#eef2f1;color:#5b6669;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:800}
+#spBS .mstat.sec{background:#eef2f6;color:#3b5566}
+#spBS .mmeta{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 #spBS .mrow .macts{display:flex;align-items:center;gap:4px;margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
 #spBS .mbtn2{border:0;background:transparent;color:var(--brand);border-radius:8px;padding:7px 11px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit}
 #spBS .mbtn2:active{background:var(--brand-soft)}
@@ -170,6 +178,8 @@
 #spBS .txrow .txv.down{color:#a12622}
 #spBS .payrow{display:flex;align-items:center;gap:12px;padding:15px 2px;border-bottom:1px solid #f1f3f4;font-size:15px;font-weight:700}
 #spBS .payrow .payic{width:38px;height:38px;border-radius:50%;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:13px;font-weight:800}
+#spBS .seller .scov{flex:0 0 100%;height:66px;border-radius:12px;background:#eef2f1 center/cover no-repeat;margin-bottom:10px}
+#spBS .seller{flex-wrap:wrap}
 #spBS .pcard{border-radius:18px;padding:16px;margin:0 0 14px;border:1px solid #eceef0;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.05)}
 #spBS .pcard.vf{background:linear-gradient(180deg,#fff4f4,#fff 62%);border-color:#f6d7d7}
 #spBS .pcard.ip{background:linear-gradient(180deg,#f5f0ff,#fff 62%);border-color:#e2d6f8}
@@ -1266,9 +1276,10 @@ async function fillSeller(it){
   var r=await sb.from('public_sellers').select('*').eq('id',it.owner_id).limit(1);
   var p=(r.data||[])[0];
   if(!p)return;
+  var cov=p.cover_url?'<div class="scov" style="background-image:url('+esc(p.cover_url)+')"></div>':'';
   var av=p.photo_url?avImg(p.photo_url,(p.name||'?').trim().charAt(0)):'<div class="sav">'+esc((p.name||'?').trim().charAt(0))+'</div>';
   var ph=phoneParts(it.contact_phone)||phoneParts(p.phone);
-  box.innerHTML=av+'<div class="sinfo"><div class="sn">'+esc(p.name||'مستخدم')+'</div>'+(p.bio?'<div class="sbio">'+esc(p.bio)+'</div>':'')+'<div class="sp">'+(ph?ph.local:'')+'</div></div><span class="chev">'+svg('chev',20)+'</span>';
+  box.innerHTML=cov+av+'<div class="sinfo"><div class="sn">'+esc(p.name||'مستخدم')+'</div>'+(p.bio?'<div class="sbio">'+esc(p.bio)+'</div>':'')+'<div class="sp">'+(ph?ph.local:'')+'</div></div><span class="chev">'+svg('chev',20)+'</span>';
   box.onclick=function(){openSeller(it.owner_id);};
   wireAv(box);
   applyPhone(it,it.contact_phone||p.phone);
@@ -1541,6 +1552,53 @@ function statusChip(st){
   if(st==='rejected'||st==='archived')return '<span class="mstat rej">مرفوض</span>';
   return '<span class="mstat">'+esc(st||'')+'</span>';
 }
+var ADD_KINDS=[{l:'خدمة',sec:'خدمات'},{l:'بيع وشراء',sec:''},{l:'مفقودات',sec:'مفقودات'}];
+function startAddWith(sec){
+  show('bsAdd');
+  ensureAuth().then(function(){
+    var g=$('bsGate'),f=$('bsForm');
+    if(g&&f){g.style.display=state.signed?'none':'block';f.style.display=state.signed?'block':'none';}
+    if(!state.signed)return;
+    if(state.editing)return;
+    var lb=$('bsLostType');
+    if(sec==='مفقودات'){
+      state.catSel='مفقودات';
+      var cb=$('bsCatBtn'); if(cb)cb.textContent='مفقودات';
+      if(lb)lb.style.display='block';
+      state.lostType=state.lostType||'مفقود';
+    }else if(sec){
+      state.catSel=sec;
+      var cb2=$('bsCatBtn'); if(cb2)cb2.textContent=sec;
+      if(lb)lb.style.display='none';
+    }else{
+      state.catSel='';
+      var cb3=$('bsCatBtn'); if(cb3)cb3.textContent='برجاء تحديد القسم';
+      if(lb)lb.style.display='none';
+    }
+  }).catch(function(e){showErr('مشكلة في تسجيل الدخول: '+(e&&e.message||e));});
+}
+function openAddChooser(){
+  var w=$('bsAddPick');
+  if(!w){
+    w=document.createElement('div');
+    w.className='sheetwrap'; w.id='bsAddPick';
+    w.innerHTML='<div class="sheet"><button class="sclose" id="bsAddPickX" aria-label="إغلاق">&#10005;</button>'+
+      '<h3>هتنشر إيه؟</h3><div class="pickgrid" id="bsAddPickList"></div></div>';
+    (document.getElementById('spBS')||document.body).appendChild(w);
+    $('bsAddPickX').onclick=function(){w.classList.remove('on');};
+    w.onclick=function(e){if(e.target===w)w.classList.remove('on');};
+  }
+  $('bsAddPickList').innerHTML=ADD_KINDS.map(function(x,i){return '<button class="pickbtn" data-i="'+i+'">'+x.l+'</button>';}).join('');
+  Array.prototype.forEach.call($('bsAddPickList').querySelectorAll('.pickbtn'),function(b){
+    b.onclick=function(){var k=ADD_KINDS[Number(b.getAttribute('data-i'))]||{};w.classList.remove('on');startAddWith(k.sec||'');};
+  });
+  w.classList.add('on');
+}
+function secLabel(x){
+  var sec=(x.section||'').trim();
+  if(sec==='مفقودات') return (x.subtype||'مفقود');
+  return sec||'بدون قسم';
+}
 async function openMine(){
   show('bsMine');
   var box=$('bsMineBody');
@@ -1560,13 +1618,27 @@ async function openMine(){
     if(!dn.error)delRows=dn.data||[];
   }catch(e){}
   if(!rows.length&&!delRows.length){box.innerHTML='<div class="empty"><span class="ei">'+svg('box',34)+'</span><div>مفيش إعلانات ليك لسه</div><button class="emptycta" id="bsMineAdd">+ أضف إعلانك</button></div>';
-    $('bsMineAdd').onclick=function(){openAdd(null);};return;}
-  box.innerHTML='<div class="slist">'+rows.map(function(x){
-    var img=(x.images&&x.images[0])||'';
-    return '<div class="mrow"><div class="lthumb">'+(img?'<img src="'+esc(img)+'" alt="">':'')+'</div>'+
-      '<div class="lbody"><div class="mt">'+esc(x.title||'')+'</div><div>'+statusChip(x.status)+'</div>'+
-      '<div class="macts"><button class="mbtn2" data-edit="'+x.id+'">تعديل</button><button class="mbtn2 del" data-del="'+x.id+'">حذف</button></div></div></div>';
-  }).join('')+delRows.map(function(d){
+    $('bsMineAdd').onclick=function(){openAddChooser();};return;}
+    var groups={},gorder=[];
+  rows.forEach(function(x){var k=(x.section||'').trim()||'بدون قسم'; if(!groups[k]){groups[k]=[];gorder.push(k);} groups[k].push(x);});
+  gorder.sort(function(a,b){
+    var ia=CATS.indexOf(a), ib=CATS.indexOf(b);
+    if(ia<0)ia=999; if(ib<0)ib=999;
+    if(ia!==ib)return ia-ib;
+    return a.localeCompare(b,'ar');
+  });
+  var ghtml='';
+  gorder.forEach(function(k){
+    ghtml+='<div class="msechead"><span class="msecname">'+esc(k)+'</span><span class="mseccnt">'+esc(String(groups[k].length))+'</span></div>'+
+      '<div class="slist">'+groups[k].map(function(x){
+        var img=(x.images&&x.images[0])||'';
+        return '<div class="mrow"><div class="lthumb">'+(img?'<img src="'+esc(img)+'" alt="">':'')+'</div>'+
+          '<div class="lbody"><div class="mt">'+esc(x.title||'')+'</div>'+
+          '<div class="mmeta"><span class="mstat sec">'+esc(secLabel(x))+'</span> '+statusChip(x.status)+'</div>'+
+          '<div class="macts"><button class="mbtn2" data-edit="'+x.id+'">تعديل</button><button class="mbtn2 del" data-del="'+x.id+'">حذف</button></div></div></div>';
+      }).join('')+'</div>';
+  });
+  box.innerHTML=ghtml+'<div class="slist">'+delRows.map(function(d){
     return '<div class="mrow del"><div class="lthumb deli">'+svg('box',22)+'</div>'+
       '<div class="lbody"><div class="mt">'+esc(d.title||'تم حذف إعلانك')+'</div>'+
       (d.body?'<div class="delnote">'+esc(d.body)+'</div>':'')+
@@ -1866,11 +1938,13 @@ function wireForm(){
           }
         }catch(e){}
       }
+      var autoPub=(row.section==='مفقودات');
+      if(autoPub&&!editing){row.published_at=new Date().toISOString();}
       var r=editing?await sb.from('listings').update(row).eq('id',editing)
-                   :await sb.from('listings').insert(Object.assign({owner_id:state.user.id,status:'pending'},row)).select('id');
+                   :await sb.from('listings').insert(Object.assign({owner_id:state.user.id,status:(autoPub?'published':'pending')},row)).select('id');
       if(r.error){showErr((editing?'التعديل محصلش: ':'الإعلان منتشرش: ')+r.error.message+' ('+(r.error.code||'')+')');return;}
       if(editing){showOk('تم حفظ التعديلات على إعلانك.');state.editing=null;$('bsPublish').textContent='+ نشر الإعلان';$('bsAddTitle').textContent='إضافة إعلان';}
-      else{showOk('تم إرسال إعلانك وبانتظار الموافقة. هتلاقيه في لوحة التحكم.');resetAddForm();var _nid=(r.data&&r.data[0]&&r.data[0].id)||null;if(_nid)setTimeout(function(){openPromo(_nid);},700);}
+      else{showOk(autoPub?'تم نشر إعلانك ونزل على الموقع على طول.':'تم إرسال إعلانك وبانتظار الموافقة. هتلاقيه في لوحة التحكم.');resetAddForm();var _nid=(r.data&&r.data[0]&&r.data[0].id)||null;if(_nid)setTimeout(function(){openPromo(_nid);},700);}
     }catch(err){
       showErr('حصل خطأ والإعلان منتشرش: '+(err&&err.message||err));
     }finally{
@@ -1919,7 +1993,7 @@ function wireForm(){
 $('bsSignIn').onclick=async function(){
     await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});
   };
-  ['bsAddBtn','bsAddTop'].forEach(function(id){var el=$(id);if(el)el.onclick=function(){show('bsAdd');ensureAuth().then(function(){var g=$('bsGate'),f=$('bsForm');if(g&&f){g.style.display=state.signed?'none':'block';f.style.display=state.signed?'block':'none';}}).catch(function(e){showErr('مشكلة في تسجيل الدخول: '+(e&&e.message||e));});};});
+  ['bsAddBtn','bsAddTop'].forEach(function(id){var el=$(id);if(el)el.onclick=function(){openAddChooser();};});
   
   $('bsNotifX').onclick=function(){$('bsNotif').classList.remove('on');};
   $('bsSheetX').onclick=function(){$('bsSheet').classList.remove('on');};
