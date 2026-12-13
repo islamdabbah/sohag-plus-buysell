@@ -1577,9 +1577,7 @@ function startAddWith(sec){
     }
   }).catch(function(e){showErr('مشكلة في تسجيل الدخول: '+(e&&e.message||e));});
 }
-async function openAddChooser(){
-  await ensureAuth();
-  if(!state.signed){ if(window.spAuthOpen) window.spAuthOpen('entry'); return; }
+function openAddChooser(){
   var w=$('bsAddPick');
   if(!w){
     w=document.createElement('div');
@@ -1602,10 +1600,13 @@ function secLabel(x){
   return sec||'بدون قسم';
 }
 async function openMine(){
-  await ensureAuth();
-  if(!state.signed){ if(window.spAuthOpen) window.spAuthOpen('entry'); return; }
   show('bsMine');
   var box=$('bsMineBody');
+  if(!state.signed){
+    box.innerHTML='<div class="gate"><p>سجل دخولك عشان تشوف إعلاناتك</p><button id="bsMineSignIn">تسجيل الدخول بجوجل</button></div>';
+    $('bsMineSignIn').onclick=function(){sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});};
+    return;
+  }
   box.innerHTML='<div class="load">...</div>';
   var r=await sb.from('listings').select('*').eq('owner_id',state.user.id).order('created_at',{ascending:false});
   if(r.error){box.innerHTML='<div class="empty">'+esc(r.error.message)+'</div>';return;}
