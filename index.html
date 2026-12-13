@@ -2516,7 +2516,7 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
   +'#spaOv .spa-uph{font-size:11.5px;color:rgba(255,255,255,.55);margin-top:6px}'
   +'#spaOv .spa-cover{width:100%;height:96px;border-radius:18px;border:1.5px dashed rgba(245,166,35,.65);background:rgba(255,255,255,.06) center/cover no-repeat;display:flex;align-items:center;justify-content:center;color:#F5A623;font-size:13px;font-weight:800;margin-bottom:10px}'
   +'#spaOv label{display:block;font-size:12px;font-weight:700;color:rgba(255,255,255,.75);margin:0 0 6px;text-align:right;width:100%;max-width:400px}';
-  var st={step:'entry',role:'',name:'',phone:'',pic:'',blob:null,cover:'',coverBlob:null};
+  var st={step:'entry',role:'',name:'',phone:'',pic:'',blob:null,cover:'',coverBlob:null,mode:''};
   var ov,body,msg;
   function build(){
     if(ov) return;
@@ -2548,7 +2548,7 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
       msg=body.querySelector('#spaMsg');
       body.querySelector('#spaG').onclick=function(){google();};
       body.querySelector('#spaGuest').onclick=function(){try{localStorage.setItem('sp_guest','1');}catch(e){} ov.classList.remove('on'); try{document.documentElement.classList.remove('spa-on');}catch(e){}};
-      body.querySelector('#spaNew').onclick=function(){st.step='role';paint();};
+      body.querySelector('#spaNew').onclick=function(){st.mode='register';st.step='role';paint();};
       body.querySelector('#spaLogin').onclick=async function(){
         var e=(body.querySelector('#spaEmail').value||'').trim(), p=body.querySelector('#spaPass').value||'';
         if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){ say('\u0627\u0643\u062a\u0628 \u0628\u0631\u064a\u062f \u0635\u062d'); return; }
@@ -2568,9 +2568,37 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
       msg=body.querySelector('#spaMsg');
       var btns=body.querySelectorAll('.spa-role button');
       Array.prototype.forEach.call(btns,function(b){
-        b.onclick=function(){ st.role=b.getAttribute('data-r'); Array.prototype.forEach.call(btns,function(x){x.classList.toggle('on',x===b);}); try{localStorage.setItem('sp_role',st.role);}catch(e){} setTimeout(function(){ if(st.phone&&st.pic){ try{location.reload();}catch(e){} } else { st.step='profile'; paint(); } },200); };
+        b.onclick=function(){ st.role=b.getAttribute('data-r'); Array.prototype.forEach.call(btns,function(x){x.classList.toggle('on',x===b);}); try{localStorage.setItem('sp_role',st.role);}catch(e){} setTimeout(function(){ if(st.mode==='register'){ st.step='register'; paint(); } else if(st.phone&&st.pic){ try{location.reload();}catch(e){} } else { st.step='profile'; paint(); } },200); };
       });
       body.querySelector('#spaB').onclick=function(){st.step='entry';paint();};
+    }
+    if(s==='register'){
+      var ICON_P='<svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></svg>';
+      var ICON_M='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>';
+      var ICON_L='<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17 9V7a5 5 0 0 0-10 0v2H5v12h14V9Zm-8-2a3 3 0 0 1 6 0v2H9Z"/></svg>';
+      var ICON_T='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.4 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg>';
+      body.innerHTML='<div class="spa-wrap"><button class="spa-back" id="spaB">\u2039</button>'
+      +'<h1>\u0627\u0639\u0645\u0644 \u062d\u0633\u0627\u0628\u0643</h1><p class="spa-sub">\u0627\u0645\u0644\u0627 \u0628\u064a\u0627\u0646\u0627\u062a\u0643 \u0648\u0627\u0628\u062f\u0623 \u0645\u0646 \u0627\u0644\u0623\u0648\u0644</p>'
+      +'<div class="spa-card">'
+      +'<div class="spa-up"><div class="spa-pic" id="spaPic" role="button" tabindex="0">+</div><div class="spa-uph">\u0635\u0648\u0631\u0629 \u0634\u062e\u0635\u064a\u0629 \u0648\u0627\u0636\u062d\u0629</div></div>'
+      +'<input type="file" id="spaFile" accept="image/*" style="display:none">'
+      +'<div class="spa-cover" id="spaCover" role="button" tabindex="0">\u0635\u0648\u0631\u0629 \u0627\u0644\u063a\u0644\u0627\u0641</div>'
+      +'<input type="file" id="spaCoverFile" accept="image/*" style="display:none">'
+      +'<div class="spa-field"><input id="spaName" type="text" placeholder="\u0627\u0644\u0627\u0633\u0645" autocomplete="name"><span class="spa-ic">'+ICON_P+'</span></div>'
+      +'<div class="spa-field"><input id="spaRegEmail" type="email" placeholder="\u0627\u0644\u0627\u064a\u0645\u064a\u0644" autocomplete="email"><span class="spa-ic">'+ICON_M+'</span></div>'
+      +'<div class="spa-field"><input id="spaRegPass" type="password" placeholder="\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631" autocomplete="new-password"><span class="spa-ic">'+ICON_L+'</span><button class="spa-eye" id="spaEye2" type="button"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg></button></div>'
+      +'<div class="spa-field"><input id="spaPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx"><span class="spa-ic">'+ICON_T+'</span></div>'
+      +'<div class="spa-msg" id="spaMsg"></div>'
+      +'<button class="spa-pill" id="spaRegGo">\u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u062d\u0633\u0627\u0628</button>'
+      +'</div></div>';
+      msg=body.querySelector('#spaMsg');
+      var pk=body.querySelector('#spaPic'); if(pk){ pk.onclick=function(){body.querySelector('#spaFile').click();}; }
+      var cv=body.querySelector('#spaCover'); if(cv){ cv.onclick=function(){body.querySelector('#spaCoverFile').click();}; }
+      var f1=body.querySelector('#spaFile'); if(f1){ f1.onchange=function(){onFile('photo');}; }
+      var f2=body.querySelector('#spaCoverFile'); if(f2){ f2.onchange=function(){onFile('cover');}; }
+      var e2=body.querySelector('#spaEye2'); if(e2){ e2.onclick=function(){ var pi=body.querySelector('#spaRegPass'); if(pi) pi.type = pi.type==='password' ? 'text' : 'password'; }; }
+      body.querySelector('#spaB').onclick=function(){st.step='role';paint();};
+      body.querySelector('#spaRegGo').onclick=registerUser;
     }
     if(s==='profile'){
       var h='<div class="spa-wrap"><h1>\u0628\u0627\u0642\u064a \u062d\u0627\u062c\u062a\u064a\u0646</h1><p class="spa-sub">\u0641\u0627\u0636\u0644 \u0631\u0642\u0645\u0643 \u0648\u0635\u0648\u0631\u062a\u0643 \u0648\u062a\u062f\u062e\u0644 \u0627\u0644\u062a\u0637\u0628\u064a\u0642</p>'
@@ -2612,6 +2640,36 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
       im.src=rd.result;
     };
     rd.readAsDataURL(f);
+  }
+  async function registerUser(){
+    var nm=(body.querySelector('#spaName').value||'').trim();
+    var em=(body.querySelector('#spaRegEmail').value||'').trim();
+    var pw=body.querySelector('#spaRegPass').value||'';
+    var ph=(body.querySelector('#spaPhone').value||'').replace(/[^0-9]/g,'');
+    if(nm.length<3){ say('\u0627\u0643\u062a\u0628 \u0627\u0633\u0645\u0643'); return; }
+    if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em)){ say('\u0627\u0643\u062a\u0628 \u0628\u0631\u064a\u062f \u0635\u062d'); return; }
+    if(pw.length<6){ say('\u0643\u0644\u0645\u0629 \u0627\u0644\u0633\u0631 \u0644\u0627\u0632\u0645 6 \u062d\u0631\u0648\u0641 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644'); return; }
+    if(!/^01[0125][0-9]{8}$/.test(ph)){ say('\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0644\u0627\u0632\u0645 11 \u0631\u0642\u0645'); return; }
+    if(!st.pic){ say('\u0644\u0627\u0632\u0645 \u062a\u062d\u0637 \u0635\u0648\u0631\u062a\u0643'); return; }
+    var btn=body.querySelector('#spaRegGo'); btn.disabled=true; btn.textContent='...';
+    try{
+      var role=st.role; try{ role=localStorage.getItem('sp_role')||role; }catch(e){}
+      var r=await sb.auth.signUp({email:em,password:pw,options:{data:{full_name:nm,role:role}}});
+      if(r.error) throw r.error;
+      var sess=r.data&&r.data.session;
+      if(!sess){ say('\u0627\u062a\u0623\u0643\u062f \u0645\u0646 \u0627\u0644\u0627\u064a\u0645\u064a\u0644 \u0628\u062a\u0627\u0639\u0643 \u0648\u0628\u0639\u062f\u064a\u0646 \u062f\u062e\u0648\u0644',true); btn.disabled=false; btn.textContent='\u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u062d\u0633\u0627\u0628'; return; }
+      var uid=sess.user.id;
+      var pic=st.pic;
+      if(st.blob){ var p1=uid+'/avatar-'+Date.now()+'.jpg'; var u1=await sb.storage.from('ad-images').upload(p1,st.blob,{cacheControl:'3600',upsert:false,contentType:'image/jpeg'}); if(u1.error) throw u1.error; pic=sb.storage.from('ad-images').getPublicUrl(p1).data.publicUrl; }
+      var cov=st.cover;
+      if(st.coverBlob){ var p2=uid+'/cover-'+Date.now()+'.jpg'; var u2=await sb.storage.from('ad-images').upload(p2,st.coverBlob,{cacheControl:'3600',upsert:false,contentType:'image/jpeg'}); if(u2.error) throw u2.error; cov=sb.storage.from('ad-images').getPublicUrl(p2).data.publicUrl; }
+      var row={id:uid,email:em,name:nm,phone:ph,photo_url:pic};
+      if(cov) row.cover_url=cov;
+      var ins=await sb.from('profiles').upsert(row,{onConflict:'id'}).select();
+      if(ins.error) throw ins.error;
+      try{sessionStorage.setItem('sp_fresh','1');}catch(e){}
+      location.reload();
+    }catch(e){ say('error: '+(e&&e.message?e.message:'unknown')); btn.disabled=false; btn.textContent='\u0625\u0646\u0634\u0627\u0621 \u0627\u0644\u062d\u0633\u0627\u0628'; }
   }
   async function saveProfile(){
     var phEl=body.querySelector('#spaPhone');
