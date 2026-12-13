@@ -2547,7 +2547,7 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
       if(eye) eye.onclick=function(){ var pi=body.querySelector('#spaPass'); if(!pi) return; pi.type = pi.type==='password' ? 'text' : 'password'; };
       msg=body.querySelector('#spaMsg');
       body.querySelector('#spaG').onclick=function(){google();};
-      body.querySelector('#spaGuest').onclick=function(){try{localStorage.setItem('sp_guest','1');}catch(e){} ov.classList.remove('on'); try{document.documentElement.classList.remove('spa-on');}catch(e){}};
+      body.querySelector('#spaGuest').onclick=function(){ ov.classList.remove('on'); try{document.documentElement.classList.remove('spa-on');document.documentElement.classList.remove('spa-lock');}catch(e){} };
       body.querySelector('#spaNew').onclick=function(){st.mode='register';st.step='role';paint();};
       body.querySelector('#spaLogin').onclick=async function(){
         var e=(body.querySelector('#spaEmail').value||'').trim(), p=body.querySelector('#spaPass').value||'';
@@ -2706,7 +2706,7 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
     var s=await sb.auth.getSession();
     var sess=s.data&&s.data.session;
     var fresh=false; try{ fresh=sessionStorage.getItem('sp_fresh')==='1'; }catch(e){}
-    if(!sess){ var g=null; try{g=localStorage.getItem('sp_guest');}catch(e){} if(!g) openAt('entry'); return; }
+    if(!sess){ openAt('entry'); return; }
     if(!fresh){ openAt('entry'); return; }
     var u=sess.user, md=u.user_metadata||{};
     var role=md.role||null; try{ role=role||localStorage.getItem('sp_role'); }catch(e){}
