@@ -2853,7 +2853,7 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
   var DASH='https://sohag-plus.blogspot.com/p/blog-page_216.html';
   function click(id){ var e=document.getElementById(id); if(e){ e.click(); return true; } return false; }
   function closeMenu(){ var ov=document.getElementById('bsMenuOv'); if(ov) ov.classList.remove('on'); }
-  function goTop(kind){ var u='https://sohag-plus.blogspot.com/p/blog-page_623.html?sp='+(kind==='mine'?'mine':'add'); try{ if(window.top&&window.top!==window){ window.top.location.href=u; return; } }catch(e){} window.location.href=u; }
+  function goTop(kind){ if(window.spDrawerGo){ window.spDrawerGo(kind); return; } var u='https://sohag-plus.blogspot.com/p/blog-page_623.html?sp='+(kind==='mine'?'mine':'add'); try{ if(window.top&&window.top!==window){ window.top.location.href=u; return; } }catch(e){} window.location.href=u; }
   window.spDrawerGo=goTop;
   function settingsSheet(){
     var old=document.getElementById('spSet'); if(old){ old.style.display='flex'; return; }
@@ -2929,7 +2929,9 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
 (function(){
   if(window.__spDrawerGo) return; window.__spDrawerGo=1;
   var BASE='https://sohag-plus.blogspot.com/p/blog-page_623.html?sp=';
+  function onBlog(){ return /blogspot\./i.test(location.hostname); }
   function goTop(kind){
+    if(onBlog()) return;
     var u=BASE+(kind==='mine'?'mine':'add');
     try{ if(window.top&&window.top!==window){ window.top.location.href=u; return; } }catch(e){}
     window.location.href=u;
@@ -2953,6 +2955,7 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
     return label;
   }
   document.addEventListener('click',function(e){
+    if(onBlog()) return;
     var el=e.target;
     if(!el||!el.closest) return;
     var kind=kindOf(el);
