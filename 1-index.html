@@ -2958,6 +2958,7 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
     if(onBlog()) return;
     var el=e.target;
     if(!el||!el.closest) return;
+    if(el.closest('#bsNavMine')){ e.preventDefault(); e.stopPropagation(); goTop('mine'); return; }
     var kind=kindOf(el);
     if(!kind) return;
     e.preventDefault(); e.stopPropagation();
