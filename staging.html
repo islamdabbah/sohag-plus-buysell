@@ -2472,6 +2472,12 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
   +'#spaOv.on{display:block}'
   +'html.spa-on #spBS .tbar,html.spa-on #spBS .pbar,html.spa-on #spBS .fbar{visibility:hidden!important}'
   +'#spaOv .spa-wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:28px 18px 30px;box-sizing:border-box;position:relative}'
+  +'html.spa-lock,html.spa-lock body{overflow:hidden!important;height:100%}'
+  +'html.spa-lock::-webkit-scrollbar,html.spa-lock body::-webkit-scrollbar{width:0!important;height:0!important;display:none!important}'
+  +'#spaOv .spa-wrap{scrollbar-width:none;-ms-overflow-style:none}'
+  +'#spaOv .spa-wrap::-webkit-scrollbar{width:0;height:0;display:none}'
+  +'#spaOv .spa-msg:empty{display:none}'
+  +'#spaOv .spa-up{gap:14px;margin-bottom:12px}'
   +'#spaOv .spa-logo{width:112px;height:112px;border-radius:50%;background:#fff;border:1.5px solid rgba(255,255,255,.8);box-shadow:0 0 0 9px rgba(255,255,255,.10),0 16px 40px rgba(0,0,0,.45);margin-bottom:14px;flex:0 0 auto;object-fit:cover;object-position:center 26%}'
   +'#spaOv h1{color:#fff;font-size:27px;font-weight:900;margin:6px 0 6px;text-align:center;text-shadow:0 2px 12px rgba(0,0,0,.55)}'
   +'#spaOv .spa-sub{color:rgba(255,255,255,.82);font-size:13.5px;margin:0 0 20px;text-align:center;line-height:1.7;max-width:330px}'
@@ -2515,6 +2521,7 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
     ov=document.createElement('div'); ov.id='spaOv';
     ov.innerHTML='<div class="spa-body" id="spaBody"></div>';
     document.documentElement.appendChild(ov);
+    document.documentElement.classList.add('spa-lock');
     body=ov.querySelector('#spaBody');
   }
   function paint(){
@@ -2554,20 +2561,18 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
       +'<h1>\u0625\u0632\u0627\u064a \u062d\u0627\u0628\u0628 \u062a\u0633\u062c\u0644\u061f</h1><p class="spa-sub">\u0627\u062e\u062a\u0627\u0631 \u0646\u0648\u0639 \u062d\u0633\u0627\u0628\u0643 \u0648\u0627\u0628\u062f\u0623 \u0631\u062d\u0644\u062a\u0643</p>'
       +'<div class="spa-role"><button data-r="user"><span class="ic">\u{1F464}</span><span><b>\u0645\u0633\u062a\u062e\u062f\u0645 \u0639\u0627\u062f\u064a</b><span class="tx">\u0627\u0628\u062d\u062b \u0648\u0627\u0633\u062a\u0641\u064a\u062f \u0645\u0646 \u0627\u0644\u062e\u062f\u0645\u0627\u062a</span></span><span class="ch">\u2039</span></button>'
       +'<button data-r="provider"><span class="ic">\u{1F3EA}</span><span><b>\u0645\u0632\u0648\u062f \u062e\u062f\u0645\u0629</b><span class="tx">\u0633\u062c\u0644 \u0634\u063a\u0644\u0643 \u0648\u0627\u0646\u0634\u0631 \u062e\u062f\u0645\u0627\u062a\u0643</span></span><span class="ch">\u2039</span></button></div>'
-      +'<div style="height:18px"></div><button class="spa-pill" id="spaNext" disabled style="max-width:402px">\u0643\u0645\u0651\u0644</button>'
       +'<div class="spa-msg" id="spaMsg"></div></div>';
       msg=body.querySelector('#spaMsg');
       var btns=body.querySelectorAll('.spa-role button');
       Array.prototype.forEach.call(btns,function(b){
-        b.onclick=function(){ st.role=b.getAttribute('data-r'); Array.prototype.forEach.call(btns,function(x){x.classList.toggle('on',x===b);}); body.querySelector('#spaNext').disabled=false; };
+        b.onclick=function(){ st.role=b.getAttribute('data-r'); Array.prototype.forEach.call(btns,function(x){x.classList.toggle('on',x===b);}); try{localStorage.setItem('sp_role',st.role);}catch(e){} setTimeout(function(){ if(st.phone&&st.pic){ try{location.reload();}catch(e){} } else { st.step='profile'; paint(); } },200); };
       });
       body.querySelector('#spaB').onclick=function(){st.step='entry';paint();};
-      body.querySelector('#spaNext').onclick=function(){google();};
     }
     if(s==='profile'){
-      var h='<div class="spa-wrap"><h1>\u0628\u0627\u0642\u064a \u062d\u0627\u062c\u062a\u064a\u0646</h1><p class="spa-sub">\u0631\u0642\u0645 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0648\u0635\u0648\u0631\u062a\u0643\u060c \u0648\u0628\u0639\u062f\u064a\u0646 \u062a\u062f\u062e\u0644 \u0627\u0644\u062a\u0637\u0628\u064a\u0642</p>'
+      var h='<div class="spa-wrap"><h1>\u0628\u0627\u0642\u064a \u062d\u0627\u062c\u062a\u064a\u0646</h1><p class="spa-sub">\u0641\u0627\u0636\u0644 \u0631\u0642\u0645\u0643 \u0648\u0635\u0648\u0631\u062a\u0643 \u0648\u062a\u062f\u062e\u0644 \u0627\u0644\u062a\u0637\u0628\u064a\u0642</p>'
       +'<div class="spa-card">'
-      +'<div class="spa-up"><div class="spa-pic" id="spaPic">+</div><div><button class="spa-upb" id="spaPick" type="button">\u0627\u062e\u062a\u0627\u0631 \u0635\u0648\u0631\u062a\u0643</button><div class="spa-uph">\u0635\u0648\u0631\u0629 \u0634\u062e\u0635\u064a\u0629 \u0648\u0627\u0636\u062d\u0629</div></div></div>'
+      +'<div class="spa-up"><div class="spa-pic" id="spaPic" role="button" tabindex="0">+</div><div class="spa-uph">\u0635\u0648\u0631\u0629 \u0634\u062e\u0635\u064a\u0629 \u0648\u0627\u0636\u062d\u0629</div></div>'
       +'<input type="file" id="spaFile" accept="image/*" style="display:none">'
       +'<div class="spa-field"><input id="spaPhone" type="tel" inputmode="numeric" placeholder="01xxxxxxxxx"><span class="spa-ic"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.7 2.6a2 2 0 0 1-.5 2.1L8.1 9.6a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.8.4 1.7.6 2.6.7a2 2 0 0 1 1.7 2z"/></svg></span></div>'
       +'<div class="spa-msg" id="spaMsg"></div>'
@@ -2575,7 +2580,7 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
       +'</div></div>';
       body.innerHTML=h;
       msg=body.querySelector('#spaMsg');
-      var pick=body.querySelector('#spaPick'); if(pick){ pick.onclick=function(){body.querySelector('#spaFile').click();}; body.querySelector('#spaFile').onchange=function(){onFile('photo');}; }
+      var pick=body.querySelector('#spaPic'); if(pick){ pick.style.cursor='pointer'; pick.onclick=function(){body.querySelector('#spaFile').click();}; } var pf=body.querySelector('#spaFile'); if(pf){ pf.onchange=function(){onFile('photo');}; }
       if(st.pic){ var pv=body.querySelector('#spaPic'); pv.style.backgroundImage='url("'+st.pic+'")'; pv.textContent=''; }
       var ph=body.querySelector('#spaPhone'); if(ph&&st.phone) ph.value=st.phone;
       body.querySelector('#spaSave').onclick=saveProfile;
@@ -2637,6 +2642,7 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
   function openAt(step){ st.step=step; paint(); }
   window.spAuthOpen=openAt;
   if(/[?&]spasim=1/.test(location.search)){ setTimeout(function(){ try{ window.spaSim('','',''); }catch(e){} }, 1500); }
+  if(/[?&]sparole=1/.test(location.search)){ setTimeout(function(){ try{ if(window.spAuthOpen) window.spAuthOpen('role'); }catch(e){} }, 1500); }
   window.spaSim=function(n,p,pic){ st.name=n||''; st.phone=p||''; st.pic=pic||''; st.step='profile'; paint(); };
   async function gate(){
     var s=await sb.auth.getSession();
