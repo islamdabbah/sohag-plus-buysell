@@ -2706,11 +2706,11 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
   ];
   function hideOld(host){
     var olds=host.querySelectorAll('.mitem');
-    Array.prototype.forEach.call(olds,function(o){ if(o.parentNode && o.parentNode.id!=='spDrawerList'){ o.style.display='none'; } });
+    Array.prototype.forEach.call(olds,function(o){ if(o.parentNode && o.parentNode.id!=='spDrawerList'){ o.style.setProperty('display','none','important'); } });
     var blocks=host.querySelectorAll('div,section');
     Array.prototype.forEach.call(blocks,function(b){
       var t=(b.firstChild&&b.firstChild.nodeType===3)?(b.firstChild.nodeValue||'').trim():'';
-      if(t.indexOf('\u062a\u0627\u0628\u0639\u0646\u0627')===0||t.indexOf('\u0639\u0646 \u0627\u0644\u062a\u0637\u0628\u064a\u0642')===0){ b.style.display='none'; }
+      if(t.indexOf('\u062a\u0627\u0628\u0639\u0646\u0627')===0||t.indexOf('\u0639\u0646 \u0627\u0644\u062a\u0637\u0628\u064a\u0642')===0){ b.style.setProperty('display','none','important'); }
     });
   }
   function build(host){
