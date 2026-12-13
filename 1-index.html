@@ -1124,10 +1124,8 @@ function renderCats(){
   });
 }
 async function ensureAuth(){
-  try{
-    var s=await sb.auth.getSession();
-    state.signed=!!(s.data&&s.data.session);state.user=state.signed?s.data.session.user:null;
-  }catch(e){ state.signed=false; state.user=null; }
+  var s=await sb.auth.getSession();
+  state.signed=!!(s.data&&s.data.session);state.user=state.signed?s.data.session.user:null;
   $('bsGate').style.display=state.signed?'none':'block';
   $('bsForm').style.display=state.signed?'block':'none';
 }
@@ -1563,6 +1561,7 @@ function statusChip(st){
 var ADD_KINDS=[{l:'خدمة',sec:'خدمات'},{l:'بيع وشراء',sec:''},{l:'مفقودات',sec:'مفقودات'}];
 function startAddWith(sec){
   show('bsAdd');
+  var _g=$('bsGate'),_f=$('bsForm');if(_g)_g.style.display='block';if(_f)_f.style.display='none';
   ensureAuth().then(function(){
     var g=$('bsGate'),f=$('bsForm');
     if(g&&f){g.style.display=state.signed?'none':'block';f.style.display=state.signed?'block':'none';}
@@ -1752,6 +1751,7 @@ async function openAdd(id){
   state.editing=id||null;
   $('bsAddTitle').textContent=id?'تعديل إعلان':'إضافة إعلان';
   show('bsAdd');
+  var _g=$('bsGate'),_f=$('bsForm');if(_g)_g.style.display='block';if(_f)_f.style.display='none';
   await ensureAuth();
   if(!state.signed)return;
   if(!id){resetAddForm();return;}
