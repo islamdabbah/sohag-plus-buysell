@@ -34,7 +34,7 @@
 #spBS .cats{display:grid;grid-auto-flow:column;grid-auto-columns:76px;grid-template-rows:repeat(2,min-content);gap:10px;padding:10px var(--pad) 6px;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
 #spBS .cats .tile{width:76px;min-width:76px;flex:none;scroll-snap-align:start}
 #spBS .cats .tlb{font-size:11px;line-height:1.3}
-#spBS .tlb.short{display:none}
+<style id="spMenuUnify">#spBS .tbar #bsMenuBtn,#spBS .tbar .ico[aria-label="القائمة"]{order:-1!important;width:40px!important;height:40px!important;flex:0 0 40px!important;border-radius:12px!important;background:#005755!important;color:#fff!important;border:0!important;display:grid!important;place-items:center!important}#spBS .tbar #bsMenuBtn svg,#spBS .tbar .ico[aria-label="القائمة"] svg{stroke:#fff!important;fill:none!important;color:#fff!important}#spBS.dark .tbar #bsMenuBtn,#spBS.dark .tbar .ico[aria-label="القائمة"]{background:#005755!important;color:#fff!important}</style>
 @media(max-width:380px){#spBS .tlb.full:has(+.tlb.short){display:none}#spBS .tlb.short{display:block}}
 #spBS .cats .tile{width:auto}
 #spBS .cats::-webkit-scrollbar{display:none}
@@ -2461,3 +2461,4 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
   setInterval(tick,400);
 })();</script>
 
+<style id="spMenuUnify">#spBS .tbar #bsMenuBtn,#spBS .tbar .ico[aria-label="القائمة"]{order:-1!important;width:40px!important;height:40px!important;flex:0 0 40px!important;border-radius:12px!important;background:#005755!important;color:#fff!important;border:0!important;display:grid!important;place-items:center!important}#spBS .tbar #bsMenuBtn svg,#spBS .tbar .ico[aria-label="القائمة"] svg{stroke:#fff!important;fill:none!important;color:#fff!important}#spBS.dark .tbar #bsMenuBtn,#spBS.dark .tbar .ico[aria-label="القائمة"]{background:#005755!important;color:#fff!important}</style>
