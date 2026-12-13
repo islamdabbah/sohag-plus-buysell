@@ -2669,7 +2669,6 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
   refresh();
 })();
 </script>
-
 <script id="spDrawer">
 (function(){
   var sb=window.__sb; if(!sb||window.__spDrawer) return; window.__spDrawer=1;
@@ -2705,6 +2704,7 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
     {t:'\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062e\u0631\u0648\u062c', act:function(){ closeMenu(); sb.auth.signOut().then(function(){ location.reload(); }); }}
   ];
   function hideOld(host){
+    Array.prototype.forEach.call(host.querySelectorAll('.mp-grp'),function(g){ g.style.setProperty('display','none','important'); });
     var olds=host.querySelectorAll('.mitem');
     Array.prototype.forEach.call(olds,function(o){ if(o.parentNode && o.parentNode.id!=='spDrawerList'){ o.style.setProperty('display','none','important'); } });
     var blocks=host.querySelectorAll('div,section');
@@ -2729,7 +2729,7 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
     list.innerHTML='';
     items.forEach(function(it){
       var b=document.createElement('button');
-      b.type='button'; b.style.cssText='cursor:pointer;display:flex;align-items:center;justify-content:space-between;width:100%;box-sizing:border-box;padding:14px;border:1px solid rgba(255,255,255,.10);border-radius:12px;background:rgba(255,255,255,.04);color:#eaf1f7;font-family:inherit;font-size:15px;font-weight:700';
+      b.type='button'; b.style.cssText='cursor:pointer;position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;width:100%;box-sizing:border-box;padding:14px;border:1px solid rgba(15,43,40,.14);border-radius:12px;background:#ffffff;color:#0f2b28;font-family:inherit;font-size:15px;font-weight:800';
       b.textContent=it.t;
       b.onclick=function(e){ e.preventDefault(); e.stopPropagation(); try{ it.act(); }catch(err){} };
       list.appendChild(b);
