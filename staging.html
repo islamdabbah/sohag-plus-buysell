@@ -2470,9 +2470,10 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
   var CSS=''
   +'#spaOv{position:fixed;inset:0;z-index:2147483647;display:none;overflow-y:auto;direction:rtl;font-family:Cairo,Tahoma,sans-serif;background:linear-gradient(180deg,rgba(6,22,26,.18) 0%,rgba(6,22,26,.55) 40%,rgba(4,16,20,.86) 100%),url("'+HERO+'") center/cover no-repeat #06231f}'
   +'#spaOv.on{display:block}'
+  +'html.spa-on #spBS .tbar,html.spa-on #spBS .pbar,html.spa-on #spBS .fbar{visibility:hidden!important}'
   +'#spaOv .spa-wrap{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:26px 18px 34px;box-sizing:border-box}'
   +'#spaOv .spa-logo{width:118px;height:118px;border-radius:50%;background:#fff;border:3px solid rgba(255,255,255,.55);box-shadow:0 10px 26px rgba(0,0,0,.35);margin-bottom:12px;flex:0 0 auto;object-fit:cover;object-position:center 26%}'
-  +'#spaOv h1{color:#fff;font-size:26px;font-weight:900;margin:0 0 4px;text-shadow:0 2px 10px rgba(0,0,0,.4)}'
+  +'#spaOv h1{color:#fff;font-size:26px;font-weight:900;margin:8px 0 4px;text-shadow:0 2px 10px rgba(0,0,0,.55)}'
   +'#spaOv .spa-sub{color:rgba(255,255,255,.82);font-size:13px;margin:0 0 18px;text-align:center;line-height:1.7;max-width:330px}'
   +'#spaOv .spa-card{width:100%;max-width:400px;box-sizing:border-box;background:rgba(8,26,30,.55);border:1px solid rgba(255,255,255,.14);border-radius:22px;padding:16px;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 14px 34px rgba(0,0,0,.35)}'
   +'#spaOv .spa-in{display:block;width:100%;box-sizing:border-box;padding:14px 16px;margin-bottom:10px;border:1px solid rgba(255,255,255,.22);border-radius:14px;background:rgba(255,255,255,.08);color:#fff;font-family:inherit;font-size:15px}'
@@ -2524,7 +2525,7 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
       +'</div>';
       msg=body.querySelector('#spaMsg');
       body.querySelector('#spaG').onclick=function(){google();};
-      body.querySelector('#spaGuest').onclick=function(){try{localStorage.setItem('sp_guest','1');}catch(e){} ov.classList.remove('on');};
+      body.querySelector('#spaGuest').onclick=function(){try{localStorage.setItem('sp_guest','1');}catch(e){} ov.classList.remove('on'); try{document.documentElement.classList.remove('spa-on');}catch(e){}};
       body.querySelector('#spaNew').onclick=function(){st.step='role';paint();};
       body.querySelector('#spaLogin').onclick=async function(){
         var e=(body.querySelector('#spaEmail').value||'').trim(), p=body.querySelector('#spaPass').value||'';
@@ -2566,7 +2567,7 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
       if(st.phone) body.querySelector('#spaPhone').value=st.phone;
       if(st.pic) body.querySelector('#spaPic').style.backgroundImage='url("'+st.pic+'")';
     }
-    ov.classList.add('on');
+    ov.classList.add('on'); try{document.documentElement.classList.add('spa-on');}catch(e){}
   }
   function say(t,ok){ if(msg){ msg.textContent=t; msg.className='spa-msg'+(ok?' ok':''); } }
   function google(){ try{ localStorage.setItem('sp_role',st.role||''); }catch(e){} sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname}}); }
@@ -2625,7 +2626,7 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
     st.name=p.name||md.full_name||''; st.phone=p.phone||''; st.pic=p.photo_url||md.picture||'';
     if(!role){ st.step='role'; paint(); return; }
     if(!p.name||!p.phone||!p.photo_url){ st.step='profile'; paint(); return; }
-    if(ov) ov.classList.remove('on');
+    if(ov) ov.classList.remove('on'); try{document.documentElement.classList.remove('spa-on');}catch(e){}
   }
   sb.auth.onAuthStateChange(function(ev,sess){ if(ev==='SIGNED_IN'&&sess){ setTimeout(gate,600); } });
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',function(){setTimeout(gate,900);});
