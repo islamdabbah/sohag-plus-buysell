@@ -2605,4 +2605,37 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
   else setTimeout(gate,900);
 })();
 </script>
+<script id="spAuthMenu">
+(function(){
+  var sb=window.__sb; if(!sb) return;
+  var signed=false;
+  function mk(label){
+    var b=document.createElement('button');
+    b.id='spSignInItem'; b.type='button'; b.className='mitem';
+    b.innerHTML='<span style="display:inline-flex;width:20px;height:20px;align-items:center;justify-content:center">&#128100;</span><span>'+label+'</span>';
+    b.style.cssText='cursor:pointer';
+    b.onclick=function(e){ e.preventDefault(); e.stopPropagation(); if(window.spAuthOpen) window.spAuthOpen('entry'); };
+    return b;
+  }
+  function ensure(host,beforeSel){
+    if(!host||signed) return;
+    if(host.querySelector('#spSignInItem')) return;
+    var b=mk('\u062a\u0633\u062c\u064a\u0644 \u0627\u0644\u062f\u062e\u0648\u0644');
+    var before=beforeSel?host.querySelector(beforeSel):null;
+    if(before&&before.parentNode===host) host.insertBefore(b,before); else host.appendChild(b);
+  }
+  function run(){
+    var panel=document.querySelector('#bsMenuOv .menupanel')||document.querySelector('.menupanel');
+    var side=document.getElementById('sideMenu');
+    var existing=document.querySelectorAll('#spSignInItem');
+    if(signed){ Array.prototype.forEach.call(existing,function(x){x.remove();}); return; }
+    if(panel) ensure(panel,'#bsMenuShare');
+    if(side) ensure(side,null);
+  }
+  function refresh(){ sb.auth.getSession().then(function(s){ signed=!!(s.data&&s.data.session); run(); }).catch(function(){}); }
+  try{ sb.auth.onAuthStateChange(function(){ setTimeout(refresh,300); }); }catch(e){}
+  setInterval(function(){ try{ run(); }catch(e){} }, 1500);
+  refresh();
+})();
+</script>
 
