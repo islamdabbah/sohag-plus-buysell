@@ -725,6 +725,11 @@
   <div class="top"><div class="tbar"><button class="ico" id="bsBack6" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>إعلاناتي</h2><span class="ico ghost"></span></div></div>
   <div id="bsMineBody"></div>
 </div>
+<div class="scr" id="bsLostList">
+  <div class="top"><div class="tbar"><button class="ico" id="bsLostListBack" aria-label="رجوع"><span class="i" data-ic="back" data-sz="22"></span></button><h2>مفقودات</h2><button class="addtop" id="bsLostListAdd">+ أضف مفقود</button></div></div>
+  <div class="losthint">مفقود .. كل اللي ضاع موجود</div>
+  <div id="bsLostBody"></div>
+</div>
 
 <div class="pbar" id="bsNav">
   <button class="pitem" id="bsNavFav"><span class="pcir g"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#2f9e6b" stroke-width="2" stroke-linejoin="round"><path d="M12 20.4S4.2 15.6 4.2 10.3A4.3 4.3 0 0 1 12 7.5a4.3 4.3 0 0 1 7.8 2.8c0 5.3-7.8 10.1-7.8 10.1z"/></svg></span><span class="plbl">المفضلة</span></button>
@@ -816,7 +821,7 @@ function svgWa(sz){var z=sz||20;return '<svg width="'+z+'" height="'+z+'" viewBo
 function paintIcons(root){Array.prototype.forEach.call((root||document).querySelectorAll('[data-ic]'),function(el){var n=el.getAttribute('data-ic'),z=Number(el.getAttribute('data-sz'))||20;el.innerHTML=(n==='wa')?svgWa(z):svg(n,z);});}
 function openSheet(mode){sheetMode=mode;renderCats();$('bsSheet').classList.add('on');}
 
-function show(id){['bsHome','bsProduct','bsAdd','bsProfile','bsEditProfile','bsSeller','bsSaved','bsMine','bsWallet','bsMissing'].forEach(function(k){var e=$(k);if(e)e.classList.toggle('on',k===id);});var n=$('bsNav');if(n)n.classList.toggle('hide',id==='bsProduct'||id==='bsAdd'||id==='bsEditProfile');var map={bsHome:'bsNavHome',bsMine:'bsNavMine',bsProfile:'bsNavFav',bsEditProfile:'bsNavFav',bsSaved:'bsNavFav'};['bsNavHome','bsNavMine','bsNavFav'].forEach(function(b){var e=$(b);if(e)e.classList.toggle('on',map[id]===b);});window.scrollTo(0,0);}
+function show(id){['bsHome','bsProduct','bsAdd','bsProfile','bsEditProfile','bsSeller','bsSaved','bsMine','bsWallet','bsMissing','bsLostList'].forEach(function(k){var e=$(k);if(e)e.classList.toggle('on',k===id);});var n=$('bsNav');if(n)n.classList.toggle('hide',id==='bsProduct'||id==='bsAdd'||id==='bsEditProfile');var map={bsHome:'bsNavHome',bsMine:'bsNavMine',bsProfile:'bsNavFav',bsEditProfile:'bsNavFav',bsSaved:'bsNavFav'};['bsNavHome','bsNavMine','bsNavFav'].forEach(function(b){var e=$(b);if(e)e.classList.toggle('on',map[id]===b);});window.scrollTo(0,0);}
 var suppressHash=false;
 function setHash(h){
   var want=h?('#'+h):'';
@@ -883,7 +888,7 @@ var FTILES=[['عسل ومنتجات طبيعية','https://cdn.jsdelivr.net/gh/m
 var PTILES=[['عقارات عامة','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/House/3D/house_3d.png'],['شقق','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Bed/3D/bed_3d.png'],['ستوديو','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Couch%20and%20lamp/3D/couch_and_lamp_3d.png'],['بنتهاوس','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Cityscape/3D/cityscape_3d.png'],['فلل','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Houses/3D/houses_3d.png'],['أراضي','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/National%20park/3D/national_park_3d.png'],['محلات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Convenience%20store/3D/convenience_store_3d.png'],['مكاتب','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Office%20building/3D/office_building_3d.png']];
 var CTILES=[['سيارات جديدة','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Oncoming%20automobile/3D/oncoming_automobile_3d.png'],['سيارات مستعملة','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Oncoming%20automobile/3D/oncoming_automobile_3d.png'],['إيجار سيارات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Minibus/3D/minibus_3d.png'],['قطع غيار','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Wrench/3D/wrench_3d.png'],['صيانة','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Hammer%20and%20wrench/3D/hammer_and_wrench_3d.png'],['إطارات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Gear/3D/gear_3d.png'],['بطاريات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Battery/3D/battery_3d.png'],['زيوت','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Oil%20drum/3D/oil_drum_3d.png'],['اكسسوارات سيارات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Gem%20stone/3D/gem_stone_3d.png'],['موتوسيكلات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Motorcycle/3D/motorcycle_3d.png']];
 var SECTMAP={'موبايلات وأجهزة':['موبايلات وأجهزة','موبايلات وإكسسوارات','أجهزة كهربائية'],'أثاث المنزل والمكتب':['أثاث المنزل والمكتب','أثاث المنزل والمكتب - ديكور'],'ملابس وأحذية':['ملابس وأحذية','ملابس وأزياء'],'أكل بيتي':['أكل بيتي','أطعمه ومشروبات'],'سيارات':['سيارات','سيارات وقطع غيار'],'أجهزة كهربائية':['أجهزة كهربائية','أجهزة كهربائية منزلية'],'أدوات منزلية':['أدوات منزلية']};
-var TILES=[['عقارات','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-aqar.png'],['سيارات','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-cars.png'],['موبايلات وأجهزة','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-mobile.png'],['أثاث المنزل والمكتب','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-furniture.png'],['أكل بيتي','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-food.png'],['ملابس وأحذية','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-clothes.png'],['مستلزمات أطفال','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-baby.png'],['حيوانات','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-animals.png'],['رياضة','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-sport.png'],['كتب وقرطاسية','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-books.png'],['أجهزة كهربائية','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-appliances.png'],['أدوات منزلية','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-houseware.png'],['هدايا ومناسبات','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-gifts.png'],['مستقلين','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-freelance.png']];
+var TILES=[['عقارات','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-aqar.png'],['سيارات','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-cars.png'],['موبايلات وأجهزة','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-mobile.png'],['أثاث المنزل والمكتب','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-furniture.png'],['أكل بيتي','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-food.png'],['ملابس وأحذية','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-clothes.png'],['مستلزمات أطفال','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-baby.png'],['حيوانات','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-animals.png'],['رياضة','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-sport.png'],['كتب وقرطاسية','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-books.png'],['أجهزة كهربائية','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-appliances.png'],['أدوات منزلية','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-houseware.png'],['هدايا ومناسبات','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-gifts.png'],['مستقلين','https://islamdabbah.github.io/sohag-plus-buysell/img/sec-freelance.png'],['مفقودات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Magnifying%20glass%20tilted%20left/3D/magnifying_glass_tilted_left_3d.png']];
 var TYPES={'عقارات':[['عقارات عامة','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/House/3D/house_3d.png'],['شقق','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Bed/3D/bed_3d.png'],['ستوديو','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Couch%20and%20lamp/3D/couch_and_lamp_3d.png'],['بنتهاوس','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Cityscape/3D/cityscape_3d.png'],['فلل','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Houses/3D/houses_3d.png'],['أراضي','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/National%20park/3D/national_park_3d.png'],['محلات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Convenience%20store/3D/convenience_store_3d.png'],['مكاتب','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Office%20building/3D/office_building_3d.png'],['مصايف وشاليهات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Beach%20with%20umbrella/3D/beach_with_umbrella_3d.png'],['غرف للإيجار','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Door/3D/door_3d.png']],'سيارات':[['سيارات ملاكي','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Oncoming%20automobile/3D/oncoming_automobile_3d.png'],['سيارات نقل','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Delivery%20truck/3D/delivery_truck_3d.png'],['موتوسيكلات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Motorcycle/3D/motorcycle_3d.png'],['قطع غيار','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Nut%20and%20bolt/3D/nut_and_bolt_3d.png'],['إطارات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Gear/3D/gear_3d.png'],['بطاريات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Battery/3D/battery_3d.png'],['زيوت وسوائل','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Oil%20drum/3D/oil_drum_3d.png'],['اكسسوارات سيارات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Gem%20stone/3D/gem_stone_3d.png'],['صيانة وخدمات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Hammer%20and%20wrench/3D/hammer_and_wrench_3d.png'],['إيجار سيارات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Key/3D/key_3d.png']],'موبايلات وأجهزة':[['موبايلات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Mobile%20phone/3D/mobile_phone_3d.png'],['تابلت','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Mobile%20phone%20with%20arrow/3D/mobile_phone_with_arrow_3d.png'],['لابتوب','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Laptop/3D/laptop_3d.png'],['تلفزيونات وشاشات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Television/3D/television_3d.png'],['أجهزة صوتية','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Loudspeaker/3D/loudspeaker_3d.png'],['كاميرات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Camera/3D/camera_3d.png'],['أجهزة ألعاب','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Video%20game/3D/video_game_3d.png'],['طابعات ومستلزمات كمبيوتر','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Printer/3D/printer_3d.png'],['اكسسوارات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Headphone/3D/headphone_3d.png'],['أجهزة كهربائية منزلية','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Electric%20plug/3D/electric_plug_3d.png']],'أثاث المنزل والمكتب':[['غرف نوم','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Bed/3D/bed_3d.png'],['انتريهات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Couch%20and%20lamp/3D/couch_and_lamp_3d.png'],['سفرة','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Fork%20and%20knife%20with%20plate/3D/fork_and_knife_with_plate_3d.png'],['مطابخ','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Kitchen%20knife/3D/kitchen_knife_3d.png'],['دواليب وخزائن','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Door/3D/door_3d.png'],['مكاتب','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Office%20building/3D/office_building_3d.png'],['كراسي وطاولات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Chair/3D/chair_3d.png'],['مرايا وديكور','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Mirror/3D/mirror_3d.png'],['ستائر ومفروشات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Window/3D/window_3d.png']],'أكل بيتي':[['عسل ومنتجات طبيعية','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Honey%20pot/3D/honey_pot_3d.png'],['مخبوزات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Bread/3D/bread_3d.png'],['حلويات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Birthday%20cake/3D/birthday_cake_3d.png'],['أكل بيتي','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Pot%20of%20food/3D/pot_of_food_3d.png'],['مخللات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Canned%20food/3D/canned_food_3d.png'],['مشروبات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Cup%20with%20straw/3D/cup_with_straw_3d.png'],['منتجات ألبان','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Glass%20of%20milk/3D/glass_of_milk_3d.png'],['وجبات جاهزة','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Shallow%20pan%20of%20food/3D/shallow_pan_of_food_3d.png']],'ملابس وأحذية':[['ملابس حريمي','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Dress/3D/dress_3d.png'],['ملابس رجالي','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/T-shirt/3D/t-shirt_3d.png'],['ملابس أطفال','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Socks/3D/socks_3d.png'],['عبايات ومحجبات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Scarf/3D/scarf_3d.png'],['أحذية حريمي','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/High-heeled%20shoe/3D/high-heeled_shoe_3d.png'],['أحذية رجالي','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Mans%20shoe/3D/mans_shoe_3d.png'],['شنط','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Handbag/3D/handbag_3d.png'],['اكسسوارات ومجوهرات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Gem%20stone/3D/gem_stone_3d.png'],['ملابس رياضية','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Running%20shirt/3D/running_shirt_3d.png'],['نظارات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Sunglasses/3D/sunglasses_3d.png']],'مستلزمات أطفال':[['عربيات أطفال','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Baby%20symbol/3D/baby_symbol_3d.png'],['سراير ومهد','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Bed/3D/bed_3d.png'],['لعب أطفال','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Teddy%20bear/3D/teddy_bear_3d.png'],['ملابس أطفال','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Socks/3D/socks_3d.png'],['مستلزمات رضاعة','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Baby%20bottle/3D/baby_bottle_3d.png'],['شنط مدرسية','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Backpack/3D/backpack_3d.png'],['أدوات مدرسية','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Pencil/3D/pencil_3d.png']],'حيوانات':[['قطط','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Cat%20face/3D/cat_face_3d.png'],['كلاب','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Dog%20face/3D/dog_face_3d.png'],['طيور','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Bird/3D/bird_3d.png'],['أسماك','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Tropical%20fish/3D/tropical_fish_3d.png'],['مواشي وحيوانات مزرعة','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Cow%20face/3D/cow_face_3d.png'],['مستلزمات حيوانات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Bone/3D/bone_3d.png'],['رعاية وأدوية بيطرية','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Stethoscope/3D/stethoscope_3d.png']],'رياضة':[['أدوات رياضية','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Soccer%20ball/3D/soccer_ball_3d.png'],['دراجات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Bicycle/3D/bicycle_3d.png'],['أجهزة جيم','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Person%20lifting%20weights/Default/3D/person_lifting_weights_3d_default.png'],['ملابس وأحذية رياضية','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Running%20shoe/3D/running_shoe_3d.png'],['كرات وألعاب','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Basketball/3D/basketball_3d.png'],['ميداليات وجوائز','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Trophy/3D/trophy_3d.png'],['مكملات غذائية','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Pill/3D/pill_3d.png']],'كتب وقرطاسية':[['كتب','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Books/3D/books_3d.png'],['كتب دراسية','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Open%20book/3D/open_book_3d.png'],['قرطاسية','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Pencil/3D/pencil_3d.png'],['أدوات مكتبية','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Straight%20ruler/3D/straight_ruler_3d.png'],['ملفات وحفظ','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Card%20index%20dividers/3D/card_index_dividers_3d.png'],['دفاتر وملاحظات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Notebook/3D/notebook_3d.png'],['حاسبات وأدوات هندسية','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Abacus/3D/abacus_3d.png'],['شنط مدرسية','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Backpack/3D/backpack_3d.png']],'أجهزة كهربائية':[['ثلاجات','https://islamdabbah.github.io/sohag-plus-buysell/img/ic-fridge.png'],['غسالات','https://islamdabbah.github.io/sohag-plus-buysell/img/ic-washer.png'],['بوتاجازات','https://islamdabbah.github.io/sohag-plus-buysell/img/ic-cooker.png'],['مكيفات ومراوح','https://islamdabbah.github.io/sohag-plus-buysell/img/ic-ac.png'],['سخانات','https://islamdabbah.github.io/sohag-plus-buysell/img/ic-heater.png'],['أجهزة منزلية صغيرة','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Electric%20plug/3D/electric_plug_3d.png']],'أدوات منزلية':[['أدوات مطبخ','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Kitchen%20knife/3D/kitchen_knife_3d.png'],['أواني وطبخ','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Cooking/3D/cooking_3d.png'],['أدوات تنظيف','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Broom/3D/broom_3d.png'],['مستلزمات تخزين','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Basket/3D/basket_3d.png']],'هدايا ومناسبات':[['هدايا','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Wrapped%20gift/3D/wrapped_gift_3d.png'],['ورد','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Bouquet/3D/bouquet_3d.png'],['عطور','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Lotion%20bottle/3D/lotion_bottle_3d.png'],['مجوهرات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Ring/3D/ring_3d.png'],['بالونات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Balloon/3D/balloon_3d.png'],['مستلزمات أفراح','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Wedding/3D/wedding_3d.png'],['كروت وبطاقات','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Envelope/3D/envelope_3d.png'],['شوكولاتة','https://cdn.jsdelivr.net/gh/microsoft/fluentui-emoji@main/assets/Chocolate%20bar/3D/chocolate_bar_3d.png']]};
 var SHORT={'أثاث المنزل والمكتب':'أثاث المنزل','موبايلات وأجهزة':'موبايلات وأجهزة'};
 function renderTiles(){
@@ -902,6 +907,7 @@ function renderTiles(){
       if(sec){state.sub=(state.sub===t[0]?'':t[0]);}
       else{
         if(t[0]==='مستقلين'){location.href='1-freelancers.html';return;}
+        if(t[0]==='مفقودات'){if(window.openLostList)window.openLostList();return;}
         state.cat=t[0];state.sub='';
       }
       renderTiles();load();window.scrollTo(0,0);
@@ -1020,6 +1026,7 @@ function renderPromoStrip(){
 async function load(){
   var g=$('bsGrid');g.innerHTML=new Array(10).join('<div class="skel"><div class="simg"></div><div class="stxt"></div><div class="stxt s"></div></div>');
   var q=sb.from('listings').select('*').eq('kind','sell').eq('status','published').order('created_at',{ascending:false}).limit(60);
+  q=q.or('section.is.null,section.neq.مفقودات');
   if(state.cat)q=q.in('section',SECTMAP[state.cat]||[state.cat]);
   if(state.q)q=q.ilike('title','%'+state.q+'%');
   var r=await q;
@@ -1569,6 +1576,7 @@ function startAddWith(sec){
     if(g&&f){g.style.display=state.signed?'none':'block';f.style.display=state.signed?'block':'none';}
     if(!state.signed)return;
     if(state.editing)return;
+    if(window.spLostFields)window.spLostFields(sec==='مفقودات');
     var lb=$('bsLostType');
     if(sec==='مفقودات'){
       state.catSel='مفقودات';
@@ -1773,6 +1781,7 @@ async function openAdd(id){
   state.catSel=it.section||'';
   $('bsCatBtn').textContent=it.section||'برجاء تحديد القسم';
   if(it.section==='مفقودات'){
+    if(window.spLostFields)window.spLostFields(true);
     state.lostType=it.subtype||'مفقود';
     var lbox=$('bsLostType'); if(lbox)lbox.style.display='block';
     Array.prototype.forEach.call(document.querySelectorAll('[data-lost]'),function(x){x.classList.toggle('on',x.getAttribute('data-lost')===state.lostType);});
@@ -1956,7 +1965,7 @@ function wireForm(){
           }
         }catch(e){}
       }
-      var autoPub=(row.section==='مفقودات');
+      var autoPub=false;
       if(autoPub&&!editing){row.published_at=new Date().toISOString();}
       var r=editing?await sb.from('listings').update(row).eq('id',editing)
                    :await sb.from('listings').insert(Object.assign({owner_id:state.user.id,status:(autoPub?'published':'pending')},row)).select('id');
@@ -2963,6 +2972,63 @@ window.spBS={open:openProduct,setItems:function(a){state.items=a;var g=$('bsGrid
     if(!kind) return;
     e.preventDefault(); e.stopPropagation();
     goTop(kind);
+  },true);
+})();
+</script>
+
+<style id="spLostListCSS">
+#spBS #bsLostList .losthint{margin:10px 14px 6px;background:linear-gradient(135deg,#0f6f66,#12897c);color:#fff;border-radius:16px;padding:14px 16px;font-weight:800;font-size:15px;text-align:center;box-shadow:0 6px 18px rgba(15,111,102,.18)}
+#spBS #bsLostList #bsLostBody{padding:6px 12px calc(120px + env(safe-area-inset-bottom))}
+#spBS .spLostBadge{display:inline-block;font-size:11px;font-weight:800;border-radius:999px;padding:3px 9px;margin:0 0 6px}
+#spBS .spLostBadge.lost{background:#fdecec;color:#b3261e}
+#spBS .spLostBadge.found{background:#e8f6ee;color:#1d7a45}
+#spBS.dark .spLostBadge.lost{background:#3a1d1d;color:#ffb4ab}
+#spBS.dark .spLostBadge.found{background:#16321f;color:#8fe0b0}
+#spBS #bsLostList .lrow{cursor:pointer}
+</style>
+<script id="spLostList">
+(function(){
+  if(window.__spLostList) return; window.__spLostList=1;
+  function $(id){return document.getElementById(id);}
+  function esc(v){return String(v==null?'':v).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function foundOf(it){ return String(it.subtype||'').indexOf('معثور')>=0; }
+  function row(it){
+    var img=(it.images&&it.images[0])||'https://islamdabbah.github.io/sohag-plus-buysell/img/placeholder.png';
+    var loc=it.city||it.address||'';
+    var f=foundOf(it);
+    return '<div class="lrow" data-id="'+esc(it.id)+'">'+
+      '<div class="lthumb"><img loading="lazy" src="'+esc(img)+'" alt=""></div>'+
+      '<div class="lbody"><span class="spLostBadge '+(f?'found':'lost')+'">'+(f?'معثور عليه':'مفقود')+'</span>'+
+      '<div class="lt">'+esc(it.title||'')+'</div>'+
+      '<div class="lloc">'+(loc?'<span>'+esc(loc)+'</span>':'')+'</div></div></div>';
+  }
+  window.openLostList=async function(){
+    var sb=window.__sb; if(!sb) return;
+    var scr=$('bsLostList'), body=$('bsLostBody');
+    if(!scr||!body) return;
+    var all=document.querySelectorAll('#spBS .scr');
+    Array.prototype.forEach.call(all,function(x){x.classList.remove('on');});
+    scr.classList.add('on');
+    var nav=$('bsNav'); if(nav) nav.classList.remove('on');
+    body.innerHTML='<div class="empty">بنجيب الإعلانات...</div>';
+    var r=await sb.from('listings').select('*').eq('kind','sell').eq('status','published').eq('section','مفقودات').order('created_at',{ascending:false}).limit(60);
+    if(r.error){ body.innerHTML='<div class="empty">'+esc(r.error.message)+'</div>'; return; }
+    var rows=r.data||[];
+    if(!rows.length){ body.innerHTML='<div class="empty"><div>مفيش حاجة مفقودة أو معثور عليها لسه</div></div>'; return; }
+    body.innerHTML=rows.map(row).join('');
+    Array.prototype.forEach.call(body.querySelectorAll('.lrow'),function(el){
+      el.onclick=function(){ if(window.openProduct) window.openProduct(el.getAttribute('data-id')); };
+    });
+  };
+  window.spLostFields=function(isLost){
+    var ph=$('bsPhone'); if(!ph) return;
+    var lbl=ph.previousElementSibling;
+    var on=isLost?'none':'';
+    ph.style.display=on; if(lbl&&lbl.classList&&lbl.classList.contains('lbl')) lbl.style.display=on;
+  };
+  document.addEventListener('click',function(e){
+    if(e.target&&e.target.closest&&e.target.closest('#bsLostListBack')){ if(window.show) window.show('bsHome'); }
+    if(e.target&&e.target.closest&&e.target.closest('#bsLostListAdd')){ if(window.openLost) window.openLost(); }
   },true);
 })();
 </script>
